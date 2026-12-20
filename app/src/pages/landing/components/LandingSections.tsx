@@ -1,146 +1,23 @@
 import { Link } from "react-router-dom";
-import { BookOpenCheck, Bot, Linkedin, Mail } from "lucide-react";
+import { Linkedin, Mail } from "lucide-react";
 import { useLanguage } from "../../../context/LanguageContext";
-import { LESSONS_LIST } from "../../../services/lessonsData";
 import { TRAILBLAZERS } from "../../../services/mockdata";
 import KasaysaiLogo from "../../../components/brand/KasaysaiLogo";
-import KaiMascotCanvas from "../../../components/three/KaiMascotCanvas";
-import { LANDING_PILLARS } from "../Landing.constants";
 import { landingStyles } from "../Landing.styles";
+import AboutSection from "./AboutSection";
+import ChaptersSection from "./ChaptersSection";
+import MeetKaiSection from "./MeetKaiSection";
 
 function LandingSections() {
   const { t, pick, language } = useLanguage();
 
   return (
     <>
-      <section id="about" className={landingStyles.sectionLight}>
-        <div className="max-w-6xl mx-auto">
-          <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#8C5C47]">
-              {language === "fil" ? "Tungkol sa Proyekto" : "About the Project"}
-            </span>
-            <h2 className={landingStyles.sectionHeading}>{t.landing.aboutTitle}</h2>
-            <p className="mt-3 text-[#4C2C17]/75 leading-relaxed">
-              {t.landing.aboutSubtitle}
-            </p>
-          </div>
+      <AboutSection />
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LANDING_PILLARS.map((pillar) => (
-              <div
-                key={pillar.title.en}
-                data-anime
-                className={`${landingStyles.flatCard} p-5 flex flex-col gap-3 hover:-translate-y-1`}
-              >
-                <div className="w-11 h-11 rounded-xl bg-[#016180] text-[#F8EDE5] flex items-center justify-center">
-                  {pillar.icon}
-                </div>
-                <h3 className="font-display text-lg font-bold text-[#4C2C17]">
-                  {pick(pillar.title)}
-                </h3>
-                <p className="text-sm text-[#4C2C17]/75 leading-relaxed">
-                  {pick(pillar.desc)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ChaptersSection />
 
-      <section id="cradles" className={landingStyles.sectionCream}>
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#016180]">
-                {language === "fil" ? "Paglalakbay sa Kurikulum" : "Curriculum Roadmap"}
-              </span>
-              <h2 className={landingStyles.sectionHeading}>{t.landing.cradlesTitle}</h2>
-              <p className="mt-2 text-[#4C2C17]/75">{t.landing.cradlesSubtitle}</p>
-            </div>
-            <Link
-              to="/register"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#8C5C47] text-[#F8EDE5] px-4 py-2.5 text-sm font-semibold hover:bg-[#4C2C17] transition self-start"
-            >
-              <BookOpenCheck size={17} />
-              <span>{t.auth.createAccount}</span>
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {LESSONS_LIST.map((lesson, index) => (
-              <div
-                key={lesson.slug}
-                data-anime
-                className={`${landingStyles.flatCard} p-4 flex flex-col justify-between gap-3 relative overflow-hidden`}
-              >
-                <div
-                  className="h-1.5 w-full absolute top-0 left-0"
-                  style={{ backgroundColor: lesson.accentColor }}
-                />
-                <div className="pt-1">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#8C5C47]">
-                    {index === 0 ? "00 · Intro" : `0${index} · Chapter`}
-                  </span>
-                  <h3 className="mt-1 font-display text-base font-bold text-[#4C2C17]">
-                    {pick(lesson.title)}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-[#4C2C17]/70 leading-relaxed">
-                    {pick(lesson.subtitle)}
-                  </p>
-                </div>
-                <p className="text-[11px] font-mono text-[#016180] font-semibold">
-                  {pick(lesson.era)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="meet-kai" className={landingStyles.sectionTeal}>
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#F8EDE5]">
-              <Bot size={14} />
-              AI Reflection Companion
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-bold">
-              {t.landing.meetKaiTitle}
-            </h2>
-            <p className="text-[#F8EDE5]/85 leading-relaxed text-base">
-              {t.landing.meetKaiSubtitle}
-            </p>
-            <div className="rounded-2xl bg-white/10 border border-white/15 p-4 space-y-2.5 text-sm">
-              <p className="font-semibold text-[#F8EDE5]">
-                {language === "fil"
-                  ? "Paano tumutulong si KAI sa bawat aralin:"
-                  : "How KAI guides every chapter:"}
-              </p>
-              <ul className="space-y-1.5 text-[#F8EDE5]/85 list-disc list-inside text-xs sm:text-sm">
-                <li>
-                  {language === "fil"
-                    ? "Nagbibigay ng natatanging gabay na tanong sa bawat kabihasnan."
-                    : "Asks a custom historical guide question tailored to each civilization."}
-                </li>
-                <li>
-                  {language === "fil"
-                    ? "Hinihikayat ang malalim na sagot (50+ karakter) nang may puna sa Ingles o Filipino."
-                    : "Encourages thoughtful 50+ character reflections with bilingual constructive feedback."}
-                </li>
-                <li>
-                  {language === "fil"
-                    ? "Ligtas, pang-mag-aaral, at nakatuon sa Grade 8 Araling Panlipunan."
-                    : "Safe, encouraging, and aligned to Grade 8 Araling Panlipunan competencies."}
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="bg-[#F8EDE5] rounded-3xl p-4 sm:p-6 border border-white/20 hover:shadow-2xl transition">
-            <KaiMascotCanvas />
-          </div>
-        </div>
-      </section>
+      <MeetKaiSection />
 
       <section id="trailblazers" className="py-16 sm:py-20 px-4 sm:px-6 bg-white/65">
         <div className="max-w-6xl mx-auto">

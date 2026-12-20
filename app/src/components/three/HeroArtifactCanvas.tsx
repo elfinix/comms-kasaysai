@@ -17,6 +17,7 @@ function HeroArtifactCanvas() {
   const colorTargetRef = useRef(new THREE.Color(CIVILIZATION_FACETS[0].color));
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const { pick } = useLanguage();
 
   const selectFacet = useCallback((nextIndex: number) => {
@@ -295,15 +296,18 @@ function HeroArtifactCanvas() {
 
       rootGroup.updateMatrixWorld(true);
       renderer.render(scene, camera);
+      projectHotspots();
+      rafId = window.requestAnimationFrame(animateFrame);
+    };
 
-      // Project 3D orbiting gems to 2D hotspot callouts
+    const projectHotspots = () => {
       const width = container.clientWidth;
       const height = container.clientHeight;
       orbMeshes.forEach((orb, idx) => {
         const btn = hotspotRefs.current[idx];
         if (!btn) return;
         orb.getWorldPosition(worldVec);
-        const depthZ = worldVec.z; // > 0 means closer to camera
+        const depthZ = worldVec.z;
         worldVec.project(camera);
 
         const x = (worldVec.x * 0.5 + 0.5) * width;
@@ -322,9 +326,14 @@ function HeroArtifactCanvas() {
           : "0.42";
         btn.style.zIndex = String(Math.round(depthNorm * 20) + 10);
       });
-
-      rafId = window.requestAnimationFrame(animateFrame);
     };
+
+    // Perform an immediate initial render + hotspot projection before the first rAF tick
+    rootGroup.updateMatrixWorld(true);
+    renderer.render(scene, camera);
+    projectHotspots();
+    setIsReady(true);
+
     rafId = window.requestAnimationFrame(animateFrame);
 
     return () => {
@@ -359,6 +368,18 @@ function HeroArtifactCanvas() {
   return (
     <div className="w-full flex flex-col items-center gap-3">
       <div className="relative w-full h-[320px] sm:h-[380px] overflow-visible">
+        {/* Skeleton placeholder matching the 3D Astrolabe while WebGL initializes */}
+        {!isReady && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+          >
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border-2 border-[#4C2C17]/10 flex items-center justify-center">
+              <div className="w-40 h-40 sm:w-44 sm:h-44 rounded-full ks-skeleton" />
+            </div>
+          </div>
+        )}
+
         <div
           ref={mountRef}
           role="application"
@@ -373,9 +394,9 @@ function HeroArtifactCanvas() {
             }
           }}
           aria-label="Interactive 3D Astrolabe — drag to spin, click a hotspot to switch civilizations"
-          className={`absolute -inset-12 sm:-inset-20 select-none touch-none ${
-            isDragging ? "cursor-grabbing" : "cursor-grab"
-          }`}
+          className={`absolute -inset-12 sm:-inset-20 select-none touch-none transition-opacity duration-300 ${
+            isReady ? "opacity-100" : "opacity-0"
+          } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         >
           {/* Floating 3D-tracked Civilization Callout Hotspots */}
           {CIVILIZATION_FACETS.map((civ, idx) => {
@@ -396,6 +417,7 @@ function HeroArtifactCanvas() {
                   backgroundColor: active ? civ.hex : "rgba(248, 237, 229, 0.92)",
                   color: active ? "#F8EDE5" : "#4C2C17",
                   borderColor: active ? "#F8EDE5" : civ.hex,
+                  opacity: 0,
                 }}
                 className="pointer-events-auto absolute top-0 left-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] sm:text-[11px] font-bold whitespace-nowrap backdrop-blur-xs transition-[filter,background-color,color,border-color] duration-200 hover:brightness-90 will-change-transform"
               >
@@ -410,37 +432,51 @@ function HeroArtifactCanvas() {
         </div>
       </div>
 
-      {/* Inverted Compact Civilization Card with immersive relic-reveal transition */}
-      <button
-        type="button"
-        onClick={() => selectFacet(activeIndex + 1)}
-        style={{ backgroundColor: currentFacet.hex }}
-        className="relative z-10 w-full max-w-sm rounded-2xl border border-white/20 px-4 py-3 text-left text-[#F8EDE5] overflow-hidden transition-[background-color,box-shadow] duration-500 ease-out hover:shadow-lg active:scale-[0.99]"
-      >
-        {/* Subtle sweeping sheen on civilization switch */}
-        <span
-          key={`sheen-${currentFacet.id}`}
+      {/* Inverted Compact Civilization Card (with skeleton until 3D model is ready) */}
+      {!isReady ? (
+        <div
           aria-hidden="true"
-          className="ks-sheen-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
-        />
-
-        <div key={currentFacet.id} className="ks-card-reveal relative z-10 space-y-1.5">
+          className="relative z-10 w-full max-w-sm rounded-2xl border border-[#4C2C17]/12 bg-white/70 px-4 py-3 space-y-2"
+        >
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F8EDE5]">
-              <Compass size={14} className="shrink-0 opacity-90" />
-              <span>
-                {pick(currentFacet.name)} · {currentFacet.era}
-              </span>
-            </span>
-            <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-mono font-bold text-[#F8EDE5] shrink-0">
-              {activeIndex + 1}/4
-            </span>
+            <div className="h-4 w-40 rounded-md ks-skeleton" />
+            <div className="h-4 w-10 rounded-full ks-skeleton" />
           </div>
-          <p className="text-xs text-[#F8EDE5]/90 leading-relaxed">
-            {pick(currentFacet.fact)}
-          </p>
+          <div className="h-3 w-full rounded-md ks-skeleton" />
+          <div className="h-3 w-2/3 rounded-md ks-skeleton" />
         </div>
-      </button>
+      ) : (
+        <button
+          type="button"
+          onClick={() => selectFacet(activeIndex + 1)}
+          style={{ backgroundColor: currentFacet.hex }}
+          className="relative z-10 w-full max-w-sm rounded-2xl border border-white/20 px-4 py-3 text-left text-[#F8EDE5] overflow-hidden transition-[background-color,box-shadow] duration-500 ease-out hover:shadow-lg active:scale-[0.99]"
+        >
+          {/* Subtle sweeping sheen on civilization switch */}
+          <span
+            key={`sheen-${currentFacet.id}`}
+            aria-hidden="true"
+            className="ks-sheen-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"
+          />
+
+          <div key={currentFacet.id} className="ks-card-reveal relative z-10 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#F8EDE5]">
+                <Compass size={14} className="shrink-0 opacity-90" />
+                <span>
+                  {pick(currentFacet.name)} · {currentFacet.era}
+                </span>
+              </span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-mono font-bold text-[#F8EDE5] shrink-0">
+                {activeIndex + 1}/4
+              </span>
+            </div>
+            <p className="text-xs text-[#F8EDE5]/90 leading-relaxed">
+              {pick(currentFacet.fact)}
+            </p>
+          </div>
+        </button>
+      )}
     </div>
   );
 }

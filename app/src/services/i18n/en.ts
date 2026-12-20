@@ -53,7 +53,7 @@ export const en = {
     heroHint: "Drag or click the 3D Astrolabe to inspect each ancient cradle",
     aboutTitle: "About KASAYSAI",
     aboutSubtitle:
-      "Built for Grade 8 Filipino learners to transform history from static textbook pages into living, bilingual, interactive journeys.",
+      "Built for Grade 8 learners to transform history from static textbook pages into living, bilingual, interactive journeys.",
     trailblazersTitle: "The Trailblazers",
     trailblazersSubtitle: "Meet the educators, engineers, and designers crafting KASAYSAI.",
     meetKaiTitle: "Meet KAI",

@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
@@ -9,6 +9,7 @@ import FloatingLangToggle from "../../components/layout/FloatingLangToggle";
 import HeroArtifactCanvas from "../../components/three/HeroArtifactCanvas";
 import LandingHeader from "./components/LandingHeader";
 import LandingSections from "./components/LandingSections";
+import KaiSidePeek from "./components/KaiSidePeek";
 import { useHeroBubbles } from "./hooks/useHeroBubbles";
 import { useTypewriterCycle } from "./hooks/useTypewriterCycle";
 import { HERO_STATS, HERO_TYPEWRITER_WORDS } from "./Landing.constants";
@@ -21,6 +22,7 @@ function Landing() {
 
   const { currentUser } = useAuth();
   const { t, pick, language } = useLanguage();
+  const [isCtaHovered, setIsCtaHovered] = useState(false);
 
   const { text: typedWord } = useTypewriterCycle({
     words: HERO_TYPEWRITER_WORDS[language],
@@ -49,8 +51,11 @@ function Landing() {
           className={landingStyles.heroBubblesLayer}
         />
 
+        {/* Playful KAI side-peek when hovering "Let's Learn!" */}
+        <KaiSidePeek visible={isCtaHovered} />
+
         <div className={landingStyles.heroGrid}>
-          <div className="lg:col-span-6 space-y-6" data-anime>
+          <div className="lg:col-span-6 space-y-6">
             <h1 className={landingStyles.heroTitle}>
               {language === "fil" ? (
                 <>
@@ -90,7 +95,12 @@ function Landing() {
             <p className={landingStyles.heroSubtitle}>{t.landing.heroSubtitle}</p>
 
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <Link to={studentCtaTarget} className={landingStyles.primaryCta}>
+              <Link
+                to={studentCtaTarget}
+                onMouseEnter={() => setIsCtaHovered(true)}
+                onMouseLeave={() => setIsCtaHovered(false)}
+                className={landingStyles.primaryCta}
+              >
                 <span>
                   {currentUser?.role === "student"
                     ? t.landing.goToStudentPanel
@@ -113,34 +123,39 @@ function Landing() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-3 gap-3 pt-3 max-w-lg">
+            <div className={landingStyles.statStrip}>
               {HERO_STATS.map((item) => {
                 const tileContent = (
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2">
+                  <>
+                    <div className="flex items-center gap-2">
                       <span
-                        className={`font-display text-xl sm:text-2xl font-bold leading-none ${item.color}`}
+                        className={`font-display text-2xl sm:text-[1.75rem] font-bold leading-none ${item.color}`}
                       >
                         {item.value}
                       </span>
                       <span
-                        className={`w-7 h-7 rounded-lg inline-flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105 ${item.iconBg}`}
+                        className={`w-6 h-6 rounded-md inline-flex items-center justify-center shrink-0 ${item.iconBg}`}
                       >
                         {item.icon}
                       </span>
                     </div>
-                    <p className="text-[11px] font-bold tracking-wide text-[#4C2C17]/75 truncate">
+                    <p
+                      className={`text-[11px] font-bold uppercase tracking-wider text-[#4C2C17]/70 ${
+                        item.href
+                          ? "group-hover:text-[#016180] group-hover:underline underline-offset-2 transition-colors"
+                          : ""
+                      }`}
+                    >
                       {pick(item.label)}
                     </p>
-                  </div>
+                  </>
                 );
 
                 return item.href ? (
                   <a
                     key={item.value}
                     href={item.href}
-                    style={{ borderTopColor: item.accentHex }}
-                    className={`${landingStyles.statTile} block`}
+                    className={landingStyles.statTile}
                     title={
                       language === "fil"
                         ? "Tingnan ang 5 kabanata"
@@ -150,11 +165,7 @@ function Landing() {
                     {tileContent}
                   </a>
                 ) : (
-                  <div
-                    key={item.value}
-                    style={{ borderTopColor: item.accentHex }}
-                    className={landingStyles.statTile}
-                  >
+                  <div key={item.value} className={landingStyles.statTile}>
                     {tileContent}
                   </div>
                 );
@@ -162,7 +173,7 @@ function Landing() {
             </div>
           </div>
 
-          <div className="lg:col-span-6" data-anime>
+          <div className="lg:col-span-6">
             <HeroArtifactCanvas />
           </div>
         </div>

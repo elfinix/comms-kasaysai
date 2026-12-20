@@ -121,7 +121,7 @@ export const MESOPOTAMIA_LESSON: LessonContent = {
     fil: "Ang lupain sa pagitan ng mga ilog Tigris at Euphrates",
   },
   era: { en: "c. 3500 BCE – 539 BCE", fil: "c. 3500 BCE – 539 BCE" },
-  region: { en: "Fertile Crescent (Modern Iraq)", fil: "Fertile Crescent (Kasalukuyang Iraq)" },
+  region: { en: "Fertile Crescent", fil: "Fertile Crescent" },
   estimatedMinutes: 14,
   hasQuiz: true,
   accentColor: "#8C5C47",
