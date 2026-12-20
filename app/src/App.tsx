@@ -10,6 +10,7 @@ import { LanguageProvider } from "./context/LanguageContext";
 import { PreferencesProvider } from "./context/PreferencesContext";
 import AppShell from "./components/layout/AppShell";
 import LanguageSkeleton from "./components/layout/LanguageSkeleton";
+import ScrollProgressRail from "./components/layout/ScrollProgressRail";
 import Landing from "./pages/landing/Landing";
 import Register from "./pages/auth/register/Register";
 import StudentLogin from "./pages/auth/student-login/StudentLogin";
@@ -191,6 +192,7 @@ function App() {
         <AuthProvider>
           <PreferencesProvider>
             <LanguageSkeleton />
+            <ScrollProgressRail />
             <RouterProvider router={router} />
           </PreferencesProvider>
         </AuthProvider>

@@ -6,23 +6,37 @@
   --ks-espresso: #4C2C17;
 }
 
-/* Subtle custom scrollbars aligned with KASAYSAI palette */
+/* Hide root scrollbar gutter so full-bleed sections touch the viewport edge */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Subtle custom scrollbars for inner scrollable containers */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8EDE5;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(74, 140, 176, 0.45);
+  background: #B8823A;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #016180;
+  background: #8C5C47;
 }
 
 /* Soft parchment surface card */
