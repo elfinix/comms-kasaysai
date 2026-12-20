@@ -50,6 +50,14 @@ export interface RegisterInstructorPayload {
   password: string;
 }
 
+export interface UpdateProfilePayload {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+  gender: Gender;
+}
+
 interface DataContextValue {
   students: StudentUser[];
   instructors: InstructorUser[];
@@ -91,6 +99,11 @@ interface DataContextValue {
     role: UserRole,
     preferences: UserPreferences
   ) => Promise<ServiceResult<UserPreferences>>;
+  updateUserProfile: (
+    userId: string,
+    role: UserRole,
+    payload: UpdateProfilePayload
+  ) => Promise<ServiceResult<void>>;
 }
 
 const DataContext = createContext<DataContextValue | null>(null);
@@ -377,6 +390,46 @@ export function DataProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const updateUserProfile = useCallback(
+    async (
+      userId: string,
+      role: UserRole,
+      payload: UpdateProfilePayload
+    ): Promise<ServiceResult<void>> => {
+      const firstName = payload.firstName.trim();
+      const middleName = payload.middleName.trim();
+      const lastName = payload.lastName.trim();
+      const suffix = payload.suffix.trim();
+
+      if (!firstName || !lastName) {
+        return {
+          ok: false,
+          error: "First name and last name are required.",
+        };
+      }
+
+      if (role === "student") {
+        setStudents((prev) =>
+          prev.map((s) =>
+            s.id === userId
+              ? { ...s, firstName, middleName, lastName, suffix, gender: payload.gender }
+              : s
+          )
+        );
+      } else {
+        setInstructors((prev) =>
+          prev.map((i) =>
+            i.id === userId
+              ? { ...i, firstName, middleName, lastName, suffix, gender: payload.gender }
+              : i
+          )
+        );
+      }
+      return { ok: true };
+    },
+    []
+  );
+
   const value = useMemo<DataContextValue>(
     () => ({
       students,
@@ -392,6 +445,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       submitQuizAttempt,
       resetStudentPassword,
       updatePreferences,
+      updateUserProfile,
     }),
     [
       students,
@@ -407,6 +461,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       submitQuizAttempt,
       resetStudentPassword,
       updatePreferences,
+      updateUserProfile,
     ]
   );
 

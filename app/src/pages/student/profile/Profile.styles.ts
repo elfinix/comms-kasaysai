@@ -1,7 +1,10 @@
 export const studentProfileStyles = {
-  bannerGrad: "h-24 bg-gradient-to-r from-[#016180] via-[#4A8CB0] to-[#8C5C47]",
-  detailTile: "rounded-xl bg-[#F8EDE5]/70 p-3",
-  prefGroup: "rounded-2xl bg-[#F8EDE5]/65 border border-[#4C2C17]/12 p-4 space-y-2.5",
+  heroBanner:
+    "relative overflow-hidden text-[#F8EDE5] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5",
   downloadBtn:
-    "inline-flex items-center justify-center gap-2 rounded-xl bg-[#8C5C47] hover:bg-[#4C2C17] text-[#F8EDE5] px-5 py-2.5 text-xs sm:text-sm font-bold shadow-md transition",
+    "group inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#E3B261] hover:bg-[#F3DEC5] text-[#2A160B] font-bold px-5 text-xs sm:text-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20 active:scale-[0.98] transition-all duration-200 shrink-0 whitespace-nowrap",
+  detailTile:
+    "rounded-2xl bg-[#FDF9F6] border border-[#4C2C17]/10 px-4 py-3.5",
+  prefGroup:
+    "rounded-2xl bg-[#FDF9F6] border border-[#4C2C17]/10 p-4 sm:p-5 space-y-3",
 } as const;

@@ -84,7 +84,9 @@ function Dashboard() {
               {t.student.welcomeBack}
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold mt-0.5 text-[#FBF4EE] truncate">
-              {studentUser.firstName} {studentUser.lastName}
+              {[studentUser.firstName, studentUser.lastName, studentUser.suffix]
+                .filter(Boolean)
+                .join(" ")}
             </h1>
             <p className="text-xs font-mono text-[#F8EDE5]/75 mt-1">
               LRN: {studentUser.lrn}

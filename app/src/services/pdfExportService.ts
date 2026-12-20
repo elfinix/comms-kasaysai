@@ -21,6 +21,80 @@ export function formatFullName(user: {
     .join(" ");
 }
 
+function drawKasaysaiPdfLogo(doc: jsPDF, x: number, y: number, size: number): void {
+  // Espresso rounded tile with subtle golden border
+  doc.setFillColor(76, 44, 23);
+  doc.setDrawColor(227, 178, 97);
+  doc.setLineWidth(1.2);
+  doc.roundedRect(x, y, size, size, size * 0.22, size * 0.22, "FD");
+
+  const cx = x + size / 2;
+  const cy = y + size / 2;
+  const r = size * 0.26;
+  const rayOuter = size * 0.36;
+
+  // 8-ray golden sun / astrolabe ticks
+  doc.setDrawColor(227, 178, 97);
+  doc.setLineWidth(1.4);
+  doc.setLineCap("round");
+  for (let i = 0; i < 8; i++) {
+    const angle = (i * Math.PI) / 4;
+    const x1 = cx + Math.cos(angle) * (r + size * 0.02);
+    const y1 = cy + Math.sin(angle) * (r + size * 0.02);
+    const x2 = cx + Math.cos(angle) * rayOuter;
+    const y2 = cy + Math.sin(angle) * rayOuter;
+    doc.line(x1, y1, x2, y2);
+  }
+
+  // Golden astrolabe ring
+  doc.circle(cx, cy, r, "S");
+
+  // Crisp cream vector K inside ring
+  doc.setDrawColor(248, 237, 229);
+  doc.setLineWidth(2.6);
+  doc.setLineCap("round");
+  doc.setLineJoin("round");
+  const kTop = cy - size * 0.11;
+  const kBot = cy + size * 0.11;
+  const kLeft = cx - size * 0.075;
+  const kRight = cx + size * 0.09;
+  doc.line(kLeft, kTop, kLeft, kBot);
+  doc.line(kRight, kTop, kLeft + size * 0.015, cy);
+  doc.line(kLeft + size * 0.015, cy, kRight + size * 0.005, kBot);
+}
+
+function drawPdfFooters(doc: jsPDF, language: Language): void {
+  const pageCount = doc.getNumberOfPages();
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const footerLineY = pageH - 42;
+  const footerTextY = pageH - 26;
+
+  for (let i = 1; i <= pageCount; i++) {
+    doc.setPage(i);
+    doc.setDrawColor(76, 44, 23);
+    doc.setLineWidth(0.5);
+    doc.line(40, footerLineY, pageW - 40, footerLineY);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(120, 92, 74);
+    doc.text(
+      language === "fil"
+        ? "Binuo mula sa KASAYSAI · Grade 8 Araling Panlipunan"
+        : "Generated from KASAYSAI · Grade 8 Araling Panlipunan",
+      40,
+      footerTextY
+    );
+    doc.text(
+      language === "fil" ? `Pahina ${i} ng ${pageCount}` : `Page ${i} of ${pageCount}`,
+      pageW - 40,
+      footerTextY,
+      { align: "right" }
+    );
+  }
+}
+
 export function exportStudentProgressPdf(
   student: StudentUser,
   progress: StudentProgressRecord,
@@ -33,13 +107,16 @@ export function exportStudentProgressPdf(
     day: "numeric",
   });
 
-  // Header Banner
+  // Header Banner with generous padding below generated date + logo in upper right
   doc.setFillColor(1, 97, 128);
-  doc.rect(0, 0, 595, 86, "F");
+  doc.rect(0, 0, 595, 106, "F");
+  doc.setFillColor(227, 178, 97);
+  doc.rect(0, 106, 595, 3, "F");
+
   doc.setTextColor(248, 237, 229);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(20);
-  doc.text("KASAYSAI", 40, 38);
+  doc.setFontSize(21);
+  doc.text("KASAYSAI", 40, 42);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(11);
   doc.text(
@@ -47,20 +124,23 @@ export function exportStudentProgressPdf(
       ? "Ulat ng Pag-usad ng Mag-aaral · Grade 8 Araling Panlipunan"
       : "Student Progress Report · Grade 8 Araling Panlipunan",
     40,
-    58
+    62
   );
-  doc.setFontSize(9);
-  doc.text(`Generated: ${dateStr}`, 40, 74);
+  doc.setFontSize(9.5);
+  doc.setTextColor(235, 225, 215);
+  doc.text(`Generated: ${dateStr}`, 40, 82);
+
+  drawKasaysaiPdfLogo(doc, 505, 28, 50);
 
   // Student Metadata
   doc.setTextColor(76, 44, 23);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(12);
-  doc.text(formatFullName(student), 40, 114);
+  doc.text(formatFullName(student), 40, 136);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.text(`Student LRN: ${student.lrn}`, 40, 132);
-  doc.text(`Section: ${student.section}  |  Gender: ${student.gender}`, 40, 148);
+  doc.text(`Student LRN: ${student.lrn}`, 40, 154);
+  doc.text(`Gender: ${student.gender}`, 40, 170);
 
   // KPI Summary
   const attempts = QUIZ_LESSONS.map((slug) => progress.quizAttempts[slug]).filter(Boolean);
@@ -73,7 +153,7 @@ export function exportStudentProgressPdf(
   const reflectionCount = Object.keys(progress.reflections).length;
 
   autoTable(doc, {
-    startY: 166,
+    startY: 188,
     head: [["Lessons Completed", "Quiz Average", "Achievements Earned", "KAI Reflections"]],
     body: [
       [
@@ -128,8 +208,10 @@ export function exportStudentProgressPdf(
     body: earnedRows.length > 0 ? earnedRows : [["No achievements earned yet", "—"]],
     headStyles: { fillColor: [140, 92, 71], textColor: 255 },
     styles: { fontSize: 9.5 },
+    margin: { bottom: 60 },
   });
 
+  drawPdfFooters(doc, language);
   doc.save(`KASAYSAI_Progress_${student.lrn}.pdf`);
 }
 
@@ -147,19 +229,25 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
   const today = new Date().toISOString().slice(0, 10);
 
   doc.setFillColor(1, 97, 128);
-  doc.rect(0, 0, 595, 86, "F");
+  doc.rect(0, 0, 595, 106, "F");
+  doc.setFillColor(227, 178, 97);
+  doc.rect(0, 106, 595, 3, "F");
   doc.setTextColor(248, 237, 229);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(19);
-  doc.text("KASAYSAI · Instructor Demographic & Cohort Report", 40, 38);
+  doc.setFontSize(18);
+  doc.text("KASAYSAI · Instructor Report", 40, 42);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text(
     `Instructor: ${formatFullName(instructor)} (${instructor.department} · ${instructor.subject})`,
     40,
-    58
+    62
   );
-  doc.text(`Filter: Gender = ${genderFilter}  |  Generated: ${today}`, 40, 74);
+  doc.setFontSize(9.5);
+  doc.setTextColor(235, 225, 215);
+  doc.text(`Filter: Gender = ${genderFilter}  |  Generated: ${today}`, 40, 82);
+
+  drawKasaysaiPdfLogo(doc, 505, 28, 50);
 
   // Gender Breakdown
   const genders: Array<"male" | "female" | "non-binary"> = ["male", "female", "non-binary"];
@@ -189,7 +277,7 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
   });
 
   autoTable(doc, {
-    startY: 108,
+    startY: 128,
     head: [["Gender Cohort", "Students", "Avg Completion", "Avg Quiz Score"]],
     body: genderRows,
     headStyles: { fillColor: [1, 97, 128], textColor: 255 },
@@ -255,7 +343,9 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
     body: rosterRows,
     headStyles: { fillColor: [140, 92, 71], textColor: 255 },
     styles: { fontSize: 8.5 },
+    margin: { bottom: 60 },
   });
 
+  drawPdfFooters(doc, language);
   doc.save(`KASAYSAI_Instructor_Report_${today}.pdf`);
 }

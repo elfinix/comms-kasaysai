@@ -144,8 +144,8 @@ function History() {
             <BookOpenCheck size={30} className="mx-auto text-[#8C5C47]" />
             <p className="text-sm font-semibold text-[#4C2C17] max-w-md mx-auto">
               {language === "fil"
-                ? "Wala ka pang natatapos na aralin. Simulan ang A Civil Introduction ngayon!"
-                : "You have not completed any lessons yet. Begin with A Civil Introduction to start your timeline!"}
+                ? "Wala ka pang natatapos na aralin. Simulan ang 'A Civil Introduction' na modyul ngayon!"
+                : "You have not completed any lessons yet. Begin learning to start your timeline!"}
             </p>
             <Link
               to="/student/learning/introduction"

@@ -215,7 +215,9 @@ function AppShell() {
             {!collapsed && (
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#F8EDE5] truncate">
-                  {currentUser.firstName} {currentUser.lastName}
+                  {[currentUser.firstName, currentUser.lastName, currentUser.suffix]
+                    .filter(Boolean)
+                    .join(" ")}
                 </p>
                 <p className="text-[11px] text-[#F8EDE5]/65 font-mono truncate">
                   {currentUser.role === "student"
