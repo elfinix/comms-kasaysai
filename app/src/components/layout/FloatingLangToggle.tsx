@@ -22,21 +22,21 @@ function FloatingLangToggle({ raised = false }: FloatingLangToggleProps) {
       <Languages size={17} />
       <span className="text-xs font-bold tracking-wider flex items-center gap-1.5">
         <span
-          className={
+          className={`px-1.5 py-0.5 rounded transition-colors ${
             language === "en"
-              ? "px-1.5 py-0.5 rounded bg-[#F8EDE5] text-[#016180]"
-              : "opacity-75"
-          }
+              ? "bg-[#F8EDE5] text-[#016180]"
+              : "opacity-75 hover:opacity-100"
+          }`}
         >
           EN
         </span>
         <span className="opacity-50">/</span>
         <span
-          className={
+          className={`px-1.5 py-0.5 rounded transition-colors ${
             language === "fil"
-              ? "px-1.5 py-0.5 rounded bg-[#8C5C47] text-[#F8EDE5]"
-              : "opacity-75"
-          }
+              ? "bg-[#E3B261] text-[#2A160B]"
+              : "opacity-75 hover:opacity-100"
+          }`}
         >
           FIL
         </span>

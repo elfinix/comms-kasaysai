@@ -233,7 +233,9 @@ function TrailblazersSection() {
                   ·
                 </span>
                 <p className="text-xs font-semibold text-[#016180] group-hover:text-[#E3B261] transition-colors duration-300">
-                  Solutions Engineer
+                  {language === "fil"
+                    ? "Inhinyerong Pangsolusyon"
+                    : "Solutions Engineer"}
                 </p>
               </div>
               <p className="text-xs text-[#4C2C17]/65 group-hover:text-[#F8EDE5]/80 mt-0.5 transition-colors duration-300">

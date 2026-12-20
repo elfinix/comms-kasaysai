@@ -9,16 +9,16 @@ import type {
 export const LESSON_ORDER: LessonSlug[] = [
   "introduction",
   "mesopotamia",
-  "ancient-egypt",
   "indus-valley",
   "ancient-china",
+  "ancient-egypt",
 ];
 
 export const QUIZ_LESSONS: QuizLessonSlug[] = [
   "mesopotamia",
-  "ancient-egypt",
   "indus-valley",
   "ancient-china",
+  "ancient-egypt",
 ];
 
 export const ACHIEVEMENTS: AchievementDefinition[] = [
@@ -59,8 +59,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       fil: "Naglakbay sa mga piramide at natapos ang pagsusulit sa Sinaunang Ehipto.",
     },
     criteria: {
-      en: "Complete Across Ancient Egypt",
-      fil: "Tapusin ang Across Ancient Egypt",
+      en: "Complete Ancient Egypt and Beyond",
+      fil: "Tapusin ang Ancient Egypt and Beyond",
     },
     iconName: "Sun",
   },
@@ -87,8 +87,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       fil: "Nalakbay ang Silk Road at natapos ang pagsusulit sa Sinaunang Tsina.",
     },
     criteria: {
-      en: "Complete Ancient China and Beyond",
-      fil: "Tapusin ang Ancient China and Beyond",
+      en: "Complete Across Ancient China",
+      fil: "Tapusin ang Across Ancient China",
     },
     iconName: "Crown",
   },
@@ -153,8 +153,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     category: "milestone",
     title: { en: "Chronicle Conqueror", fil: "Manlulupig ng Kasaysayan" },
     description: {
-      en: "Completed all 5 KASAYSAI lessons from Introduction to Ancient China.",
-      fil: "Natapos ang lahat ng 5 aralin sa KASAYSAI mula Panimula hanggang Sinaunang Tsina.",
+      en: "Completed all 5 KASAYSAI lessons from Introduction to Ancient Egypt.",
+      fil: "Natapos ang lahat ng 5 aralin sa KASAYSAI mula Panimula hanggang Sinaunang Ehipto.",
     },
     criteria: {
       en: "Complete all 5 lessons",

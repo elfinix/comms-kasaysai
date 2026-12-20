@@ -26,19 +26,6 @@ export const CIVILIZATION_FACETS: CivilizationFacet[] = [
     hex: "#8C5C47",
   },
   {
-    id: "ancient-egypt",
-    name: { en: "Ancient Egypt", fil: "Sinaunang Ehipto" },
-    shortName: { en: "Egypt", fil: "Ehipto" },
-    era: "3100 BCE",
-    region: { en: "Nile River Valley", fil: "Lambak ng Nilo" },
-    fact: {
-      en: "Pyramids of Giza, sacred hieroglyphs, papyrus scrolls & solar calendars.",
-      fil: "Mga Piramide ng Giza, hieroglyphics, papyrus at kalendaryong solar.",
-    },
-    color: 0xb8843c,
-    hex: "#B8843C",
-  },
-  {
     id: "indus-valley",
     name: { en: "Indus Valley", fil: "Lambak ng Indus" },
     shortName: { en: "Indus", fil: "Indus" },
@@ -63,5 +50,18 @@ export const CIVILIZATION_FACETS: CivilizationFacet[] = [
     },
     color: 0x016180,
     hex: "#016180",
+  },
+  {
+    id: "ancient-egypt",
+    name: { en: "Ancient Egypt", fil: "Sinaunang Ehipto" },
+    shortName: { en: "Egypt", fil: "Ehipto" },
+    era: "3100 BCE",
+    region: { en: "Nile River Valley", fil: "Lambak ng Nilo" },
+    fact: {
+      en: "Pyramids of Giza, sacred hieroglyphs, papyrus scrolls & solar calendars.",
+      fil: "Mga Piramide ng Giza, hieroglyphics, papyrus at kalendaryong solar.",
+    },
+    color: 0xb8843c,
+    hex: "#B8843C",
   },
 ];

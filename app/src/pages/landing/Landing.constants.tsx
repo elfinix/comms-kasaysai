@@ -13,8 +13,8 @@ export interface LandingPillar {
 }
 
 export const HERO_TYPEWRITER_WORDS: Record<Language, readonly string[]> = {
-  en: ["Civilizations", "Mesopotamia", "Egypt", "Indus Valley", "China"],
-  fil: ["Kabihasnan", "Mesopotamia", "Ehipto", "Lambak ng Indus", "Tsina"],
+  en: ["Civilizations", "Mesopotamia", "Indus Valley", "China", "Egypt"],
+  fil: ["Kabihasnan", "Mesopotamia", "Lambak ng Indus", "Tsina", "Ehipto"],
 };
 
 export const LANDING_PILLARS: LandingPillar[] = [
@@ -47,7 +47,7 @@ export const LANDING_PILLARS: LandingPillar[] = [
     accentHex: "#E3B261",
     iconBg: "bg-[#9E6B24] text-[#FBF4EE]",
     icon: <Bot size={22} />,
-    title: { en: "Reflections with KAI's Guidance", fil: "Pagninilay kasama si KAI" },
+    title: { en: "Reflections with KAI's Guidance", fil: "Repleksyong kasama si KAI" },
     desc: {
       en: "Deepen historical thinking with thoughtful chapter questions and student-friendly AI feedback.",
       fil: "Palalimin ang pag-unawa sa kasaysayan gamit ang mga gabay na tanong at puna ni KAI.",

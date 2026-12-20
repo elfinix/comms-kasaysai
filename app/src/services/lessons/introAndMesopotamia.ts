@@ -17,8 +17,8 @@ export const INTRO_LESSON: LessonContent = {
   hasQuiz: false,
   accentColor: "#016180",
   introduction: {
-    en: "Welcome to KASAYSAI! Before exploring Mesopotamia, Ancient Egypt, the Indus Valley, and Ancient China, let's understand why early humans settled near rivers and how villages grew into thriving civilizations.",
-    fil: "Maligayang pagdating sa KASAYSAI! Bago natin lakbayin ang Mesopotamia, Sinaunang Ehipto, Lambak ng Indus, at Sinaunang Tsina, alamin muna natin kung bakit nanirahan malapit sa ilog ang mga sinaunang tao at paano lumago ang mga pamayanan bilang kabihasnan.",
+    en: "Welcome to KASAYSAI! Before exploring Mesopotamia, the Indus Valley, Ancient China, and Ancient Egypt, let's understand why early humans settled near rivers and how villages grew into thriving civilizations.",
+    fil: "Maligayang pagdating sa KASAYSAI! Bago natin lakbayin ang Mesopotamia, Lambak ng Indus, Sinaunang Tsina, at Sinaunang Ehipto, alamin muna natin kung bakit nanirahan malapit sa ilog ang mga sinaunang tao at paano lumago ang mga pamayanan bilang kabihasnan.",
   },
   sections: [
     {

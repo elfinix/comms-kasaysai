@@ -2,10 +2,10 @@ import type { LessonContent } from "../types";
 
 export const EGYPT_LESSON: LessonContent = {
   slug: "ancient-egypt",
-  order: 2,
+  order: 4,
   title: {
-    en: "Across Ancient Egypt",
-    fil: "Sa Kabila ng Sinaunang Ehipto",
+    en: "Ancient Egypt and Beyond",
+    fil: "Sinaunang Ehipto at Higit Pa",
   },
   subtitle: {
     en: "Gift of the Nile: pharaohs, hieroglyphs, and eternal monuments",
@@ -134,7 +134,7 @@ export const EGYPT_LESSON: LessonContent = {
 
 export const INDUS_LESSON: LessonContent = {
   slug: "indus-valley",
-  order: 3,
+  order: 2,
   title: {
     en: "Revolutionary Indus Valley",
     fil: "Rebolusyonaryong Lambak ng Indus",
@@ -266,10 +266,10 @@ export const INDUS_LESSON: LessonContent = {
 
 export const CHINA_LESSON: LessonContent = {
   slug: "ancient-china",
-  order: 4,
+  order: 3,
   title: {
-    en: "Ancient China and Beyond",
-    fil: "Sinaunang Tsina at Higit Pa",
+    en: "Across Ancient China",
+    fil: "Sa Kabila ng Sinaunang Tsina",
   },
   subtitle: {
     en: "Yellow River dynasties, philosophies, and the Silk Road",

@@ -289,14 +289,14 @@ const RAW_PROGRESS: StudentProgressRecord[] = [
     unlockedAchievements: [],
     achievementDates: {},
   },
-  // Completed through Indus Valley (4/5)
+  // Completed through Ancient China (4/5)
   {
     studentLrn: "109876543213",
-    completedLessons: ["introduction", "mesopotamia", "ancient-egypt", "indus-valley"],
+    completedLessons: ["introduction", "mesopotamia", "indus-valley", "ancient-china"],
     quizAttempts: {
       mesopotamia: buildMockAttempt("109876543213", "mesopotamia", 4, 5, "2026-12-03T10:00:00.000Z", 182),
-      "ancient-egypt": buildMockAttempt("109876543213", "ancient-egypt", 4, 5, "2026-12-06T10:30:00.000Z", 190),
-      "indus-valley": buildMockAttempt("109876543213", "indus-valley", 3, 5, "2026-12-11T14:00:00.000Z", 210),
+      "indus-valley": buildMockAttempt("109876543213", "indus-valley", 3, 5, "2026-12-06T10:30:00.000Z", 210),
+      "ancient-china": buildMockAttempt("109876543213", "ancient-china", 4, 5, "2026-12-11T14:00:00.000Z", 190),
     },
     reflections: {
       introduction: {
@@ -315,13 +315,13 @@ const RAW_PROGRESS: StudentProgressRecord[] = [
     unlockedAchievements: [],
     achievementDates: {},
   },
-  // Completed through Ancient Egypt (3/5)
+  // Completed through Indus Valley (3/5)
   {
     studentLrn: "109876543214",
-    completedLessons: ["introduction", "mesopotamia", "ancient-egypt"],
+    completedLessons: ["introduction", "mesopotamia", "indus-valley"],
     quizAttempts: {
       mesopotamia: buildMockAttempt("109876543214", "mesopotamia", 5, 5, "2026-12-04T09:00:00.000Z", 150),
-      "ancient-egypt": buildMockAttempt("109876543214", "ancient-egypt", 3, 5, "2026-12-08T11:20:00.000Z", 205),
+      "indus-valley": buildMockAttempt("109876543214", "indus-valley", 3, 5, "2026-12-08T11:20:00.000Z", 205),
     },
     reflections: {},
     unlockedAchievements: [],
@@ -382,7 +382,7 @@ export const TRAILBLAZERS: TrailblazerMember[] = [
   {
     id: "tb-1",
     name: "Gabriel M. Cayanan",
-    role: { en: "Project Contributor", fil: "Tagapag-ambag sa Proyekto" },
+    role: { en: "Project Contributor", fil: "Kontributor ng Proyekto" },
     bio: {
       en: "Member profile bio coming soon.",
       fil: "Idaragdag sa lalong madaling panahon.",
@@ -395,7 +395,7 @@ export const TRAILBLAZERS: TrailblazerMember[] = [
   {
     id: "tb-2",
     name: "Micco Jay P. Cortez",
-    role: { en: "Project Contributor", fil: "Tagapag-ambag sa Proyekto" },
+    role: { en: "Project Contributor", fil: "Kontributor ng Proyekto" },
     bio: {
       en: "Member profile bio coming soon.",
       fil: "Idaragdag sa lalong madaling panahon.",
@@ -408,7 +408,7 @@ export const TRAILBLAZERS: TrailblazerMember[] = [
   {
     id: "tb-3",
     name: "Nina Marie T. Manansala",
-    role: { en: "Project Contributor", fil: "Tagapag-ambag sa Proyekto" },
+    role: { en: "Project Contributor", fil: "Kontributor ng Proyekto" },
     bio: {
       en: "Member profile bio coming soon.",
       fil: "Idaragdag sa lalong madaling panahon.",
@@ -421,7 +421,7 @@ export const TRAILBLAZERS: TrailblazerMember[] = [
   {
     id: "tb-4",
     name: "Clarence P. Romance",
-    role: { en: "Project Contributor", fil: "Tagapag-ambag sa Proyekto" },
+    role: { en: "Project Contributor", fil: "Kontributor ng Proyekto" },
     bio: {
       en: "Member profile bio coming soon.",
       fil: "Idaragdag sa lalong madaling panahon.",
