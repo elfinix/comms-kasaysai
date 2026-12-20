@@ -12,6 +12,7 @@ import {
 import { useAuth } from "../../../context/AuthContext";
 import { useData } from "../../../context/DataContext";
 import { useLanguage } from "../../../context/LanguageContext";
+import { usePreferences } from "../../../context/PreferencesContext";
 import { LESSON_ORDER, QUIZ_LESSONS } from "../../../services/achievementEngine";
 import { LESSONS_BY_SLUG } from "../../../services/lessonsData";
 import type { LessonSlug, QuizLessonSlug } from "../../../services/types";
@@ -28,6 +29,7 @@ function History() {
   const { studentUser } = useAuth();
   const { getStudentProgress } = useData();
   const { t, pick, language } = useLanguage();
+  const { effectiveMobileView } = usePreferences();
   const [expandedSlug, setExpandedSlug] = useState<LessonSlug | null>(null);
 
   if (!studentUser) return null;
@@ -206,8 +208,14 @@ function History() {
                           <div className="flex flex-wrap items-center gap-2 text-xs">
                             {attempt ? (
                               <>
-                                {/* Constructive warm ochre/yellow score chip (no red!) */}
-                                <span className="inline-flex items-center gap-1 rounded-full border border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24] px-2.5 py-0.5 font-mono font-bold">
+                                {/* Constructive warm ochre score chip; reversed solid gold for perfect 100% */}
+                                <span
+                                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono font-bold ${
+                                    attempt.percentage === 100
+                                      ? "border-[#CA8A04] bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] text-[#2A160B] shadow-xs"
+                                      : "border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24]"
+                                  }`}
+                                >
                                   <Trophy size={11} />
                                   {attempt.score}/{attempt.totalQuestions} (
                                   {attempt.percentage}%)
@@ -256,7 +264,7 @@ function History() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2 shrink-0 self-start sm:self-center">
+                        <div className="flex flex-wrap items-center gap-2 shrink-0 self-start sm:self-center">
                           {reflection && (
                             <button
                               type="button"
@@ -282,6 +290,17 @@ function History() {
                           >
                             {language === "fil" ? "Balikan" : "Review"}
                           </Link>
+                          {attempt && effectiveMobileView && (
+                            <Link
+                              to={`/student/learning/${slug}/quiz/results`}
+                              className="inline-flex items-center gap-1 rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#FBF4EE] px-4 py-2 text-xs font-bold transition-colors"
+                            >
+                              <span>
+                                {language === "fil" ? "Resulta" : "Quiz Results"}
+                              </span>
+                              <ArrowRight size={13} />
+                            </Link>
+                          )}
                         </div>
                       </div>
 
@@ -323,8 +342,8 @@ function History() {
                       )}
                     </div>
 
-                    {/* Right-edge accent strip expanding smoothly to reveal Quiz Results */}
-                    {attempt ? (
+                    {/* Right-edge accent strip expanding smoothly to reveal Quiz Results (desktop only) */}
+                    {attempt && !effectiveMobileView ? (
                       <Link
                         to={`/student/learning/${slug}/quiz/results`}
                         title={
@@ -344,8 +363,10 @@ function History() {
                     ) : (
                       <div
                         aria-hidden="true"
-                        className="shrink-0 w-[8px]"
-                        style={{ backgroundColor: lesson.accentColor }}
+                        className="shrink-0 w-[6px] sm:w-[8px]"
+                        style={{
+                          backgroundColor: attempt ? "#016180" : lesson.accentColor,
+                        }}
                       />
                     )}
                   </div>
