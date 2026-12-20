@@ -179,12 +179,18 @@ function TrailblazersSection() {
         {/* Full-Width Balanced Developer Strip with Matching Fizz Inversion */}
         <div
           data-anime
-          className="group relative overflow-hidden mt-6 rounded-2xl bg-white/95 border border-[#4C2C17]/12 border-l-4 border-l-[#4C2C17] px-5 pt-4 pb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-transparent hover:shadow-lg hover:shadow-[#4C2C17]/20"
+          className="group relative overflow-hidden mt-6 rounded-2xl bg-white/95 border border-[#4C2C17]/12 px-5 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[#4C2C17] hover:shadow-lg hover:shadow-[#4C2C17]/20"
         >
+          {/* Left espresso accent bar (flush inside rounded edge, covered seamlessly on fizz hover) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-[#4C2C17] z-20"
+          />
+
           {/* Rising espresso liquid fill */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-[125%] z-0 translate-y-[92%] group-hover:translate-y-0 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            className="pointer-events-none absolute -inset-x-[1px] bottom-0 h-[125%] z-0 translate-y-[92%] group-hover:translate-y-0 transition-transform duration-[800ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
             <div className="w-full overflow-hidden h-4 -mb-[1px]">
               <svg
