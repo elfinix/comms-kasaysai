@@ -36,7 +36,7 @@ function StudentLogin() {
           className={registerStyles.headerStudent}
           style={{
             background:
-              "linear-gradient(135deg, #0E7A9C 0%, #016180 55%, #01455C 100%)",
+              "linear-gradient(135deg, #4C2C17 0%, #6D4230 55%, #8C5C47 100%)",
           }}
         >
           <div
@@ -157,7 +157,7 @@ function StudentLogin() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#4C2C17]/10 flex flex-col items-center gap-2 text-xs text-[#4C2C17]/75">
+          <div className="pt-4 border-t border-[#4C2C17]/10 flex flex-col items-center gap-2.5 text-xs text-[#4C2C17]/75">
             <p>
               {t.auth.noAccount}{" "}
               <Link

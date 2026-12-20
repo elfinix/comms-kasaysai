@@ -88,7 +88,7 @@ function Register() {
           className={registerStyles.headerStudent}
           style={{
             background:
-              "linear-gradient(135deg, #0E7A9C 0%, #016180 55%, #01455C 100%)",
+              "linear-gradient(135deg, #4C2C17 0%, #6D4230 55%, #8C5C47 100%)",
           }}
         >
           <div
@@ -124,7 +124,7 @@ function Register() {
             <p className="text-xs sm:text-sm text-[#F8EDE5]/85 mt-1.5">
               {language === "fil"
                 ? "Magpatala bilang mag-aaral sa Baitang 8 Araling Panlipunan."
-                : "Register as a Grade 8 Araling Panlipunan learner to start your journey."}
+                : "Register as a learner to start your journey."}
             </p>
           </div>
         </div>

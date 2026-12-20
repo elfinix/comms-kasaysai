@@ -145,7 +145,7 @@ function InstructorLogin() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#4C2C17]/10 flex flex-col items-center gap-2 text-xs text-[#4C2C17]/75">
+          <div className="pt-4 border-t border-[#4C2C17]/10 flex flex-col items-center gap-2.5 text-xs text-[#4C2C17]/75">
             <p>
               {t.auth.noAccount}{" "}
               <Link

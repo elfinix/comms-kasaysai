@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="KASAYSAI logo">
   <defs>
     <linearGradient id="ks-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E7A9C" />
-      <stop offset="52%" stop-color="#016180" />
-      <stop offset="100%" stop-color="#01455C" />
+      <stop offset="0%" stop-color="#6B4230" />
+      <stop offset="52%" stop-color="#4C2C17" />
+      <stop offset="100%" stop-color="#2A160B" />
     </linearGradient>
     <linearGradient id="ks-gold" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56">
       <stop offset="0%" stop-color="#F3D28A" />

@@ -76,7 +76,12 @@ function AppShell() {
               : ""
           }`}
         >
-          <header className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[#016180] text-[#F8EDE5] shadow-md">
+          <header
+            className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 text-[#F8EDE5] border-b border-[#F8EDE5]/12"
+            style={{
+              background: "linear-gradient(90deg, #2A160B 0%, #4C2C17 100%)",
+            }}
+          >
             <Link to="/" aria-label={t.nav.backToHome}>
               <KasaysaiLogo variant="dark" size="sm" />
             </Link>
@@ -108,7 +113,7 @@ function AppShell() {
           <nav
             className={`${
               simulatedMobile ? "sticky" : "fixed"
-            } bottom-0 left-0 right-0 z-30 bg-[#016180] text-[#F8EDE5] border-t border-white/15 px-1.5 py-2 shadow-lg`}
+            } bottom-0 left-0 right-0 z-30 bg-[#2A160B] text-[#F8EDE5] border-t border-[#F8EDE5]/15 px-1.5 py-2 shadow-lg`}
             aria-label="Mobile Navigation"
           >
             <div className="grid grid-cols-5 gap-1">
@@ -119,8 +124,8 @@ function AppShell() {
                   className={({ isActive }) =>
                     `flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-semibold transition ${
                       isActive
-                        ? "bg-[#F8EDE5] text-[#016180] shadow-xs"
-                        : "text-[#F8EDE5]/80 hover:bg-white/10"
+                        ? "bg-[#016180] text-[#F8EDE5] shadow-xs"
+                        : "text-[#F8EDE5]/78 hover:bg-white/10"
                     }`
                   }
                 >
@@ -141,9 +146,12 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-[#F8EDE5] flex">
       <aside
-        className={`sticky top-0 h-screen bg-[#016180] text-[#F8EDE5] flex flex-col shrink-0 transition-all duration-300 shadow-xl z-30 ${
+        className={`sticky top-0 h-screen text-[#F8EDE5] flex flex-col shrink-0 transition-all duration-300 border-r border-[#F8EDE5]/10 z-30 ${
           collapsed ? "w-[82px]" : "w-[264px]"
         }`}
+        style={{
+          background: "linear-gradient(180deg, #2A160B 0%, #3F2313 60%, #4C2C17 100%)",
+        }}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-5 border-b border-white/15">
           <Link to="/" title={t.nav.backToHome} className="truncate">
@@ -171,8 +179,8 @@ function AppShell() {
                   collapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
-                    ? "bg-[#F8EDE5] text-[#016180] shadow-md"
-                    : "text-[#F8EDE5]/85 hover:bg-white/12 hover:text-white"
+                    ? "bg-[#016180] text-[#F8EDE5] shadow-md shadow-black/20"
+                    : "text-[#F8EDE5]/82 hover:bg-[#F8EDE5]/10 hover:text-white"
                 }`
               }
             >
@@ -207,7 +215,7 @@ function AppShell() {
           <button
             type="button"
             onClick={handleLogout}
-            className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold bg-[#8C5C47] hover:bg-[#4C2C17] text-[#F8EDE5] transition ${
+            className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold bg-[#8C5C47]/85 hover:bg-[#8C5C47] text-[#F8EDE5] transition ${
               collapsed ? "justify-center px-2" : ""
             }`}
           >

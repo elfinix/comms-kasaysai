@@ -33,11 +33,11 @@ function KasaysaiLogo({
   compact = false,
   showMark = true,
 }: KasaysaiLogoProps) {
-  const baseColor = variant === "dark" ? "text-[#F8EDE5]" : "text-[#016180]";
+  const baseColor = variant === "dark" ? "text-[#F8EDE5]" : "text-[#4C2C17]";
   const aiAccent =
     variant === "dark"
-      ? "text-[#F8EDE5] bg-[#8C5C47] px-1.5 py-0.5 rounded-md ml-0.5"
-      : "text-[#8C5C47] bg-[#8C5C47]/12 px-1.5 py-0.5 rounded-md ml-0.5";
+      ? "text-[#E3B261] bg-[#E3B261]/18 px-1.5 py-0.5 rounded-md ml-0.5"
+      : "text-[#016180] bg-[#016180]/12 px-1.5 py-0.5 rounded-md ml-0.5";
 
   if (compact) {
     return (
