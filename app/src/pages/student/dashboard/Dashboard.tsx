@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   BookOpenCheck,
-  Bot,
   Compass,
   Trophy,
 } from "lucide-react";
@@ -23,6 +22,7 @@ import GenderAvatarIcon from "../../../components/brand/GenderAvatarIcon";
 import StatCard from "../../../components/common/StatCard";
 import CurrentLessonWidget from "./components/CurrentLessonWidget";
 import DashboardCharts from "./components/DashboardCharts";
+import KaiMini3DCard from "./components/KaiMini3DCard";
 import { dashboardStyles } from "./Dashboard.styles";
 
 function Dashboard() {
@@ -39,9 +39,9 @@ function Dashboard() {
   const completedCount = progress.completedLessons.length;
   const completionPct = Math.round((completedCount / LESSON_ORDER.length) * 100);
 
-  const quizAttempts = QUIZ_LESSONS.map((slug) => progress.quizAttempts[slug]).filter(
-    Boolean
-  );
+  const quizAttempts = QUIZ_LESSONS.map(
+    (slug) => progress.quizAttempts[slug]
+  ).filter(Boolean);
   const quizAvg =
     quizAttempts.length > 0
       ? Math.round(
@@ -50,7 +50,6 @@ function Dashboard() {
         )
       : 0;
 
-  const reflectionCount = Object.keys(progress.reflections).length;
   const activeSlug = getCurrentActiveLesson(progress.completedLessons);
   const activeLesson = activeSlug ? LESSONS_BY_SLUG[activeSlug] : null;
   const recentAwards = ACHIEVEMENTS.filter((a) =>
@@ -59,25 +58,55 @@ function Dashboard() {
 
   return (
     <div ref={containerRef} className="space-y-6">
-      <section data-anime className={dashboardStyles.greetingBanner}>
-        <div className="flex items-center gap-4">
+      <section
+        data-anime
+        className={dashboardStyles.greetingBanner}
+        style={{
+          background:
+            "linear-gradient(135deg, #2A160B 0%, #3F2313 52%, #5B3521 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-12 w-72 h-72 rounded-full opacity-20 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, #E3B261 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.055]"
+          style={{
+            backgroundImage: "radial-gradient(#F8EDE5 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+
+        <div className="relative z-10 flex items-center gap-4 min-w-0">
           <GenderAvatarIcon gender={studentUser.gender} size="lg" />
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#F8EDE5]/75">
-              {t.student.welcomeBack} · {studentUser.section}
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3B261]">
+              {t.student.welcomeBack}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-0.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-0.5 text-[#FBF4EE] truncate">
               {studentUser.firstName} {studentUser.lastName}
             </h1>
-            <p className="text-xs font-mono text-[#F8EDE5]/80 mt-1">
+            <p className="text-xs font-mono text-[#F8EDE5]/75 mt-1">
               LRN: {studentUser.lrn}
             </p>
           </div>
         </div>
 
-        <Link to="/student/learning" className={dashboardStyles.learningBtn}>
+        <Link
+          to="/student/learning"
+          className={`relative z-10 ${dashboardStyles.learningBtn}`}
+        >
           <Compass size={17} />
           <span>{t.nav.learning}</span>
+          <ArrowRight
+            size={15}
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </section>
 
@@ -85,31 +114,31 @@ function Dashboard() {
         <StatCard
           label={t.student.lessonsCompleted}
           value={`${completedCount} / ${LESSON_ORDER.length}`}
-          sublabel={`${completionPct}% ${language === "fil" ? "ng kurikulum" : "curriculum complete"}`}
-          icon={<BookOpenCheck size={22} />}
+          sublabel={`${completionPct}% ${
+            language === "fil" ? "ng kurikulum" : "curriculum complete"
+          }`}
+          icon={<BookOpenCheck size={20} />}
           accent="teal"
         />
         <StatCard
           label={t.student.quizAverage}
           value={quizAttempts.length > 0 ? `${quizAvg}%` : "—"}
-          sublabel={`${quizAttempts.length} / ${QUIZ_LESSONS.length} ${language === "fil" ? "pagsusulit" : "quizzes taken"}`}
-          icon={<Trophy size={22} />}
+          sublabel={`${quizAttempts.length} / ${QUIZ_LESSONS.length} ${
+            language === "fil" ? "pagsusulit" : "quizzes taken"
+          }`}
+          icon={<Trophy size={20} />}
           accent="terracotta"
         />
         <StatCard
           label={t.student.achievementsEarned}
           value={`${progress.unlockedAchievements.length} / ${ACHIEVEMENTS.length}`}
-          sublabel={language === "fil" ? "Mga Parangal" : "Unlocked milestones"}
-          icon={<Award size={22} />}
+          sublabel={
+            language === "fil" ? "Mga Parangal" : "Unlocked milestones"
+          }
+          icon={<Award size={20} />}
           accent="steel"
         />
-        <StatCard
-          label={t.student.reflectionsDone}
-          value={reflectionCount}
-          sublabel="KAI Journal"
-          icon={<Bot size={22} />}
-          accent="espresso"
-        />
+        <KaiMini3DCard />
       </section>
 
       <CurrentLessonWidget

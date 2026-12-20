@@ -1,6 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, ChevronDown, GraduationCap } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  GraduationCap,
+} from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import PasswordInput from "../../../components/common/PasswordInput";
@@ -10,17 +16,42 @@ import { DEMO_INSTRUCTORS } from "./InstructorLogin.constants";
 
 function InstructorLogin() {
   const { loginAsInstructor } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
 
   const [instructorId, setInstructorId] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    instructorId?: string;
+    password?: string;
+  }>({});
   const [showDemo, setShowDemo] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const nextErrors: { instructorId?: string; password?: string } = {};
+    if (!instructorId.trim()) {
+      nextErrors.instructorId =
+        language === "fil"
+          ? "Pakilagay ang iyong Instructor ID."
+          : "Please enter your Instructor ID.";
+    }
+    if (!password) {
+      nextErrors.password =
+        language === "fil"
+          ? "Pakilagay ang iyong password."
+          : "Please enter your password.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setFieldErrors({});
     const res = await loginAsInstructor(instructorId, password);
     if (!res.ok) {
       setError(res.error ?? "Login failed.");
@@ -60,7 +91,7 @@ function InstructorLogin() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form noValidate onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div className={registerStyles.errorBanner}>{error}</div>}
 
           <div>
@@ -73,21 +104,52 @@ function InstructorLogin() {
             <input
               id="instructor-id"
               type="text"
-              required
               value={instructorId}
-              onChange={(e) => setInstructorId(e.target.value)}
+              onChange={(e) => {
+                setInstructorId(e.target.value);
+                if (fieldErrors.instructorId) {
+                  setFieldErrors((prev) => ({
+                    ...prev,
+                    instructorId: undefined,
+                  }));
+                }
+              }}
               placeholder="INST-2026-001"
-              className={`${registerStyles.inputInstructor} font-mono`}
+              className={`${registerStyles.inputInstructor} font-mono ${
+                fieldErrors.instructorId
+                  ? "!border-[#B83B3B] focus:!border-[#B83B3B] focus:!ring-[#B83B3B]/20"
+                  : ""
+              }`}
+              aria-invalid={Boolean(fieldErrors.instructorId)}
             />
+            {fieldErrors.instructorId && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-2.5 py-1 text-[11px] font-semibold text-[#B83B3B] ks-fade-in">
+                <AlertCircle size={13} className="shrink-0" />
+                <span>{fieldErrors.instructorId}</span>
+              </p>
+            )}
           </div>
 
-          <PasswordInput
-            id="instructor-password"
-            label={t.auth.password}
-            value={password}
-            onChange={setPassword}
-            autoComplete="current-password"
-          />
+          <div>
+            <PasswordInput
+              id="instructor-password"
+              label={t.auth.password}
+              value={password}
+              onChange={(val) => {
+                setPassword(val);
+                if (fieldErrors.password) {
+                  setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                }
+              }}
+              autoComplete="current-password"
+            />
+            {fieldErrors.password && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-2.5 py-1 text-[11px] font-semibold text-[#B83B3B] ks-fade-in">
+                <AlertCircle size={13} className="shrink-0" />
+                <span>{fieldErrors.password}</span>
+              </p>
+            )}
+          </div>
 
           <div className="pt-1">
             <button type="submit" className={registerStyles.submitInstructor}>
@@ -128,6 +190,7 @@ function InstructorLogin() {
                       onClick={() => {
                         setInstructorId(demo.id);
                         setPassword(demo.password);
+                        setFieldErrors({});
                         setError("");
                       }}
                       className="w-full text-left rounded-xl bg-white px-3 py-2 border border-[#4C2C17]/10 hover:border-[#8C5C47] hover:shadow-xs transition-all duration-200"

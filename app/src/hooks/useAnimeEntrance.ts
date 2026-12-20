@@ -14,19 +14,35 @@ export function useAnimeEntrance(
     ).matches;
     if (prefersReduced) return;
 
-    const targets = root.querySelectorAll(selector);
+    const targets = Array.from(root.querySelectorAll<HTMLElement>(selector));
     if (targets.length === 0) return;
+
+    // Ensure clean starting frame to prevent flicker
+    for (const el of targets) {
+      el.style.opacity = "0";
+      el.style.transform = "translateY(10px)";
+    }
 
     const animation = animate(targets, {
       opacity: [0, 1],
-      translateY: [18, 0],
-      duration: 520,
-      delay: stagger(65),
-      ease: "outCubic",
+      translateY: [10, 0],
+      duration: 460,
+      delay: stagger(45),
+      ease: "outQuint",
+      onComplete: () => {
+        for (const el of targets) {
+          el.style.opacity = "";
+          el.style.transform = "";
+        }
+      },
     });
 
     return () => {
       animation.pause();
+      for (const el of targets) {
+        el.style.opacity = "";
+        el.style.transform = "";
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [containerRef, selector, ...deps]);

@@ -1,6 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, ChevronDown, GraduationCap } from "lucide-react";
+import {
+  AlertCircle,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  GraduationCap,
+} from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import PasswordInput from "../../../components/common/PasswordInput";
@@ -10,17 +16,48 @@ import { DEMO_STUDENTS } from "./StudentLogin.constants";
 
 function StudentLogin() {
   const { loginAsStudent } = useAuth();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
 
   const [lrn, setLrn] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{
+    lrn?: string;
+    password?: string;
+  }>({});
   const [showDemo, setShowDemo] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const nextErrors: { lrn?: string; password?: string } = {};
+    if (!lrn.trim()) {
+      nextErrors.lrn =
+        language === "fil"
+          ? "Pakilagay ang iyong 12-digit na Student LRN."
+          : "Please enter your 12-digit Student LRN.";
+    } else if (lrn.length !== 12) {
+      nextErrors.lrn =
+        language === "fil"
+          ? "Ang LRN ay dapat binubuo ng eksaktong 12 digit."
+          : "Student LRN must be exactly 12 digits.";
+    }
+
+    if (!password) {
+      nextErrors.password =
+        language === "fil"
+          ? "Pakilagay ang iyong password."
+          : "Please enter your password.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors);
+      return;
+    }
+
+    setFieldErrors({});
     const res = await loginAsStudent(lrn, password);
     if (!res.ok) {
       setError(res.error ?? "Login failed.");
@@ -60,7 +97,7 @@ function StudentLogin() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form noValidate onSubmit={handleSubmit} className="p-6 space-y-4">
           {error && <div className={registerStyles.errorBanner}>{error}</div>}
 
           <div>
@@ -73,7 +110,11 @@ function StudentLogin() {
               </label>
               <span
                 className={`text-[11px] font-mono font-semibold ${
-                  lrn.length === 12 ? "text-[#016180]" : "text-[#4C2C17]/45"
+                  fieldErrors.lrn
+                    ? "text-[#B83B3B]"
+                    : lrn.length === 12
+                      ? "text-[#016180]"
+                      : "text-[#4C2C17]/45"
                 }`}
               >
                 {lrn.length}/12
@@ -82,24 +123,50 @@ function StudentLogin() {
             <input
               id="student-lrn"
               type="text"
-              required
               inputMode="numeric"
               value={lrn}
-              onChange={(e) =>
-                setLrn(e.target.value.replace(/\D/g, "").slice(0, 12))
-              }
+              onChange={(e) => {
+                setLrn(e.target.value.replace(/\D/g, "").slice(0, 12));
+                if (fieldErrors.lrn) {
+                  setFieldErrors((prev) => ({ ...prev, lrn: undefined }));
+                }
+              }}
               placeholder="109876543210"
-              className={`${registerStyles.input} font-mono`}
+              className={`${registerStyles.input} font-mono ${
+                fieldErrors.lrn
+                  ? "!border-[#B83B3B] focus:!border-[#B83B3B] focus:!ring-[#B83B3B]/20"
+                  : ""
+              }`}
+              aria-invalid={Boolean(fieldErrors.lrn)}
             />
+            {fieldErrors.lrn && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-2.5 py-1 text-[11px] font-semibold text-[#B83B3B] ks-fade-in">
+                <AlertCircle size={13} className="shrink-0" />
+                <span>{fieldErrors.lrn}</span>
+              </p>
+            )}
           </div>
 
-          <PasswordInput
-            id="student-password"
-            label={t.auth.password}
-            value={password}
-            onChange={setPassword}
-            autoComplete="current-password"
-          />
+          <div>
+            <PasswordInput
+              id="student-password"
+              label={t.auth.password}
+              value={password}
+              onChange={(val) => {
+                setPassword(val);
+                if (fieldErrors.password) {
+                  setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                }
+              }}
+              autoComplete="current-password"
+            />
+            {fieldErrors.password && (
+              <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-2.5 py-1 text-[11px] font-semibold text-[#B83B3B] ks-fade-in">
+                <AlertCircle size={13} className="shrink-0" />
+                <span>{fieldErrors.password}</span>
+              </p>
+            )}
+          </div>
 
           <div className="pt-1">
             <button type="submit" className={registerStyles.submitStudent}>
@@ -140,6 +207,7 @@ function StudentLogin() {
                       onClick={() => {
                         setLrn(demo.lrn);
                         setPassword(demo.password);
+                        setFieldErrors({});
                         setError("");
                       }}
                       className="w-full text-left rounded-xl bg-white px-3 py-2 border border-[#4C2C17]/10 hover:border-[#016180] hover:shadow-xs transition-all duration-200"

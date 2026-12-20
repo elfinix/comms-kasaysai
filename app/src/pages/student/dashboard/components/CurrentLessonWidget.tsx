@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "../../../../context/LanguageContext";
 import type { LessonContent } from "../../../../services/types";
+import CivilizationScenery, {
+  getLessonBannerGradient,
+} from "./CivilizationScenery";
 import { dashboardStyles } from "../Dashboard.styles";
 
 interface CurrentLessonWidgetProps {
@@ -14,50 +17,63 @@ function CurrentLessonWidget({
   completionPct,
 }: CurrentLessonWidgetProps) {
   const { t, pick, language } = useLanguage();
+  const sceneryKey = activeLesson ? activeLesson.slug : "complete";
 
   return (
     <section
       data-anime
       className={dashboardStyles.widgetCard}
-      style={{
-        background: activeLesson
-          ? `linear-gradient(125deg, ${activeLesson.accentColor} 0%, #016180 65%, #4C2C17 100%)`
-          : "linear-gradient(125deg, #1E7A56 0%, #016180 65%, #8C5C47 100%)",
-      }}
+      style={{ background: getLessonBannerGradient(sceneryKey) }}
     >
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-2.5 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+      <CivilizationScenery slug={sceneryKey} />
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-16 w-64 h-64 rounded-full opacity-18 blur-3xl"
+        style={{
+          background: "radial-gradient(circle, #E3B261 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2.5 min-w-0 max-w-2xl flex-1">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8EDE5]/15 backdrop-blur-xs border border-[#F8EDE5]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
             {activeLesson
-              ? `${t.student.currentLesson} · ${
+              ? `${
                   activeLesson.order === 0
                     ? "00 Intro"
                     : `0${activeLesson.order} / 04`
-                }`
+                } · ${pick(activeLesson.era)}`
               : "100% Complete"}
           </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold">
+
+          <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#FBF4EE]">
             {activeLesson ? pick(activeLesson.title) : t.student.allConquered}
           </h2>
-          <p className="text-xs sm:text-sm text-[#F8EDE5]/90">
+
+          <p className="text-xs sm:text-sm text-[#F8EDE5]/88 truncate">
             {activeLesson
-              ? `${pick(activeLesson.subtitle)} (${pick(activeLesson.era)})`
+              ? pick(activeLesson.subtitle)
               : language === "fil"
-                ? "Kahanga-hanga! Natapos mo na ang lahat ng limang kabanata ng KASAYSAI. Balikan ang iyong mga parangal at kasaysayan."
-                : "Outstanding work! You have completed all five chapters of KASAYSAI. Explore your earned achievements and history."}
+                ? "Natapos mo na ang lahat ng limang kabanata ng KASAYSAI."
+                : "You have completed all five chapters of KASAYSAI."}
           </p>
 
-          <div className="pt-1 max-w-md">
-            <div className="flex justify-between text-[11px] font-mono mb-1">
+          <div className="pt-1.5 max-w-md">
+            <div className="flex justify-between text-[11px] font-mono mb-1.5 text-[#F8EDE5]/85">
               <span>
-                {language === "fil" ? "Progreso ng Paglalakbay" : "Journey Progress"}
+                {language === "fil"
+                  ? "Progreso ng Paglalakbay"
+                  : "Journey Progress"}
               </span>
-              <span>{completionPct}%</span>
+              <span className="text-[#E3B261] font-semibold">
+                {completionPct}%
+              </span>
             </div>
-            <div className="h-2.5 rounded-full bg-black/25 overflow-hidden">
+            <div className="h-2.5 rounded-full bg-black/28 overflow-hidden border border-white/10">
               <div
-                className="h-full rounded-full bg-[#F8EDE5] transition-all duration-500"
-                style={{ width: `${Math.max(completionPct, 4)}%` }}
+                className="h-full rounded-full bg-gradient-to-r from-[#E3B261] to-[#F8EDE5] transition-all duration-700"
+                style={{ width: `${completionPct}%` }}
               />
             </div>
           </div>
@@ -78,7 +94,10 @@ function CurrentLessonWidget({
                 : t.student.continueLesson
               : t.student.viewAllAwards}
           </span>
-          <ArrowRight size={17} />
+          <ArrowRight
+            size={17}
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </div>
     </section>

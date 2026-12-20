@@ -4,19 +4,18 @@ import {
   Award,
   BarChart3,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   FileBarChart2,
   History,
   LayoutDashboard,
   LogOut,
-  PanelLeftClose,
-  PanelLeftOpen,
   UserCircle2,
   Users,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { usePreferences } from "../../context/PreferencesContext";
-import { formatFullName } from "../../services/pdfExportService";
 import GenderAvatarIcon from "../brand/GenderAvatarIcon";
 import KasaysaiLogo from "../brand/KasaysaiLogo";
 import FloatingLangToggle from "./FloatingLangToggle";
@@ -146,36 +145,46 @@ function AppShell() {
   return (
     <div className="min-h-screen bg-[#F8EDE5] flex">
       <aside
-        className={`sticky top-0 h-screen text-[#F8EDE5] flex flex-col shrink-0 transition-all duration-300 border-r border-[#F8EDE5]/10 z-30 ${
+        className={`relative sticky top-0 h-screen text-[#F8EDE5] flex flex-col shrink-0 transition-[width] duration-300 ease-out border-r border-[#F8EDE5]/10 z-30 ${
           collapsed ? "w-[82px]" : "w-[264px]"
         }`}
         style={{
           background: "linear-gradient(180deg, #2A160B 0%, #3F2313 60%, #4C2C17 100%)",
         }}
       >
-        <div className="flex items-center justify-between gap-2 px-4 py-5 border-b border-white/15">
-          <Link to="/" title={t.nav.backToHome} className="truncate">
+        {/* Sticky edge collapse toggle sitting cleanly on the sidebar seam */}
+        <button
+          type="button"
+          onClick={() => setCollapsed((prev) => !prev)}
+          title={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+          aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
+          className="absolute -right-3.5 top-[22px] z-40 w-7 h-7 rounded-full bg-[#2A160B] border border-[#F8EDE5]/25 text-[#E3B261] hover:bg-[#016180] hover:border-[#016180] hover:text-white shadow-md inline-flex items-center justify-center transition-all duration-200"
+        >
+          {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+        </button>
+
+        <div
+          className={`flex items-center border-b border-[#F8EDE5]/12 h-[72px] overflow-hidden ${
+            collapsed ? "justify-center px-2" : "justify-start px-5"
+          }`}
+        >
+          <Link
+            to="/"
+            title={t.nav.backToHome}
+            className="inline-flex items-center shrink-0 whitespace-nowrap"
+          >
             <KasaysaiLogo variant="dark" size="sm" compact={collapsed} />
           </Link>
-          <button
-            type="button"
-            onClick={() => setCollapsed((prev) => !prev)}
-            title={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
-            aria-label={collapsed ? t.nav.expandSidebar : t.nav.collapseSidebar}
-            className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#F8EDE5] transition shrink-0"
-          >
-            {collapsed ? <PanelLeftOpen size={18} /> : <PanelLeftClose size={18} />}
-          </button>
         </div>
 
-        <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto" aria-label="Main Navigation">
+        <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto overflow-x-hidden" aria-label="Main Navigation">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               title={collapsed ? item.label : undefined}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                `flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap overflow-hidden transition-colors duration-200 ${
                   collapsed ? "justify-center px-2" : ""
                 } ${
                   isActive
@@ -190,42 +199,42 @@ function AppShell() {
           ))}
         </nav>
 
-        <div className="p-3 border-t border-white/15 space-y-2.5">
-          <Link
-            to={profileRoute}
-            className={`flex items-center gap-2.5 rounded-xl bg-white/10 hover:bg-white/15 p-2 transition ${
-              collapsed ? "justify-center" : ""
+        <div className="p-3 border-t border-[#F8EDE5]/12 space-y-3 overflow-hidden">
+          <div
+            className={`flex items-center gap-2.5 px-1.5 py-1 select-none cursor-default overflow-hidden ${
+              collapsed ? "justify-center px-0" : ""
             }`}
           >
             <GenderAvatarIcon gender={currentUser.gender} size="sm" />
             {!collapsed && (
               <div className="min-w-0">
                 <p className="text-xs font-bold text-[#F8EDE5] truncate">
-                  {formatFullName(currentUser)}
+                  {currentUser.firstName} {currentUser.lastName}
                 </p>
-                <p className="text-[11px] text-[#F8EDE5]/70 font-mono truncate">
+                <p className="text-[11px] text-[#F8EDE5]/65 font-mono truncate">
                   {currentUser.role === "student"
                     ? `LRN ${currentUser.lrn}`
                     : currentUser.instructorId}
                 </p>
               </div>
             )}
-          </Link>
+          </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2 text-xs font-semibold bg-[#8C5C47]/85 hover:bg-[#8C5C47] text-[#F8EDE5] transition ${
+            title={collapsed ? t.common.logout : undefined}
+            className={`w-full flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap overflow-hidden border border-[#F8EDE5]/18 bg-transparent text-[#F8EDE5]/78 hover:bg-[#E3B261] hover:border-[#E3B261] hover:text-[#2A160B] transition-all duration-200 ${
               collapsed ? "justify-center px-2" : ""
             }`}
           >
-            <LogOut size={16} />
+            <LogOut size={16} className="shrink-0" />
             {!collapsed && <span>{t.common.logout}</span>}
           </button>
         </div>
       </aside>
 
-      <main className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 py-7 pb-20">
+      <main className="flex-1 min-w-0 px-5 sm:px-8 lg:px-10 pt-7 pb-8">
         <div className="max-w-6xl mx-auto">
           <Outlet />
         </div>
