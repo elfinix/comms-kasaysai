@@ -51,7 +51,7 @@ export const fil: TranslationDictionary = {
     heroBadge: "Grade 8 Araling Panlipunan · Interaktibong 360° at AI",
     heroTitle: "Lakbayin ang mga Sinaunang Kabihasnan sa Makabagong Paraan",
     heroSubtitle:
-      "Galugarin ang mga 360° panoramic na tanawin, magnilay kasama si KAI ang iyong gabay na AI, at makakuha ng mga parangal mula Mesopotamia hanggang Sinaunang Tsina.",
+      "Galugarin ang mga 360° panoramic na mundo, magnilay kasama ang iyong AI history companion, at makakuha ng mga achievements!",
     heroHint: "I-drag o pindutin ang 3D Astrolabe upang silipin ang bawat kabihasnan",
     aboutTitle: "Tungkol sa KASAYSAI",
     aboutSubtitle:

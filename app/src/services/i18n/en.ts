@@ -49,7 +49,7 @@ export const en = {
     heroBadge: "Grade 8 Araling Panlipunan · Interactive 360° & AI",
     heroTitle: "Walk Through Ancient Civilizations Like Never Before",
     heroSubtitle:
-      "Explore 360° panoramic worlds, reflect with KAI your AI history companion, and unlock achievements across Mesopotamia, Ancient Egypt, Indus Valley, and Ancient China.",
+      "Explore 360° panoramic worlds, reflect with your AI history companion, and unlock achievements!",
     heroHint: "Drag or click the 3D Astrolabe to inspect each ancient cradle",
     aboutTitle: "About KASAYSAI",
     aboutSubtitle:

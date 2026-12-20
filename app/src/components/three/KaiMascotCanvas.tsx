@@ -220,7 +220,7 @@ function KaiMascotCanvas() {
       <button
         type="button"
         onClick={handleSayHello}
-        className="max-w-md w-full rounded-2xl bg-white border border-[#4A8CB0]/35 px-4 py-3 shadow-md hover:border-[#016180] transition text-left flex items-start gap-3"
+        className="max-w-md w-full rounded-2xl bg-white border border-[#4A8CB0]/35 px-4 py-3 hover:border-[#016180] hover:shadow-md transition text-left flex items-start gap-3"
       >
         <div className="w-9 h-9 rounded-xl bg-[#016180] text-[#F8EDE5] flex items-center justify-center shrink-0 mt-0.5">
           <MessageCircleHeart size={18} />

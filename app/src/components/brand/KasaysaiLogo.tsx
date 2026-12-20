@@ -23,7 +23,7 @@ function KasaysaiLogo({
 
   if (compact) {
     return (
-      <span className="inline-flex items-center font-display font-bold text-base tracking-tight select-none">
+      <span className="inline-flex items-baseline leading-none font-display font-bold text-base tracking-tight select-none">
         <span className={baseColor}>K</span>
         <span className={aiAccent}>AI</span>
       </span>
@@ -32,7 +32,7 @@ function KasaysaiLogo({
 
   return (
     <span
-      className={`inline-flex items-center font-display font-bold select-none ${SIZE_CLASSES[size]}`}
+      className={`inline-flex items-baseline leading-none font-display font-bold select-none ${SIZE_CLASSES[size]}`}
     >
       <span className={baseColor}>KASAYS</span>
       <span className={aiAccent}>AI</span>

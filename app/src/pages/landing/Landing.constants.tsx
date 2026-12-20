@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
-import { Award, Compass, Globe2, Sparkles } from "lucide-react";
-import type { LocalizedText } from "../../services/types";
+import { Award, BookOpen, Bot, Compass, Globe2, Trophy } from "lucide-react";
+import type { Language, LocalizedText } from "../../services/types";
 
 export interface LandingPillar {
   icon: ReactNode;
   title: LocalizedText;
   desc: LocalizedText;
 }
+
+export const HERO_TYPEWRITER_WORDS: Record<Language, readonly string[]> = {
+  en: ["Civilizations", "Mesopotamia", "Egypt", "Indus Valley", "China"],
+  fil: ["Kabihasnan", "Mesopotamia", "Ehipto", "Lambak ng Indus", "Tsina"],
+};
 
 export const LANDING_PILLARS: LandingPillar[] = [
   {
@@ -26,7 +31,7 @@ export const LANDING_PILLARS: LandingPillar[] = [
     },
   },
   {
-    icon: <Sparkles size={22} />,
+    icon: <Bot size={22} />,
     title: { en: "KAI Guided Reflections", fil: "Pagninilay kasama si KAI" },
     desc: {
       en: "Deepen historical thinking with thoughtful chapter prompts and student-friendly AI feedback.",
@@ -35,7 +40,7 @@ export const LANDING_PILLARS: LandingPillar[] = [
   },
   {
     icon: <Award size={22} />,
-    title: { en: "Gamified Quizzes & 12 Awards", fil: "Gamified na Pagsusulit at 12 Parangal" },
+    title: { en: "Gamified Quizzes & 12 Achievements", fil: "Gamified na Pagsusulit at 12 Parangal" },
     desc: {
       en: "Unlock civilizations progressively, conquer themed quiz trials, and collect mastery badges.",
       fil: "Buksan ang bawat kabihasnan nang sunod-sunod at kolektahin ang 12 parangal.",
@@ -43,8 +48,40 @@ export const LANDING_PILLARS: LandingPillar[] = [
   },
 ];
 
-export const HERO_STATS = [
-  { value: "5", color: "text-[#016180]", label: { en: "Chapters", fil: "Kabanata" } },
-  { value: "360°", color: "text-[#8C5C47]", label: { en: "Panoramas", fil: "Panorama" } },
-  { value: "12", color: "text-[#4A8CB0]", label: { en: "Awards", fil: "Parangal" } },
+export interface HeroStatItem {
+  value: string;
+  color: string;
+  accentHex: string;
+  iconBg: string;
+  icon: ReactNode;
+  label: LocalizedText;
+  href?: string;
+}
+
+export const HERO_STATS: HeroStatItem[] = [
+  {
+    value: "5",
+    color: "text-[#016180]",
+    accentHex: "#016180",
+    iconBg: "bg-[#016180]/10 text-[#016180]",
+    icon: <BookOpen size={15} />,
+    label: { en: "Chapters", fil: "Kabanata" },
+    href: "#cradles",
+  },
+  {
+    value: "360°",
+    color: "text-[#8C5C47]",
+    accentHex: "#8C5C47",
+    iconBg: "bg-[#8C5C47]/12 text-[#8C5C47]",
+    icon: <Globe2 size={15} />,
+    label: { en: "Panoramas", fil: "Panorama" },
+  },
+  {
+    value: "12",
+    color: "text-[#4A8CB0]",
+    accentHex: "#4A8CB0",
+    iconBg: "bg-[#4A8CB0]/15 text-[#016180]",
+    icon: <Trophy size={15} />,
+    label: { en: "Achievements", fil: "Achievements" },
+  },
 ];

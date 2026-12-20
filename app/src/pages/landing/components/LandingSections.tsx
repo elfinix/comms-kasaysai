@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { BookOpenCheck, Linkedin, Mail, Sparkles } from "lucide-react";
+import { BookOpenCheck, Bot, Linkedin, Mail } from "lucide-react";
 import { useLanguage } from "../../../context/LanguageContext";
 import { LESSONS_LIST } from "../../../services/lessonsData";
 import { TRAILBLAZERS } from "../../../services/mockdata";
@@ -30,7 +30,7 @@ function LandingSections() {
               <div
                 key={pillar.title.en}
                 data-anime
-                className="ks-card rounded-2xl p-5 flex flex-col gap-3 hover:-translate-y-1 transition"
+                className={`${landingStyles.flatCard} p-5 flex flex-col gap-3 hover:-translate-y-1`}
               >
                 <div className="w-11 h-11 rounded-xl bg-[#016180] text-[#F8EDE5] flex items-center justify-center">
                   {pillar.icon}
@@ -71,7 +71,7 @@ function LandingSections() {
               <div
                 key={lesson.slug}
                 data-anime
-                className="ks-card rounded-2xl p-4 flex flex-col justify-between gap-3 relative overflow-hidden"
+                className={`${landingStyles.flatCard} p-4 flex flex-col justify-between gap-3 relative overflow-hidden`}
               >
                 <div
                   className="h-1.5 w-full absolute top-0 left-0"
@@ -101,7 +101,7 @@ function LandingSections() {
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 px-3.5 py-1 text-xs font-semibold tracking-wider uppercase text-[#F8EDE5]">
-              <Sparkles size={14} />
+              <Bot size={14} />
               AI Reflection Companion
             </span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold">
@@ -136,7 +136,7 @@ function LandingSections() {
             </div>
           </div>
 
-          <div className="bg-[#F8EDE5] rounded-3xl p-4 sm:p-6 shadow-2xl">
+          <div className="bg-[#F8EDE5] rounded-3xl p-4 sm:p-6 border border-white/20 hover:shadow-2xl transition">
             <KaiMascotCanvas />
           </div>
         </div>
@@ -159,10 +159,10 @@ function LandingSections() {
               <div
                 key={member.id}
                 data-anime
-                className="ks-card rounded-2xl p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1 transition"
+                className={`${landingStyles.flatCard} p-5 flex flex-col items-center text-center gap-3 hover:-translate-y-1`}
               >
                 <div
-                  className="w-20 h-20 rounded-full flex items-center justify-center font-display text-2xl font-bold text-[#F8EDE5] shadow-md ring-4 ring-[#F8EDE5]"
+                  className="w-20 h-20 rounded-full flex items-center justify-center font-display text-2xl font-bold text-[#F8EDE5] ring-4 ring-[#F8EDE5]"
                   style={{ backgroundColor: member.accentBg }}
                 >
                   {member.initials}
