@@ -1,5 +1,14 @@
-import { useState } from "react";
-import { Award, CheckCircle2, Eye, Trophy, Users } from "lucide-react";
+import { useMemo, useState } from "react";
+import {
+  ArrowDownWideNarrow,
+  ArrowUpNarrowWide,
+  Award,
+  CheckCircle2,
+  Eye,
+  Search,
+  Trophy,
+  Users,
+} from "lucide-react";
 import {
   Bar,
   BarChart,
@@ -13,30 +22,89 @@ import { useData } from "../../../context/DataContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import { QUIZ_LESSONS } from "../../../services/achievementEngine";
 import { LESSONS_BY_SLUG } from "../../../services/lessonsData";
-import { formatFullName } from "../../../services/pdfExportService";
+import {
+  formatFullName,
+  formatLastNameFirst,
+} from "../../../services/pdfExportService";
 import { QUIZ_BANKS } from "../../../services/quizData";
 import type { QuizAttempt, QuizLessonSlug, StudentUser } from "../../../services/types";
 import GenderAvatarIcon from "../../../components/brand/GenderAvatarIcon";
+import CustomDropdown from "../../../components/common/CustomDropdown";
 import Modal from "../../../components/common/Modal";
 import StatCard from "../../../components/common/StatCard";
 import { SCORE_BANDS } from "./Results.constants";
 import { resultsStyles } from "./Results.styles";
 
+type StatusFilter = "all" | "perfect" | "proficient" | "developing" | "pending";
+type ResultSortKey = "firstName" | "lastName" | "score" | "status";
+type SortDir = "asc" | "desc";
+
+function getStatusKey(attempt?: QuizAttempt): Exclude<StatusFilter, "all"> {
+  if (!attempt) return "pending";
+  if (attempt.percentage === 100) return "perfect";
+  if (attempt.percentage >= 75) return "proficient";
+  return "developing";
+}
+
 function Results() {
   const { students, progressMap } = useData();
   const { t, pick, language } = useLanguage();
   const [activeLesson, setActiveLesson] = useState<QuizLessonSlug>("mesopotamia");
+  const [query, setQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
+  const [sortBy, setSortBy] = useState<ResultSortKey>("score");
+  const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [inspectTarget, setInspectTarget] = useState<{
     student: StudentUser;
     attempt: QuizAttempt;
   } | null>(null);
 
-  const rows = students.map((student) => ({
-    student,
-    attempt: progressMap[student.lrn]?.quizAttempts[activeLesson],
-  }));
+  const allRows = useMemo(
+    () =>
+      students.map((student) => ({
+        student,
+        attempt: progressMap[student.lrn]?.quizAttempts[activeLesson],
+      })),
+    [students, progressMap, activeLesson]
+  );
 
-  const completedRows = rows.filter(
+  const visibleRows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = allRows.filter(({ student, attempt }) => {
+      if (statusFilter !== "all" && getStatusKey(attempt) !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        formatFullName(student).toLowerCase().includes(q) ||
+        student.lrn.includes(q)
+      );
+    });
+
+    const mult = sortDir === "asc" ? 1 : -1;
+    const statusRank = { pending: 0, developing: 1, proficient: 2, perfect: 3 };
+
+    return [...filtered].sort((a, b) => {
+      if (sortBy === "firstName") {
+        return a.student.firstName.localeCompare(b.student.firstName) * mult;
+      }
+      if (sortBy === "lastName") {
+        return a.student.lastName.localeCompare(b.student.lastName) * mult;
+      }
+      if (sortBy === "status") {
+        return (
+          (statusRank[getStatusKey(a.attempt)] -
+            statusRank[getStatusKey(b.attempt)]) *
+          mult
+        );
+      }
+      const sa = a.attempt?.percentage ?? -1;
+      const sb = b.attempt?.percentage ?? -1;
+      return (sa - sb) * mult;
+    });
+  }, [allRows, query, statusFilter, sortBy, sortDir]);
+
+  const completedRows = allRows.filter(
     (r): r is { student: StudentUser; attempt: QuizAttempt } => Boolean(r.attempt)
   );
   const avgPct =
@@ -58,6 +126,21 @@ function Results() {
 
   const activeBank = QUIZ_BANKS[activeLesson];
 
+  const statusOptions = [
+    { value: "all" as const, label: language === "fil" ? "Lahat ng Status" : "All Statuses" },
+    { value: "perfect" as const, label: "Perfect (100%)" },
+    { value: "proficient" as const, label: "Proficient (75%+)" },
+    { value: "developing" as const, label: "Developing" },
+    { value: "pending" as const, label: "Pending" },
+  ];
+
+  const sortOptions = [
+    { value: "score" as const, label: language === "fil" ? "Marka" : "Score" },
+    { value: "firstName" as const, label: language === "fil" ? "Unang Pangalan" : "First Name" },
+    { value: "lastName" as const, label: language === "fil" ? "Apelyido" : "Last Name" },
+    { value: "status" as const, label: "Status" },
+  ];
+
   return (
     <div className="space-y-6 ks-fade-in">
       <div>
@@ -69,15 +152,16 @@ function Results() {
         </h1>
       </div>
 
+      {/* Chapter selector pills */}
       <div className="flex flex-wrap gap-2">
         {QUIZ_LESSONS.map((slug) => (
           <button
             key={slug}
             type="button"
             onClick={() => setActiveLesson(slug)}
-            className={`rounded-xl px-4 py-2 text-xs sm:text-sm font-bold transition border ${
+            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors border ${
               activeLesson === slug
-                ? "bg-[#016180] text-[#F8EDE5] border-[#016180] shadow-sm"
+                ? "bg-[#016180] text-[#FBF4EE] border-[#016180]"
                 : "bg-white text-[#4C2C17] border-[#4C2C17]/15 hover:border-[#016180]"
             }`}
           >
@@ -90,13 +174,15 @@ function Results() {
         <StatCard
           label={language === "fil" ? "Kumuha ng Pagsusulit" : "Quiz Takers"}
           value={`${completedRows.length} / ${students.length}`}
-          icon={<Users size={22} />}
+          sublabel={language === "fil" ? "Mga nagsumite" : "Submitted attempts"}
+          icon={<Users size={20} />}
           accent="teal"
         />
         <StatCard
           label={language === "fil" ? "Karaniwang Marka" : "Average Score"}
           value={completedRows.length > 0 ? `${avgPct}%` : "—"}
-          icon={<Trophy size={22} />}
+          sublabel={pick(LESSONS_BY_SLUG[activeLesson].title)}
+          icon={<Trophy size={20} />}
           accent="terracotta"
         />
         <StatCard
@@ -105,20 +191,21 @@ function Results() {
           sublabel={
             completedRows.length > 0
               ? `${Math.round((passedCount / completedRows.length) * 100)}% pass rate`
-              : "—"
+              : "No submissions yet"
           }
-          icon={<CheckCircle2 size={22} />}
+          icon={<CheckCircle2 size={20} />}
           accent="steel"
         />
         <StatCard
           label={language === "fil" ? "Perpektong 100%" : "Perfect (100%)"}
           value={perfectCount}
-          icon={<Award size={22} />}
+          sublabel={language === "fil" ? "Pinakamataas na marka" : "Top mastery earners"}
+          icon={<Award size={20} />}
           accent="espresso"
         />
       </section>
 
-      <section className="ks-card rounded-2xl p-5">
+      <section className="rounded-2xl bg-white border border-[#4C2C17]/12 p-5">
         <h2 className="font-display text-lg font-bold text-[#4C2C17]">
           {pick(LESSONS_BY_SLUG[activeLesson].title)} —{" "}
           {language === "fil" ? "Distribusyon ng Marka" : "Score Distribution"}
@@ -136,9 +223,61 @@ function Results() {
         </div>
       </section>
 
-      <section className={resultsStyles.tableWrapper}>
+      {/* Table Toolbar: Search + Status Filter + Sort + Asc/Desc */}
+      <div className="rounded-2xl bg-white border border-[#4C2C17]/12 p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+        <div className="relative flex-1 min-w-0">
+          <Search
+            size={16}
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#4C2C17]/45"
+          />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              language === "fil"
+                ? "Maghanap gamit ang pangalan o LRN..."
+                : "Search student name or LRN..."
+            }
+            className="w-full rounded-full border border-[#4C2C17]/18 bg-[#FDF9F6] pl-10 pr-4 py-2 text-sm text-[#4C2C17] placeholder:text-[#4C2C17]/40 focus:bg-white focus:border-[#016180] focus:outline-none focus:ring-2 focus:ring-[#4A8CB0]/25 transition"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <CustomDropdown
+            value={statusFilter}
+            options={statusOptions}
+            onChange={setStatusFilter}
+            ariaLabel="Filter by status"
+            className="w-[168px]"
+          />
+          <CustomDropdown
+            value={sortBy}
+            options={sortOptions}
+            onChange={setSortBy}
+            ariaLabel="Sort results by"
+            align="right"
+            className="w-[144px]"
+          />
+          <button
+            type="button"
+            onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
+            aria-label={sortDir === "asc" ? "Ascending order" : "Descending order"}
+            className="inline-flex h-[38px] items-center gap-1.5 rounded-full border border-[#4C2C17]/18 bg-[#FDF9F6] hover:bg-white hover:border-[#016180] px-3.5 text-xs font-bold text-[#4C2C17] transition-all whitespace-nowrap"
+          >
+            {sortDir === "asc" ? (
+              <ArrowUpNarrowWide size={15} className="text-[#016180]" />
+            ) : (
+              <ArrowDownWideNarrow size={15} className="text-[#8C5C47]" />
+            )}
+            <span>{sortDir === "asc" ? "Asc" : "Desc"}</span>
+          </button>
+        </div>
+      </div>
+
+      <section className="rounded-2xl bg-white border border-[#4C2C17]/12 overflow-x-auto">
         <table className="w-full text-left text-xs sm:text-sm">
-          <thead className={resultsStyles.tableHead}>
+          <thead className="bg-[#4C2C17] text-[#FBF4EE]">
             <tr>
               <th className="px-4 py-3 font-bold">Student</th>
               <th className="px-4 py-3 font-bold">LRN</th>
@@ -149,60 +288,73 @@ function Results() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#4C2C17]/10">
-            {rows.map(({ student, attempt }) => (
-              <tr key={student.id} className="hover:bg-[#F8EDE5]/50">
-                <td className="px-4 py-3 font-semibold text-[#4C2C17]">
-                  <div className="flex items-center gap-2.5">
-                    <GenderAvatarIcon gender={student.gender} size="sm" />
-                    <span>{formatFullName(student)}</span>
-                  </div>
-                </td>
-                <td className="px-4 py-3 font-mono text-xs text-[#016180]">
-                  {student.lrn}
-                </td>
-                <td className="px-4 py-3 font-mono font-bold">
-                  {attempt ? `${attempt.score}/${attempt.totalQuestions}` : "—"}
-                </td>
-                <td className="px-4 py-3 font-mono font-bold text-[#8C5C47]">
-                  {attempt ? `${attempt.percentage}%` : "—"}
-                </td>
-                <td className="px-4 py-3">
-                  {attempt ? (
-                    <span
-                      className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                        attempt.percentage === 100
-                          ? "bg-[#E7F5EE] text-[#1E7A56]"
-                          : attempt.percentage >= 75
-                            ? "bg-[#016180]/12 text-[#016180]"
-                            : "bg-[#FDF2E3] text-[#B86B19]"
-                      }`}
-                    >
-                      {attempt.percentage === 100
-                        ? "Perfect"
-                        : attempt.percentage >= 75
-                          ? "Proficient"
-                          : "Developing"}
-                    </span>
-                  ) : (
-                    <span className="text-xs text-[#4C2C17]/50">Pending</span>
-                  )}
-                </td>
-                <td className="px-4 py-3 text-right">
-                  {attempt ? (
-                    <button
-                      type="button"
-                      onClick={() => setInspectTarget({ student, attempt })}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#016180] text-[#F8EDE5] px-3 py-1.5 text-xs font-bold hover:bg-[#4A8CB0] transition"
-                    >
-                      <Eye size={13} />
-                      <span>{t.common.view}</span>
-                    </button>
-                  ) : (
-                    <span className="text-xs text-[#4C2C17]/40">—</span>
-                  )}
+            {visibleRows.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={6}
+                  className="px-4 py-8 text-center text-xs sm:text-sm text-[#4C2C17]/60"
+                >
+                  {language === "fil"
+                    ? "Walang tumugmang resulta."
+                    : "No students match your search or filter."}
                 </td>
               </tr>
-            ))}
+            ) : (
+              visibleRows.map(({ student, attempt }) => (
+                <tr key={student.id} className="hover:bg-[#FDF9F6]">
+                  <td className="px-4 py-3 font-semibold text-[#4C2C17]">
+                    <div className="flex items-center gap-2.5">
+                      <GenderAvatarIcon gender={student.gender} size="sm" />
+                      <span>{formatLastNameFirst(student)}</span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3 font-mono text-xs text-[#016180]">
+                    {student.lrn}
+                  </td>
+                  <td className="px-4 py-3 font-mono font-bold tabular-nums">
+                    {attempt ? `${attempt.score}/${attempt.totalQuestions}` : "—"}
+                  </td>
+                  <td className="px-4 py-3 font-mono font-bold text-[#8C5C47] tabular-nums">
+                    {attempt ? `${attempt.percentage}%` : "—"}
+                  </td>
+                  <td className="px-4 py-3">
+                    {attempt ? (
+                      <span
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-bold border ${
+                          attempt.percentage === 100
+                            ? "border-[#CA8A04] bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] text-[#2A160B]"
+                            : attempt.percentage >= 75
+                              ? "border-[#016180]/15 bg-[#016180]/10 text-[#016180]"
+                              : "border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24]"
+                        }`}
+                      >
+                        {attempt.percentage === 100
+                          ? "Perfect"
+                          : attempt.percentage >= 75
+                            ? "Proficient"
+                            : "Developing"}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-[#4C2C17]/50">Pending</span>
+                    )}
+                  </td>
+                  <td className="px-4 py-3 text-right">
+                    {attempt ? (
+                      <button
+                        type="button"
+                        onClick={() => setInspectTarget({ student, attempt })}
+                        className="inline-flex items-center gap-1 rounded-full bg-[#016180] text-[#FBF4EE] px-3.5 py-1.5 text-xs font-bold hover:bg-[#0E7A9C] transition-colors"
+                      >
+                        <Eye size={13} />
+                        <span>{t.common.view}</span>
+                      </button>
+                    ) : (
+                      <span className="text-xs text-[#4C2C17]/40">—</span>
+                    )}
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </section>
@@ -231,7 +383,7 @@ function Results() {
               return (
                 <div
                   key={q.id}
-                  className={`rounded-xl bg-white p-3.5 border-l-4 ${
+                  className={`rounded-xl bg-white p-3.5 border border-[#4C2C17]/10 border-l-4 ${
                     rec?.isCorrect ? "border-l-[#1E7A56]" : "border-l-[#B83B3B]"
                   }`}
                 >

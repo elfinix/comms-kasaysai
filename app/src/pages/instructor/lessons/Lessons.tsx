@@ -61,7 +61,7 @@ function Lessons() {
       >
         {LESSONS_LIST.map((lesson) => (
           <LessonCard
-            key={lesson.slug}
+            key={`${lesson.slug}-${defaultLayout}`}
             lesson={lesson}
             href={`/instructor/lessons/${lesson.slug}`}
             layout={defaultLayout}

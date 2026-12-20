@@ -82,7 +82,7 @@ function Learning() {
             : undefined;
 
           return (
-            <div key={lesson.slug} data-anime>
+            <div key={`${lesson.slug}-${defaultLayout}`} data-anime>
               <LessonCard
                 lesson={lesson}
                 href={`/student/learning/${lesson.slug}`}

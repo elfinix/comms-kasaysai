@@ -21,6 +21,21 @@ export function formatFullName(user: {
     .join(" ");
 }
 
+export function formatLastNameFirst(user: {
+  firstName: string;
+  middleName: string;
+  lastName: string;
+  suffix: string;
+}): string {
+  const last = user.lastName.trim();
+  const first = user.firstName.trim();
+  const mid = user.middleName.trim();
+  const suf = user.suffix.trim();
+  const middleInitial = mid ? `${mid[0].toUpperCase()}.` : "";
+  const rest = [first, middleInitial, suf].filter(Boolean).join(" ");
+  return last && rest ? `${last}, ${rest}` : formatFullName(user);
+}
+
 function drawKasaysaiPdfLogo(doc: jsPDF, x: number, y: number, size: number): void {
   // Espresso rounded tile with subtle golden border
   doc.setFillColor(76, 44, 23);
@@ -224,7 +239,7 @@ export interface InstructorReportPayload {
 }
 
 export function exportInstructorReportPdf(payload: InstructorReportPayload): void {
-  const { instructor, students, progressMap, genderFilter, language } = payload;
+  const { instructor, students, progressMap, language } = payload;
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const today = new Date().toISOString().slice(0, 10);
 
@@ -245,7 +260,7 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
   );
   doc.setFontSize(9.5);
   doc.setTextColor(235, 225, 215);
-  doc.text(`Filter: Gender = ${genderFilter}  |  Generated: ${today}`, 40, 82);
+  doc.text(`Generated: ${today}`, 40, 82);
 
   drawKasaysaiPdfLogo(doc, 505, 28, 50);
 

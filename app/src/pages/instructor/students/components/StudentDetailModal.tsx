@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, Copy, KeyRound } from "lucide-react";
+import { Check, CheckCircle2, Copy, KeyRound, Trophy } from "lucide-react";
 import { normalizeDefaultPassword, useData } from "../../../../context/DataContext";
 import { useLanguage } from "../../../../context/LanguageContext";
 import { ACHIEVEMENTS, LESSON_ORDER } from "../../../../services/achievementEngine";
@@ -47,88 +47,122 @@ function StudentDetailModal({
     window.setTimeout(() => setCopied(false), 1800);
   };
 
+  const genderLabel = student
+    ? student.gender.charAt(0).toUpperCase() + student.gender.slice(1)
+    : "";
+
   return (
     <Modal
       open={Boolean(student)}
       onClose={onClose}
       title={student ? formatFullName(student) : ""}
       subtitle={
-        student
-          ? `LRN: ${student.lrn} · ${student.section} · ${student.gender}`
-          : undefined
+        student ? `LRN: ${student.lrn} · ${genderLabel}` : undefined
       }
       maxWidth="lg"
     >
       {student && (
         <div className="space-y-5">
+          {/* Balanced KPI Summary */}
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-xl bg-white border border-[#4C2C17]/10 p-3">
-              <p className="font-display text-xl font-bold text-[#016180]">
+            <div className="rounded-2xl bg-white border border-[#4C2C17]/12 p-3.5">
+              <p className="font-display text-2xl font-bold text-[#016180] tabular-nums">
                 {progress?.completedLessons.length ?? 0} / {LESSON_ORDER.length}
               </p>
-              <p className="text-[11px] font-semibold text-[#4C2C17]/65">
+              <p className="text-[11px] font-semibold text-[#4C2C17]/65 mt-0.5">
                 {t.student.lessonsCompleted}
               </p>
             </div>
-            <div className="rounded-xl bg-white border border-[#4C2C17]/10 p-3">
-              <p className="font-display text-xl font-bold text-[#8C5C47]">
+            <div className="rounded-2xl bg-white border border-[#4C2C17]/12 p-3.5">
+              <p className="font-display text-2xl font-bold text-[#8C5C47] tabular-nums">
                 {progress?.unlockedAchievements.length ?? 0} / {ACHIEVEMENTS.length}
               </p>
-              <p className="text-[11px] font-semibold text-[#4C2C17]/65">
+              <p className="text-[11px] font-semibold text-[#4C2C17]/65 mt-0.5">
                 {t.nav.awards}
               </p>
             </div>
-            <div className="rounded-xl bg-white border border-[#4C2C17]/10 p-3">
-              <p className="font-display text-xl font-bold text-[#4C2C17]">
+            <div className="rounded-2xl bg-white border border-[#4C2C17]/12 p-3.5">
+              <p className="font-display text-2xl font-bold text-[#4C2C17] tabular-nums">
                 {Object.keys(progress?.reflections ?? {}).length}
               </p>
-              <p className="text-[11px] font-semibold text-[#4C2C17]/65">
+              <p className="text-[11px] font-semibold text-[#4C2C17]/65 mt-0.5">
                 KAI Reflections
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border border-[#4C2C17]/10 overflow-hidden">
-            <div className="px-4 py-2.5 bg-[#016180]/10 text-xs font-bold text-[#016180] uppercase tracking-wider">
+          {/* Lesson & Quiz Breakdown */}
+          <div className="rounded-2xl bg-white border border-[#4C2C17]/12 overflow-hidden">
+            <div className="px-4 py-2.5 bg-[#016180]/[0.08] border-b border-[#4C2C17]/10 text-[11px] font-bold text-[#016180] uppercase tracking-[0.14em]">
               Lesson & Quiz Status
             </div>
             <div className="divide-y divide-[#4C2C17]/10 text-xs sm:text-sm">
               {LESSON_ORDER.map((slug) => {
+                const lesson = LESSONS_BY_SLUG[slug];
                 const done = progress?.completedLessons.includes(slug);
                 const attempt =
                   slug === "introduction"
                     ? undefined
                     : progress?.quizAttempts[slug];
+
                 return (
                   <div
                     key={slug}
-                    className="px-4 py-2.5 flex items-center justify-between gap-2"
+                    className="px-4 py-3 flex items-center justify-between gap-3"
                   >
-                    <span className="font-semibold text-[#4C2C17]">
-                      {pick(LESSONS_BY_SLUG[slug].title)}
-                    </span>
-                    <span className="font-mono text-xs">
-                      {slug === "introduction"
-                        ? done
-                          ? "Completed"
-                          : "Pending"
-                        : attempt
-                          ? `${attempt.score}/${attempt.totalQuestions} (${attempt.percentage}%)`
-                          : "Not Taken"}
-                    </span>
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-lg font-display text-[11px] font-bold text-[#FBF4EE] inline-flex items-center justify-center shrink-0"
+                        style={{ backgroundColor: lesson.accentColor }}
+                      >
+                        {lesson.order === 0 ? "00" : `0${lesson.order}`}
+                      </span>
+                      <span className="font-semibold text-[#4C2C17] truncate">
+                        {pick(lesson.title)}
+                      </span>
+                    </div>
+
+                    {slug === "introduction" ? (
+                      done ? (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F5EE] text-[#1E7A56] px-2.5 py-0.5 text-[11px] font-bold shrink-0">
+                          <CheckCircle2 size={12} />
+                          Completed
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-[#4C2C17]/[0.06] text-[#4C2C17]/55 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                          Pending
+                        </span>
+                      )
+                    ) : attempt ? (
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-mono font-bold shrink-0 ${
+                          attempt.percentage === 100
+                            ? "border-[#CA8A04] bg-gradient-to-r from-[#FEF08A] via-[#FDE047] to-[#FACC15] text-[#2A160B]"
+                            : "border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24]"
+                        }`}
+                      >
+                        <Trophy size={11} />
+                        {attempt.score}/{attempt.totalQuestions} ({attempt.percentage}%)
+                      </span>
+                    ) : (
+                      <span className="rounded-full bg-[#4C2C17]/[0.06] text-[#4C2C17]/55 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
+                        Not Taken
+                      </span>
+                    )}
                   </div>
                 );
               })}
             </div>
           </div>
 
-          <div className="rounded-2xl bg-white border-2 border-[#8C5C47]/30 p-4 space-y-3">
+          {/* Password Reset Card */}
+          <div className="rounded-2xl bg-white border border-[#8C5C47]/30 p-4 sm:p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-sm font-bold text-[#4C2C17]">
-                <KeyRound size={17} className="text-[#8C5C47]" />
+                <KeyRound size={16} className="text-[#8C5C47]" />
                 <span>{t.instructor.resetPassword}</span>
               </div>
-              <span className="text-[11px] font-mono text-[#4C2C17]/65">
+              <span className="rounded-full bg-[#F8EDE5] px-2.5 py-0.5 text-[11px] font-mono text-[#4C2C17]/70">
                 Default: {normalizeDefaultPassword(student.lastName, student.lrn)}
               </span>
             </div>
@@ -148,7 +182,7 @@ function StudentDetailModal({
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#1E7A56] text-white px-3 py-1.5 text-xs font-bold"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#1E7A56] text-white px-3.5 py-1.5 text-xs font-bold"
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copied ? "Copied" : "Copy"}</span>
@@ -159,32 +193,34 @@ function StudentDetailModal({
                 <p className="text-xs text-[#4C2C17]/80">
                   {t.instructor.resetPasswordConfirm}
                 </p>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="rounded-xl bg-[#8C5C47] hover:bg-[#4C2C17] text-[#F8EDE5] px-4 py-2 text-xs font-bold transition"
-                  >
-                    {t.common.confirm}
-                  </button>
+                <div className="flex items-center justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmingReset(false)}
-                    className="rounded-xl border border-[#4C2C17]/20 bg-white px-4 py-2 text-xs font-bold text-[#4C2C17]"
+                    className="rounded-full border border-[#4C2C17]/20 bg-white px-4 py-2 text-xs font-bold text-[#4C2C17] hover:bg-[#F8EDE5] transition-colors"
                   >
                     {t.common.cancel}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#FBF4EE] px-4 py-2 text-xs font-bold transition-colors"
+                  >
+                    {t.common.confirm}
                   </button>
                 </div>
               </div>
             ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmingReset(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#8C5C47] hover:bg-[#4C2C17] text-[#F8EDE5] px-4 py-2 text-xs font-bold transition"
-              >
-                <KeyRound size={14} />
-                <span>{t.instructor.resetPassword}</span>
-              </button>
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(true)}
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-[#4C2C17] hover:bg-[#016180] text-[#FBF4EE] px-5 py-2.5 text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <KeyRound size={14} />
+                  <span>{t.instructor.resetPassword}</span>
+                </button>
+              </div>
             )}
           </div>
         </div>

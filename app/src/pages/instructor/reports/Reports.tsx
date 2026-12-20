@@ -19,8 +19,8 @@ import { useLanguage } from "../../../context/LanguageContext";
 import { LESSON_ORDER, QUIZ_LESSONS } from "../../../services/achievementEngine";
 import { exportInstructorReportPdf } from "../../../services/pdfExportService";
 import type { Gender } from "../../../services/types";
+import CustomDropdown from "../../../components/common/CustomDropdown";
 import { REPORT_GENDERS, REPORT_TIER_COLORS } from "./Reports.constants";
-import { reportsStyles } from "./Reports.styles";
 
 function Reports() {
   const { instructorUser } = useAuth();
@@ -111,18 +111,22 @@ function Reports() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <select
+          <CustomDropdown
             value={genderFilter}
-            onChange={(e) => setGenderFilter(e.target.value as "all" | Gender)}
-            className={reportsStyles.filterSelect}
-          >
-            <option value="all">
-              {language === "fil" ? "Lahat ng Kasarian" : "All Genders"}
-            </option>
-            <option value="male">{t.common.male}</option>
-            <option value="female">{t.common.female}</option>
-            <option value="non-binary">{t.common.nonBinary}</option>
-          </select>
+            options={[
+              {
+                value: "all",
+                label: language === "fil" ? "Lahat ng Kasarian" : "All Genders",
+              },
+              { value: "male", label: t.common.male },
+              { value: "female", label: t.common.female },
+              { value: "non-binary", label: t.common.nonBinary },
+            ]}
+            onChange={setGenderFilter}
+            ariaLabel="Filter report by gender"
+            align="right"
+            className="w-[164px]"
+          />
 
           <button
             type="button"
@@ -135,9 +139,9 @@ function Reports() {
                 language,
               })
             }
-            className={reportsStyles.exportBtn}
+            className="group inline-flex h-[38px] items-center justify-center gap-2 rounded-full bg-[#4C2C17] hover:bg-[#016180] text-[#FBF4EE] px-5 text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
           >
-            <FileDown size={17} />
+            <FileDown size={16} />
             <span>{t.instructor.exportPdf}</span>
           </button>
         </div>

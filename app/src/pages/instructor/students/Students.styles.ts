@@ -1,10 +1,9 @@
 export const studentsStyles = {
-  filterCard: "ks-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3",
+  filterCard:
+    "rounded-2xl bg-white border border-[#4C2C17]/12 p-4 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center",
   searchInput:
-    "w-full rounded-xl border border-[#4C2C17]/15 bg-[#FDF9F6] pl-10 pr-3.5 py-2 text-sm text-[#4C2C17] focus:border-[#016180] focus:outline-none",
-  selectInput:
-    "rounded-xl border border-[#4C2C17]/15 bg-[#FDF9F6] px-3.5 py-2 text-sm font-semibold text-[#4C2C17] focus:border-[#016180] focus:outline-none",
+    "w-full rounded-full border border-[#4C2C17]/18 bg-[#FDF9F6] pl-10 pr-4 py-2 text-sm text-[#4C2C17] placeholder:text-[#4C2C17]/40 focus:bg-white focus:border-[#016180] focus:outline-none focus:ring-2 focus:ring-[#4A8CB0]/25 transition",
   studentCard:
-    "ks-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[#016180] transition",
-  metricTile: "rounded-xl bg-[#F8EDE5]/75 p-2 text-center",
+    "group rounded-2xl bg-white border border-[#4C2C17]/12 p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 hover:border-[#016180]/35 hover:shadow-lg hover:shadow-[#4C2C17]/8 transition-all duration-200",
+  metricTile: "rounded-xl bg-[#FDF9F6] border border-[#4C2C17]/8 p-2.5 text-center",
 } as const;

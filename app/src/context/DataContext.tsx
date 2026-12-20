@@ -56,6 +56,7 @@ export interface UpdateProfilePayload {
   lastName: string;
   suffix: string;
   gender: Gender;
+  department?: string;
 }
 
 interface DataContextValue {
@@ -417,10 +418,19 @@ export function DataProvider({ children }: { children: ReactNode }) {
           )
         );
       } else {
+        const nextDept = payload.department?.trim();
         setInstructors((prev) =>
           prev.map((i) =>
             i.id === userId
-              ? { ...i, firstName, middleName, lastName, suffix, gender: payload.gender }
+              ? {
+                  ...i,
+                  firstName,
+                  middleName,
+                  lastName,
+                  suffix,
+                  gender: payload.gender,
+                  ...(nextDept ? { department: nextDept } : {}),
+                }
               : i
           )
         );

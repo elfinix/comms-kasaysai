@@ -73,11 +73,11 @@ function Dashboard() {
       name:
         slug === "mesopotamia"
           ? "Mesopotamia"
-          : slug === "ancient-egypt"
-            ? "Egypt"
-            : slug === "indus-valley"
-              ? "Indus"
-              : "China",
+          : slug === "indus-valley"
+            ? "Indus"
+            : slug === "ancient-china"
+              ? "China"
+              : "Egypt",
       avg:
         scores.length > 0
           ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
@@ -142,24 +142,54 @@ function Dashboard() {
 
   return (
     <div className="space-y-6 ks-fade-in">
-      <section className={instructorDashboardStyles.banner}>
-        <div className="flex items-center gap-4">
-          <GenderAvatarIcon gender={instructorUser.gender} size="lg" />
-          <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F8EDE5]/75">
+      <section
+        className="relative overflow-hidden rounded-3xl text-[#F8EDE5] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 border border-[#4C2C17]/15"
+        style={{
+          background:
+            "linear-gradient(135deg, #2A160B 0%, #3F2313 52%, #5B3521 100%)",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 -right-12 w-72 h-72 rounded-full opacity-20 blur-3xl"
+          style={{
+            background: "radial-gradient(circle, #E3B261 0%, transparent 70%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.055]"
+          style={{
+            backgroundImage: "radial-gradient(#F8EDE5 1px, transparent 1px)",
+            backgroundSize: "22px 22px",
+          }}
+        />
+        <div className="relative z-10 flex items-center gap-4 min-w-0">
+          <div className="rounded-full p-1 bg-[#F8EDE5]/95 shadow-md shrink-0">
+            <GenderAvatarIcon gender={instructorUser.gender} size="lg" />
+          </div>
+          <div className="min-w-0">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3B261]">
               {instructorUser.department} · {instructorUser.subject}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-0.5">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold mt-0.5 text-[#FBF4EE] truncate">
               {formatFullName(instructorUser)}
             </h1>
-            <p className="text-xs font-mono text-[#F8EDE5]/80 mt-1">
+            <p className="text-xs font-mono text-[#F8EDE5]/75 mt-1">
               ID: {instructorUser.instructorId}
             </p>
           </div>
         </div>
-        <Link to="/instructor/reports" className={instructorDashboardStyles.reportsBtn}>
+        <Link
+          to="/instructor/reports"
+          className="relative z-10 group inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-[#E3B261] hover:bg-[#F3DEC5] text-[#2A160B] font-bold px-6 text-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25 transition-all duration-200 shrink-0"
+        >
           <FileBarChart2 size={17} />
           <span>{t.nav.reports}</span>
+          <ArrowRight
+            size={15}
+            className="transition-transform duration-200 group-hover:translate-x-0.5"
+          />
         </Link>
       </section>
 
@@ -167,8 +197,8 @@ function Dashboard() {
         <StatCard
           label={t.instructor.totalStudents}
           value={totalStudents}
-          sublabel="Section A"
-          icon={<Users size={22} />}
+          sublabel={language === "fil" ? "Baitang 8 na klase" : "Grade 8 cohort"}
+          icon={<Users size={20} />}
           accent="teal"
         />
         <StatCard
