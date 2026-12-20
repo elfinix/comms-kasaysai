@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 import { animate, stagger } from "animejs";
 
 export function useAnimeEntrance(
@@ -6,7 +6,7 @@ export function useAnimeEntrance(
   selector = "[data-anime]",
   deps: unknown[] = []
 ): void {
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = containerRef.current;
     if (!root) return;
     const prefersReduced = window.matchMedia(

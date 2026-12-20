@@ -15,7 +15,7 @@ function PrivacyPolicyCard() {
             {t.student.privacyPolicy}
           </h3>
           <p className="text-xs text-[#4C2C17]/65">
-            Republic Act No. 10173 (Philippine Data Privacy Act of 2012) & Responsible AI
+           We care about your personal data, privacy, and intellectual independence
           </p>
         </div>
       </div>

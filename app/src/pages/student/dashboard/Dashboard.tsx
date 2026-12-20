@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
@@ -10,7 +9,6 @@ import {
 import { useAuth } from "../../../context/AuthContext";
 import { useData } from "../../../context/DataContext";
 import { useLanguage } from "../../../context/LanguageContext";
-import { useAnimeEntrance } from "../../../hooks/useAnimeEntrance";
 import {
   ACHIEVEMENTS,
   getCurrentActiveLesson,
@@ -26,12 +24,9 @@ import KaiMini3DCard from "./components/KaiMini3DCard";
 import { dashboardStyles } from "./Dashboard.styles";
 
 function Dashboard() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
   const { studentUser } = useAuth();
   const { getStudentProgress } = useData();
   const { t, pick, language } = useLanguage();
-
-  useAnimeEntrance(containerRef, "[data-anime]", [language]);
 
   if (!studentUser) return null;
 
@@ -57,7 +52,7 @@ function Dashboard() {
   ).slice(-4);
 
   return (
-    <div ref={containerRef} className="space-y-6">
+    <div className="space-y-6 ks-fade-in">
       <section
         data-anime
         className={dashboardStyles.greetingBanner}

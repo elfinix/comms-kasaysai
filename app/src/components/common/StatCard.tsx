@@ -42,8 +42,7 @@ function StatCard({
 
   return (
     <div
-      data-anime
-      className={`group relative h-full overflow-hidden rounded-2xl bg-white border border-[#4C2C17]/12 p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4C2C17]/8 ${styles.hoverBorder} transition-all duration-300`}
+      className={`group relative h-full overflow-hidden rounded-2xl bg-white border border-[#4C2C17]/12 p-5 flex flex-col justify-between gap-4 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#4C2C17]/8 ${styles.hoverBorder} transition-[transform,box-shadow,border-color] duration-300`}
     >
       {/* Crisp top accent hairline */}
       <span
