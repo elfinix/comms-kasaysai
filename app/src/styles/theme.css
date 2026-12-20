@@ -1,0 +1,44 @@
+:root {
+  --ks-teal: #016180;
+  --ks-steel: #4A8CB0;
+  --ks-cream: #F8EDE5;
+  --ks-terracotta: #8C5C47;
+  --ks-espresso: #4C2C17;
+}
+
+/* Subtle custom scrollbars aligned with KASAYSAI palette */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8EDE5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 140, 176, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #016180;
+}
+
+/* Soft parchment surface card */
+.ks-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(76, 44, 23, 0.12);
+  box-shadow: 0 6px 24px -10px rgba(76, 44, 23, 0.1);
+}
+
+.ks-card-warm {
+  background-color: #FDF9F6;
+  border: 1px solid rgba(140, 92, 71, 0.22);
+}
+
+/* Subtle paper-grid texture for hero and headers */
+.ks-heritage-pattern {
+  background-image: radial-gradient(rgba(1, 97, 128, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}

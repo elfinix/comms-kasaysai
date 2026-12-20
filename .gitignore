@@ -1,0 +1,14 @@
+# Project Structure
+.artifacts/
+.media/
+.logs/
+
+# App build & dependencies
+app/node_modules/
+app/dist/
+app/.env
+app/.env.local
+app/.env.*.local
+*.tsbuildinfo
+
+.spec/
