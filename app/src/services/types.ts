@@ -181,6 +181,7 @@ export interface TrailblazerMember {
   linkedinUrl: string;
   initials: string;
   accentBg: string;
+  photoUrl?: string;
 }
 
 export interface ServiceResult<T> {

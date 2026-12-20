@@ -17,7 +17,7 @@ const KAI_HIGHLIGHTS = [
     accent: "#E3B261",
     title: { en: "Bilingual Constructive Feedback", fil: "Bilingguwal na Nakabubuong Puna" },
     desc: {
-      en: "Write 50+ characters in English or Filipino and receive encouraging, age-appropriate feedback.",
+      en: "Submit reflections in English or Filipino and receive encouraging, age-appropriate feedback.",
       fil: "Magsulat ng 50+ karakter sa Ingles o Filipino upang makatanggap ng makabuluhang puna.",
     },
   },
@@ -26,8 +26,8 @@ const KAI_HIGHLIGHTS = [
     accent: "#DF9A7E",
     title: { en: "Safe, Optional & Privacy-First", fil: "Ligtas, Opsyonal, at Pribado" },
     desc: {
-      en: "Your personal details stay private—nothing sensitive is ever sent to AI, and feedback still works even offline.",
-      fil: "Mananatiling pribado ang iyong impormasyon—walang sensitibong detalye na ipinapadala sa AI, at gumagana pa rin ito kahit offline.",
+      en: "Your personal details stay private—nothing sensitive is ever sent to AI, and feedback is smartly generated.",
+      fil: "Mananatiling pribado ang iyong impormasyon—walang sensitibong detalye na ipinapadala sa AI.",
     },
   },
 ];
