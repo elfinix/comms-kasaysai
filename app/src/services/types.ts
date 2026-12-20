@@ -107,6 +107,8 @@ export interface LessonContent {
   accentColor: string;
 }
 
+export type KaiReaction = "happy" | "curious" | "wink" | "excited";
+
 export interface KaiReflectionEntry {
   id: string;
   studentLrn: string;
@@ -114,6 +116,7 @@ export interface KaiReflectionEntry {
   language: Language;
   responseText: string;
   kaiFeedback: string;
+  kaiReaction?: KaiReaction;
   feedbackSource: "groq" | "smart-fallback";
   submittedAt: string;
 }

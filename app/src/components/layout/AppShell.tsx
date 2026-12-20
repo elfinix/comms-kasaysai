@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   Award,
   BarChart3,
@@ -31,7 +31,13 @@ function AppShell() {
   const { t } = useLanguage();
   const { effectiveMobileView, isNarrowViewport } = usePreferences();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(false);
+
+  // Reset scroll to top on every route change inside Student/Instructor panels
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  }, [pathname]);
 
   if (!currentUser) return null;
 

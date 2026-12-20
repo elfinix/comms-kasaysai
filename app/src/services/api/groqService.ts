@@ -1,4 +1,4 @@
-import type { Language, LessonSlug } from "../types";
+import type { KaiReaction, Language, LessonSlug } from "../types";
 
 export interface KaiFeedbackRequest {
   studentFirstName: string;
@@ -11,7 +11,22 @@ export interface KaiFeedbackRequest {
 
 export interface KaiFeedbackResponse {
   feedback: string;
+  reaction: KaiReaction;
   source: "groq" | "smart-fallback";
+}
+
+const VALID_REACTIONS: KaiReaction[] = ["happy", "curious", "wink", "excited"];
+
+function pickRandomReaction(): KaiReaction {
+  return VALID_REACTIONS[Math.floor(Math.random() * VALID_REACTIONS.length)];
+}
+
+function normalizeReaction(value: unknown): KaiReaction {
+  if (typeof value === "string") {
+    const lower = value.toLowerCase() as KaiReaction;
+    if (VALID_REACTIONS.includes(lower)) return lower;
+  }
+  return pickRandomReaction();
 }
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
@@ -81,9 +96,10 @@ export async function generateKaiFeedback(
     "llama-3.3-70b-versatile";
 
   if (!apiKey) {
-    await new Promise((resolve) => setTimeout(resolve, 650));
+    await new Promise((resolve) => setTimeout(resolve, 1150));
     return {
       feedback: buildSmartFallbackFeedback(req),
+      reaction: pickRandomReaction(),
       source: "smart-fallback",
     };
   }
@@ -91,8 +107,8 @@ export async function generateKaiFeedback(
   try {
     const systemPrompt =
       req.language === "fil"
-        ? "Ikaw si KAI, isang magiliw at nakabubuong AI tutor para sa Grade 8 Araling Panlipunan sa Pilipinas. Magbigay ng maikli (2-4 pangungusap), positibo, at makabuluhang puna sa wikang Filipino batay sa pagninilay ng mag-aaral. Huwag gumamit ng markdown headers."
-        : "You are KAI, a warm, encouraging AI learning companion for Grade 8 World History (Araling Panlipunan) students. Provide concise (2-4 sentences), constructive, student-friendly feedback in English referencing the student's reflection. Do not use markdown headers.";
+        ? 'Ikaw si KAI, isang magiliw at nakabubuong AI tutor para sa Grade 8 Araling Panlipunan sa Pilipinas. Sumagot lamang ng valid JSON na may eksaktong format: {"feedback": "maikling 2-4 pangungusap na puna sa Filipino", "reaction": "happy|curious|wink|excited"}.'
+        : 'You are KAI, a warm, encouraging AI learning companion for Grade 8 World History (Araling Panlipunan) students. Respond ONLY with valid JSON using the exact shape: {"feedback": "concise 2-4 sentence constructive feedback in English", "reaction": "happy|curious|wink|excited"}.';
 
     const response = await fetch(GROQ_ENDPOINT, {
       method: "POST",
@@ -103,7 +119,8 @@ export async function generateKaiFeedback(
       body: JSON.stringify({
         model,
         temperature: 0.6,
-        max_tokens: 220,
+        max_tokens: 260,
+        response_format: { type: "json_object" },
         messages: [
           { role: "system", content: systemPrompt },
           {
@@ -121,16 +138,34 @@ export async function generateKaiFeedback(
     const data = (await response.json()) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
-    const content = data.choices?.[0]?.message?.content?.trim();
+    const raw = data.choices?.[0]?.message?.content?.trim();
 
-    if (!content) {
+    if (!raw) {
       throw new Error("Empty Groq response");
     }
 
-    return { feedback: content, source: "groq" };
+    try {
+      const parsed = JSON.parse(raw) as {
+        feedback?: string;
+        reaction?: unknown;
+      };
+      const feedback = parsed.feedback?.trim() || raw;
+      return {
+        feedback,
+        reaction: normalizeReaction(parsed.reaction),
+        source: "groq",
+      };
+    } catch {
+      return {
+        feedback: raw,
+        reaction: pickRandomReaction(),
+        source: "groq",
+      };
+    }
   } catch {
     return {
       feedback: buildSmartFallbackFeedback(req),
+      reaction: pickRandomReaction(),
       source: "smart-fallback",
     };
   }

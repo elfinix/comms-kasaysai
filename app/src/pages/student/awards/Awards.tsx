@@ -26,7 +26,7 @@ function Awards() {
     <div className="space-y-6 ks-fade-in">
       <div>
         <span className="text-xs font-bold uppercase tracking-widest text-[#8C5C47]">
-          {language === "fil" ? "12 Makasaysayang Parangal" : "12 Historical Milestones"}
+          {language === "fil" ? "Makasaysayang Parangal" : "Historical Milestones"}
         </span>
         <h1 className="font-display text-3xl font-bold text-[#4C2C17] mt-1">
           {t.student.awardsTitle}

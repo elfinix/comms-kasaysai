@@ -1,6 +1,6 @@
 # KASAYSAI
 
-An interactive, bilingual (**English / Filipino**), gamified **Grade 8 *Araling Panlipunan*** learning platform featuring 360° panoramic scenes, an interactive 3D AI history companion (**KAI**), civilization-themed quizzes, a 12-achievement engine, and dedicated **Student** and **Instructor** portals.
+An interactive, bilingual (**English / Filipino**), gamified **Grade 8 _Araling Panlipunan_** learning platform featuring 360° panoramic scenes, an interactive 3D AI history companion (**KAI**), civilization-themed quizzes, a 12-achievement engine, and dedicated **Student** and **Instructor** portals.
 
 > **Current Status:** Interactive frontend prototype with pure in-memory React state seeded from `mockdata.ts` (refreshing resets runtime changes). All service calls are structured for future **Supabase** integration. Official lesson narratives, Pano.cool URLs, and SME quiz banks are structured as pluggable placeholders ready to swap in.
 
@@ -10,11 +10,11 @@ An interactive, bilingual (**English / Filipino**), gamified **Grade 8 *Araling 
 
 Lessons unlock sequentially once the preceding chapter is completed:
 
-0. **A Civil Introduction** (`introduction`) — *Explicit completion button unlocks Mesopotamia (no quiz)*
-1. **Marvels in Mesopotamia** (`mesopotamia`)
-2. **Revolutionary Indus Valley** (`indus-valley`)
-3. **Across Ancient China** (`ancient-china`)
-4. **Ancient Egypt and Beyond** (`ancient-egypt`)
+1. **A Civil Introduction** (`introduction`) — _Explicit completion button unlocks Mesopotamia (no quiz)_
+2. **Marvels in Mesopotamia** (`mesopotamia`)
+3. **Revolutionary Indus Valley** (`indus-valley`)
+4. **Across Ancient China** (`ancient-china`)
+5. **Ancient Egypt and Beyond** (`ancient-egypt`)
 
 ---
 
@@ -83,12 +83,12 @@ VITE_SUPABASE_ANON_KEY=
 
 Run from inside `app/`:
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server (`http://localhost:5173`) |
-| `npm run typecheck` | Run TypeScript type checking (`tsc -b --noEmit`) |
-| `npm run build` | Type-check and build production bundle to `app/dist/` |
-| `npm run preview` | Preview the production build locally |
+| Command             | Description                                           |
+| ------------------- | ----------------------------------------------------- |
+| `npm run dev`       | Start the Vite dev server (`http://localhost:5173`)   |
+| `npm run typecheck` | Run TypeScript type checking (`tsc -b --noEmit`)      |
+| `npm run build`     | Type-check and build production bundle to `app/dist/` |
+| `npm run preview`   | Preview the production build locally                  |
 
 ---
 
@@ -100,13 +100,13 @@ Login pages include a collapsible **Quick-Fill Demo Accounts** helper. All pre-s
 - **Mastery Student (100% / 12 awards):** `109876543211`
 - **Instructor:** `INST-2026-001` or `INST-2026-002`
 
-*(Password reset normalization rule: `lowercase(lastName without spaces) + last 4 digits of LRN`.)*
+_(Password reset normalization rule: `lowercase(lastName without spaces) + last 4 digits of LRN`.)_
 
 ---
 
 ## Project Structure
 
-```text
+```
 comms-kasaysai/
 ├── app/
 │   ├── public/
@@ -133,4 +133,4 @@ comms-kasaysai/
 - **Micco Jay P. Cortez** — Project Contributor
 - **Nina Marie T. Manansala** — Project Contributor
 - **Clarence P. Romance** — Project Contributor
-- **[@elfinix](https://github.com/elfinix)** — Solutions Engineer
+- [**@elfinix**](https://github.com/elfinix) — Solutions Engineer

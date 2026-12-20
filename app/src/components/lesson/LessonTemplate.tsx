@@ -5,13 +5,13 @@ import {
   ArrowRight,
   Award,
   BookOpen,
+  Calendar,
   CheckCircle2,
   Clock,
   Compass,
   FileText,
   Lightbulb,
   MapPin,
-  Sparkles,
   Target,
   Trophy,
 } from "lucide-react";
@@ -25,6 +25,22 @@ import PanoramaViewer from "./PanoramaViewer";
 interface LessonTemplateProps {
   lesson: LessonContent;
   mode: "student" | "instructor";
+}
+
+function getHeroGradient(slug: LessonContent["slug"]): string {
+  switch (slug) {
+    case "introduction":
+      return "linear-gradient(125deg, #0E5870 0%, #016180 55%, #01455C 100%)";
+    case "mesopotamia":
+      return "linear-gradient(125deg, #4C2C17 0%, #7B4B36 58%, #8C5C47 100%)";
+    case "indus-valley":
+      return "linear-gradient(125deg, #1E4660 0%, #2D6485 55%, #4A8CB0 100%)";
+    case "ancient-china":
+      return "linear-gradient(125deg, #3D1E1B 0%, #6D3A2A 55%, #4C2C17 100%)";
+    case "ancient-egypt":
+    default:
+      return "linear-gradient(125deg, #4C2C17 0%, #8C5E28 55%, #B8843C 100%)";
+  }
 }
 
 function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
@@ -79,43 +95,56 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
       {/* Hero Banner */}
       <header
         className="rounded-3xl p-6 sm:p-8 text-[#F8EDE5] shadow-xl relative overflow-hidden"
-        style={{
-          background: `linear-gradient(135deg, ${lesson.accentColor} 0%, #016180 100%)`,
-        }}
+        style={{ background: getHeroGradient(lesson.slug) }}
       >
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold mb-3">
-          <span className="rounded-full bg-white/15 px-3 py-1 font-mono">
-            {lesson.order === 0 ? "00 · Intro" : `0${lesson.order} · Chapter`}
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
-            <Clock size={12} />
-            {lesson.estimatedMinutes} min
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
-            <MapPin size={12} />
-            {pick(lesson.region)}
-          </span>
+        <div className="flex flex-wrap items-start justify-between gap-3 text-xs font-semibold mb-3.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-white/15 px-3 py-1 font-mono">
+              {lesson.order === 0 ? "00 · Intro" : `0${lesson.order} · Chapter`}
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
+              <Clock size={12} />
+              {lesson.estimatedMinutes} min
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
+              <MapPin size={12} />
+              {pick(lesson.region)}
+            </span>
+          </div>
+
           {isCompleted && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#1E7A56] px-3 py-1 font-bold">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E7A56] px-3.5 py-1 font-bold text-[#FBF4EE] shadow-xs shrink-0">
               <CheckCircle2 size={13} />
               {t.common.completed}
             </span>
           )}
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight">
+        <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-[#FBF4EE]">
           {pick(lesson.title)}
         </h1>
         <p className="mt-2 text-sm sm:text-base text-[#F8EDE5]/90 max-w-3xl">
-          {pick(lesson.subtitle)} · <span className="font-mono">{pick(lesson.era)}</span>
+          {pick(lesson.subtitle)}
         </p>
+        <div className="mt-3">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/20 border border-white/15 px-3 py-1 text-xs font-mono font-semibold text-[#E3B261]">
+            <Calendar size={12} className="shrink-0" />
+            <span>{pick(lesson.era)}</span>
+          </span>
+        </div>
       </header>
 
       {/* 1. Introduction */}
       <section className="ks-card rounded-2xl p-5 sm:p-6 space-y-2.5">
         <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#016180]">
           <Compass size={16} />
-          <span>{t.student.introduction}</span>
+          <span>
+            {lesson.slug === "introduction"
+              ? language === "fil"
+                ? "Paunang Salita"
+                : "Preface"
+              : t.student.introduction}
+          </span>
         </div>
         <p className="text-sm sm:text-base text-[#4C2C17]/90 leading-relaxed">
           {pick(lesson.introduction)}
@@ -206,8 +235,8 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
           {lesson.hasQuiz ? (
             <section className="rounded-3xl bg-[#4C2C17] text-[#F8EDE5] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-xl">
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8EDE5]/75">
-                  <Trophy size={14} className="text-[#4A8CB0]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8EDE5]/80">
+                  <Trophy size={14} className="text-[#E3B261]" />
                   {quizAttempt ? t.common.completed : "Chapter Assessment"}
                 </span>
                 <h3 className="font-display text-2xl font-bold">
@@ -240,7 +269,7 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
             <section className="rounded-3xl bg-[#016180] text-[#F8EDE5] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 shadow-xl">
               <div className="space-y-1.5">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F8EDE5]/80">
-                  <Sparkles size={14} />
+                  <Compass size={14} />
                   <span>
                     {isCompleted
                       ? t.student.introCompletedBadge
