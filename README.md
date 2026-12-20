@@ -77,6 +77,9 @@ VITE_GROQ_MODEL=llama-3.3-70b-versatile
 # Supabase (prepared for database integration)
 VITE_SUPABASE_URL=
 VITE_SUPABASE_ANON_KEY=
+
+# Instructor Registration Gate (required to create instructor accounts)
+VITE_INSTRUCTOR_ACCESS_CODE=
 ```
 
 ### Scripts

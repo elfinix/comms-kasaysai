@@ -3,7 +3,6 @@ import { Link, useNavigate } from "react-router-dom";
 import {
   AlertCircle,
   ArrowRight,
-  BookOpen,
   ChevronDown,
   GraduationCap,
 } from "lucide-react";
@@ -142,6 +141,7 @@ function InstructorLogin() {
                 }
               }}
               autoComplete="current-password"
+              accent="gold"
             />
             {fieldErrors.password && (
               <p className="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-2.5 py-1 text-[11px] font-semibold text-[#B83B3B] ks-fade-in">
@@ -218,13 +218,6 @@ function InstructorLogin() {
                 {t.auth.createAccount}
               </Link>
             </p>
-            <Link
-              to="/login/student"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#016180] hover:text-[#01455C] transition-colors"
-            >
-              <BookOpen size={14} />
-              <span>{t.auth.switchToStudent}</span>
-            </Link>
           </div>
         </form>
       </div>

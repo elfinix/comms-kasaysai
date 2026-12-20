@@ -5,7 +5,6 @@ import {
   ArrowRight,
   BookOpen,
   ChevronDown,
-  GraduationCap,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -235,13 +234,6 @@ function StudentLogin() {
                 {t.auth.createAccount}
               </Link>
             </p>
-            <Link
-              to="/login/instructor"
-              className="inline-flex items-center gap-1.5 font-semibold text-[#8C5C47] hover:text-[#4C2C17] transition-colors"
-            >
-              <GraduationCap size={14} />
-              <span>{t.auth.switchToInstructor}</span>
-            </Link>
           </div>
         </form>
       </div>

@@ -18,6 +18,7 @@ function InstructorRegister() {
   const [lastName, setLastName] = useState("");
   const [suffix, setSuffix] = useState("");
   const [instructorId, setInstructorId] = useState("");
+  const [accessCode, setAccessCode] = useState("");
   const [department, setDepartment] = useState("Araling Panlipunan");
   const [subject, setSubject] = useState("Grade 8 World History");
   const [gender, setGender] = useState<Gender>("female");
@@ -32,6 +33,28 @@ function InstructorRegister() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError("");
+
+    const expectedCode = (
+      import.meta.env.VITE_INSTRUCTOR_ACCESS_CODE as string | undefined
+    )?.trim();
+
+    if (!expectedCode) {
+      setError(
+        language === "fil"
+          ? "Hindi naka-configure ang Role Access Code sa server."
+          : "Instructor registration is currently disabled (missing access code configuration)."
+      );
+      return;
+    }
+
+    if (accessCode.trim() !== expectedCode) {
+      setError(
+        language === "fil"
+          ? "Mali ang Role Access Code. Mangyaring makipag-ugnayan sa administrator."
+          : "Invalid Role Access Code. Only authorized instructors may register."
+      );
+      return;
+    }
 
     if (password.length < 6) {
       setError(
@@ -169,7 +192,7 @@ function InstructorRegister() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className={registerStyles.label}>
                 {t.auth.instructorId} *
@@ -181,6 +204,21 @@ function InstructorRegister() {
                 onChange={(e) => setInstructorId(e.target.value)}
                 placeholder="INST-2026-003"
                 className={`${registerStyles.inputInstructor} font-mono`}
+              />
+            </div>
+            <div>
+              <PasswordInput
+                id="inst-access-code"
+                label={
+                  language === "fil"
+                    ? "Role Access Code *"
+                    : "Role Access Code *"
+                }
+                value={accessCode}
+                onChange={setAccessCode}
+                placeholder="••••••••••••"
+                autoComplete="off"
+                accent="gold"
               />
             </div>
             <div>
@@ -240,6 +278,7 @@ function InstructorRegister() {
               value={password}
               onChange={setPassword}
               autoComplete="new-password"
+              accent="gold"
             />
             <div>
               <PasswordInput
@@ -248,6 +287,7 @@ function InstructorRegister() {
                 value={confirmPassword}
                 onChange={setConfirmPassword}
                 autoComplete="new-password"
+                accent="gold"
               />
               {passwordsMatch && (
                 <p className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#8C5C47] ks-fade-in">
