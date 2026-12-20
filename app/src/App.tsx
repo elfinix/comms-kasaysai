@@ -13,6 +13,7 @@ import LanguageSkeleton from "./components/layout/LanguageSkeleton";
 import ScrollProgressRail from "./components/layout/ScrollProgressRail";
 import Landing from "./pages/landing/Landing";
 import Register from "./pages/auth/register/Register";
+import InstructorRegister from "./pages/auth/register-instructor/InstructorRegister";
 import StudentLogin from "./pages/auth/student-login/StudentLogin";
 import InstructorLogin from "./pages/auth/instructor-login/InstructorLogin";
 import StudentDashboard from "./pages/student/dashboard/Dashboard";
@@ -100,6 +101,22 @@ const router = createBrowserRouter([
     element: (
       <GuestOnly>
         <Register />
+      </GuestOnly>
+    ),
+  },
+  {
+    path: "/register/student",
+    element: (
+      <GuestOnly>
+        <Register />
+      </GuestOnly>
+    ),
+  },
+  {
+    path: "/register/instructor",
+    element: (
+      <GuestOnly>
+        <InstructorRegister />
       </GuestOnly>
     ),
   },
