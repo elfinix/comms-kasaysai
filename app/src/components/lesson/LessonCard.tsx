@@ -332,7 +332,9 @@ function LessonCard({
           <span
             className={`text-[11px] font-mono font-bold uppercase transition-colors duration-300 ${kickerColor}`}
           >
-            {lesson.order === 0 ? "00 · Intro" : `0${lesson.order} · Chapter`}
+            {lesson.order === 0
+              ? "Setting the Context"
+              : `0${lesson.order} · Chapter`}
           </span>
           {statusBadge}
         </div>

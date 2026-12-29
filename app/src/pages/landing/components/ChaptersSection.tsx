@@ -114,7 +114,7 @@ function ChaptersSection() {
                       className="text-[10px] font-mono font-bold uppercase tracking-wider transition-colors duration-300"
                       style={{ color: isActive ? lesson.accentColor : "#8C5C47" }}
                     >
-                      {index === 0 ? "00 · Intro" : `0${index} · Chapter`}
+                      {index === 0 ? "Setting the Context" : `0${index} · Chapter`}
                     </span>
                     <span className="text-[10px] font-mono text-[#4C2C17]/50">
                       {lesson.estimatedMinutes}m

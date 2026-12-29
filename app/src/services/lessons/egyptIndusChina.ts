@@ -8,127 +8,275 @@ export const EGYPT_LESSON: LessonContent = {
     fil: "Sinaunang Ehipto at Higit Pa",
   },
   subtitle: {
-    en: "Gift of the Nile: pharaohs, hieroglyphs, and eternal monuments",
-    fil: "Handog ng Nilo: mga paraon, hieroglyphics, at walang-kupas na monumento",
+    en: "Settlement in the Nile River Valley",
+    fil: "Pamayanan sa Lambak ng Ilog Nile",
   },
   era: { en: "c. 3100 BCE – 30 BCE", fil: "c. 3100 BCE – 30 BCE" },
-  region: { en: "Nile River Valley", fil: "Lambak ng Ilog Nilo" },
+  region: {
+    en: "Northeastern Africa · Nile River Valley",
+    fil: "Hilagang-Silangang Africa · Lambak ng Ilog Nile",
+  },
   estimatedMinutes: 15,
   hasQuiz: true,
-  accentColor: "#B37A3A",
+  accentColor: "#B8843C",
   introduction: {
-    en: "The Greek historian Herodotus famously called Egypt the \"Gift of the Nile.\" Surrounded by protective deserts and nourished by predictable annual floods, Egyptian civilization endured for over three millennia under unified dynasties.",
-    fil: "Tinawag ng Griyegong mananalaysay na si Herodotus ang Ehipto na \"Handog ng Nilo.\" Napapalibutan ng mga disyerto at binibiyayaan ng regular na pagbaha, tumagal ang kabihasnang Ehipto nang mahigit tatlong milenyo.",
+    en: "Our final destination takes us to **Ancient Egypt**, a civilization that flourished along the **Nile River** in **northeastern Africa**. Surrounded by vast deserts yet sustained by seasonal river floods, Egypt earned the enduring name **\"The Gift of the Nile.\"**",
+    fil: "Ang huling destinasyon natin ay ang **Sinaunang Ehipto**, isang kabihasnang umusbong sa tabi ng **Ilog Nile** sa **hilagang-silangang bahagi ng Africa**. Napapaligiran ng malalawak na disyerto ngunit binibiyayaan ng pana-panahong pagbaha ng ilog, nakilala ang Ehipto bilang **\"Regalo ng Nile.\"**",
   },
   objectives: [
     {
-      en: "Analyze why the predictable flooding of the Nile made Egypt uniquely stable.",
-      fil: "Masuri kung bakit naging matatag ang Ehipto dahil sa regular na pagbaha ng Ilog Nilo.",
+      en: "Describe the **geographical location** and characteristics of the **Nile River Valley**.",
+      fil: "Nailalarawan ang **lokasyong heograpikal** at mga katangian ng **Lambak ng Ilog Nile**.",
     },
     {
-      en: "Describe the roles of pharaohs, hieroglyphics, papyrus, mummification, and the pyramids.",
-      fil: "Mailarawan ang papel ng mga paraon, hieroglyphics, papyrus, mummification, at mga piramide.",
+      en: "Explain how the **Nile River** and its **flooding** supported agriculture and permanent settlements.",
+      fil: "Naipaliliwanag kung paano sinuportahan ng **Ilog Nile** at **pag-apaw nito** ang pagsasaka at mga permanenteng pamayanan.",
     },
     {
-      en: "Connect Egyptian engineering and medicine to scientific knowledge today.",
-      fil: "Maiugnay ang inhenyeriya at medisina ng Ehipto sa makabagong kaalamang pang-agham.",
+      en: "Identify the importance of the **Nile Delta** and the **deserts** surrounding the Nile Valley.",
+      fil: "Natutukoy ang kahalagahan ng **Nile Delta** at mga **disyertong** nakapaligid sa Lambak ng Nile.",
+    },
+    {
+      en: "Discuss the contributions of ancient Egyptians, particularly the **pyramids**, and their significance to Egyptian history and culture.",
+      fil: "Natatalakay ang mga ambag ng mga sinaunang Ehipsiyo, lalo na ang mga **piramide**, at ang kahalagahan ng mga ito sa kasaysayan at kultura ng Ehipto.",
     },
   ],
   sections: [
     {
       id: "egypt-s1",
       heading: {
-        en: "Pharaohs, Kingdoms & the Rhythm of the Nile",
-        fil: "Mga Paraon, Kaharian, at Ritmo ng Nilo",
+        en: "Discovering Ancient Egypt",
+        fil: "Pagtuklas sa Sinaunang Ehipto",
+      },
+      spotlight: {
+        label: { en: "Classic Expression", fil: "Kilalang Pahayag" },
+        term: "The Gift of the Nile",
+        meaning: {
+          en: "Nile as Egypt's lifeline in a dry region",
+          fil: "\"Regalo ng Nile\" — buhay ng Ehipto sa tuyong rehiyon",
+        },
       },
       paragraphs: [
         {
-          en: "Around 3100 BCE, King Menes (Narmer) united Upper and Lower Egypt into a single kingdom. Egyptians viewed the pharaoh as both political ruler and living deity responsible for maintaining Ma'at—cosmic order and harmony.",
-          fil: "Noong humigit-kumulang 3100 BCE, pinag-isa ni Haring Menes (Narmer) ang Mataas at Mababang Ehipto. Itinuring ang paraon bilang pinunong pampolitika at buhay na diyos na nagpapanatili ng Ma'at o kaayusan.",
-        },
-        {
-          en: "Egyptians developed a 365-day solar calendar aligned with the Nile's flood, planting, and harvest seasons, enabling disciplined taxation and grand state projects.",
-          fil: "Bumuo ang mga Ehipsyo ng 365-araw na kalendaryong solar batay sa panahon ng baha, pagtatanim, at pag-aani sa Nilo.",
+          en: "Ancient Egypt developed along the **Nile River** in **northeastern Africa**, where the river served as the center of daily life.",
+          fil: "Umusbong ang Sinaunang Ehipto sa tabi ng **Ilog Nile** sa **hilagang-silangang bahagi ng Africa**, na naging sentro ng pamumuhay.",
         },
       ],
-      keyTakeaway: {
-        en: "Natural barriers—the Sahara Desert and the Mediterranean Sea—shielded Egypt from frequent invasions and fostered cultural continuity.",
-        fil: "Ang mga natural na hangganan tulad ng Disyerto ng Sahara ang nagprotekta sa Ehipto laban sa madalas na pananakop.",
-      },
+      bullets: [
+        {
+          en: "Provided essential **water**, supported **agriculture**, and served as a vital route for **transportation**.",
+          fil: "Nagbigay ng **tubig**, sumuporta sa **pagsasaka**, at nagsilbing mahalagang daanan para sa **transportasyon**.",
+        },
+        {
+          en: "Because much of the surrounding land was dry, the Nile was indispensable to survival—earning Egypt the title **\"The Gift of the Nile.\"**",
+          fil: "Dahil tuyo ang malaking bahagi ng paligid, naging napakahalaga ng ilog kaya nakilala ito bilang **\"Regalo ng Nile.\"**",
+        },
+      ],
     },
     {
       id: "egypt-s2",
       heading: {
-        en: "Hieroglyphs, Papyrus & Pyramid Engineering",
-        fil: "Hieroglyphics, Papyrus, at Inhenyeriya ng Piramide",
+        en: "The Nile River and Its Flooding",
+        fil: "Ang Ilog Nile at Pag-apaw Nito",
       },
       paragraphs: [
         {
-          en: "Egyptian scribes wrote sacred texts using hieroglyphs—pictorial symbols carved on temple walls or brushed onto papyrus reed scrolls. Centuries later, the Rosetta Stone unlocked the ability to translate them.",
-          fil: "Gumamit ang mga eskriba ng hieroglyphics—mga sagradong larawang-titik na inukit sa templo o isinulat sa papyrus. Kalaunan, ang Rosetta Stone ang naging susi sa pag-unawa rito.",
-        },
-        {
-          en: "The Great Pyramid of Giza, built for Pharaoh Khufu, showcased astonishing geometry, quarry logistics, and belief in the afterlife preserved through mummification.",
-          fil: "Ang Dakilang Piramide ng Giza para kay Paraon Khufu ay nagpapakita ng pambihirang heometriya, organisasyon, at paniniwala sa kabilang-buhay sa pamamagitan ng mummification.",
+          en: "The **Nile River** flows from **south to north** toward the **Mediterranean Sea**, sustaining life across the surrounding valley.",
+          fil: "Dumadaloy ang **Ilog Nile** mula **timog patungong hilaga** hanggang sa **Mediterranean Sea**, na nagpapanatili ng buhay sa lambak.",
         },
       ],
+      bullets: [
+        {
+          en: "Experienced **seasonal flooding** during ancient times.",
+          fil: "Nakaranas ng **pana-panahong pagbaha** noong sinaunang panahon.",
+        },
+        {
+          en: "As floodwaters receded, they left behind fertile **silt** that enriched the soil and made riverbanks suitable for growing crops.",
+          fil: "Kapag humuhupa ang tubig-baha, nag-iiwan ito ng matabang **banlik** na nagpapayaman sa lupa para sa pagtatanim.",
+        },
+      ],
+    },
+    {
+      id: "egypt-s3",
+      heading: {
+        en: "Agriculture and Irrigation",
+        fil: "Pagsasaka at Irigasyon",
+      },
+      paragraphs: [
+        {
+          en: "**Agriculture** formed the backbone of ancient Egyptian life, powered by the Nile's waters.",
+          fil: "Naging mahalagang bahagi ng pamumuhay ng mga sinaunang Ehipsiyo ang **agrikultura** gamit ang tubig mula sa Nile.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Developed **irrigation channels** and **water-storage practices** to manage and distribute water across farmland.",
+          fil: "Bumuo sila ng mga **daanang patubigan** at pamamaraan ng **pag-iimbak ng tubig** para sa mga sakahan.",
+        },
+        {
+          en: "These engineered systems delivered steady water to crops and sustained productive farming communities.",
+          fil: "Nakatulong ang mga ito upang maihatid ang tubig sa mga sakahan at masuportahan ang tuloy-tuloy na pagtatanim.",
+        },
+      ],
+    },
+    {
+      id: "egypt-s4",
+      heading: {
+        en: "The Nile Delta",
+        fil: "Ang Nile Delta",
+      },
+      paragraphs: [
+        {
+          en: "The **Nile Delta** sits at the **mouth of the Nile River**, right where it meets the **Mediterranean Sea**.",
+          fil: "Matatagpuan ang **Nile Delta** sa **bukana ng Ilog Nile**, kung saan ito dumadaloy patungo sa **Mediterranean Sea**.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Formed over time as the river deposited **silt and sediments** along its mouth.",
+          fil: "Nabuo sa paglipas ng panahon dahil sa pagdedeposito ng **banlik at iba pang latak** ng ilog.",
+        },
+        {
+          en: "Its fertile soil and abundant water supported plants, animals, **settlement**, and thriving **economic activities**.",
+          fil: "Naging mahalaga ang matabang lupa at tubig dito para sa mga halaman, hayop, **paninirahan**, at **gawaing pangkabuhayan**.",
+        },
+      ],
+    },
+    {
+      id: "egypt-s5",
+      heading: {
+        en: "Deserts Surrounding the Nile",
+        fil: "Mga Disyertong Nakapaligid sa Nile",
+      },
+      paragraphs: [
+        {
+          en: "Extensive **desert regions** surround the Nile Valley, shaping how and where ancient Egyptians lived.",
+          fil: "Napapaligiran ang Lambak ng Nile ng malalawak na **rehiyong disyerto** na humubog sa paninirahan ng mga sinaunang Ehipsiyo.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Served as **natural geographical barriers**, making movement into and out of Egypt more difficult from certain directions.",
+          fil: "Nagsilbing **likas na hadlang**, kaya naging mas mahirap ang paggalaw papasok at palabas ng Ehipto sa ilang direksiyon.",
+        },
+        {
+          en: "In sharp contrast, the **narrow fertile strip** along the Nile concentrated settlement and agriculture right beside the river.",
+          fil: "Sa kabilang banda, ang **makitid na matabang lupain** sa tabi ng Nile ang naging sentro ng paninirahan at pagsasaka.",
+        },
+      ],
+    },
+    {
+      id: "egypt-s6",
+      heading: {
+        en: "The Pyramids of Ancient Egypt",
+        fil: "Mga Piramide ng Sinaunang Ehipto",
+      },
+      paragraphs: [
+        {
+          en: "Among the most remarkable legacies of ancient Egyptian civilization are the **pyramids**.",
+          fil: "Kabilang sa mga pinakakilalang pamana ng sinaunang kabihasnang Ehipto ang mga **piramide**.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Showcase extraordinary achievements in **architecture, planning, organization, and construction**.",
+          fil: "Ipinakikita ng mga ito ang tagumpay ng mga Ehipsiyo sa **arkitektura, pagpaplano, organisasyon, at konstruksyon**.",
+        },
+        {
+          en: "Reflect deep **cultural beliefs and traditions**, particularly practices concerning **death and burial**.",
+          fil: "Sumasalamin sa mahahalagang **kultura at paniniwala**, lalo na sa mga kaugalian tungkol sa **kamatayan at paglilibing**.",
+        },
+      ],
+      keyTakeaway: {
+        en: "The **pyramids** stand as timeless reminders of ancient Egypt's architectural mastery and cultural heritage.",
+        fil: "Nananatili ang mga **piramide** bilang mahahalagang paalala ng nagawa at pamanang kultural ng sinaunang Ehipto.",
+      },
     },
   ],
   panoramas: [
     {
       id: "pano-egypt-1",
       title: {
-        en: "360° Giza Plateau & Nile Horizon",
-        fil: "360° Talampas ng Giza at Tanawin ng Nilo",
+        en: "Settlement in the Nile River Valley",
+        fil: "Pamayanan sa Lambak ng Ilog Nile",
       },
       caption: {
-        en: "Rotate around the monumental pyramids and click each marker to uncover Egyptian breakthroughs.",
-        fil: "Iikot ang tanawin sa mga piramide at pindutin ang mga marka upang matuklasan ang mga ambag ng Ehipto.",
+        en: "Observe the Nile, agricultural fields, surrounding desert, and the pyramid landmark. Visit each hotspot to discover how the river supported life, how geography shaped settlement, and how ancient Egyptians built monumental structures.",
+        fil: "Pagmasdan ang Nile, mga sakahan, nakapaligid na disyerto, at ang palatandaang piramide. Bisitahin ang bawat hotspot upang matuklasan kung paano sinuportahan ng ilog ang pamumuhay at pagtatayo ng mga estruktura.",
       },
-      panoCoolUrl: { en: "", fil: "" },
+      panoCoolUrl: {
+        en: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/ancient-egyptian-english?embed&fullscreen=true",
+        fil: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/ancient-egyptian-filipino?embed&fullscreen=true",
+      },
       themePreset: "ancient-egypt",
-      hotspots: [
-        {
-          id: "hs-egypt-1",
-          yaw: 50,
-          pitch: 22,
-          title: { en: "Great Pyramid of Khufu", fil: "Dakilang Piramide ni Khufu" },
-          description: {
-            en: "Constructed from over two million limestone blocks aligned with true north.",
-            fil: "Itinayo gamit ang mahigit dalawang milyong bloke ng batong-apog na nakahanay sa hilaga.",
-          },
-        },
-        {
-          id: "hs-egypt-2",
-          yaw: 190,
-          pitch: 5,
-          title: { en: "Temple Hieroglyph Wall", fil: "Pader ng Hieroglyphics" },
-          description: {
-            en: "Combined phonetic sounds and pictograms to record royal decrees and prayers.",
-            fil: "Pinagsama ang tunog at larawan upang itala ang mga utos ng hari at panalangin.",
-          },
-        },
-        {
-          id: "hs-egypt-3",
-          yaw: 310,
-          pitch: -6,
-          title: { en: "Nile Papyrus Marshes", fil: "Latian ng Papyrus sa Nilo" },
-          description: {
-            en: "Papyrus reeds were woven into lightweight writing sheets, sandals, and river skiffs.",
-            fil: "Ginamit ang halamang papyrus bilang papel, sandalyas, at maliliit na bangka.",
-          },
-        },
-      ],
+      hotspots: [],
     },
   ],
-  references: [
-    "DepEd Grade 8 Araling Panlipunan Learning Module — Kabihasnang Ehipto.",
-    "Wilkinson, T. (2010). The Rise and Fall of Ancient Egypt. Random House.",
-    "British Museum — Ancient Egypt & The Rosetta Stone Collection.",
+  summary: [
+    {
+      en: "**Ancient Egypt** developed along the **Nile River** in northeastern Africa, which provided water, transportation, and fertile **silt** through seasonal flooding.",
+      fil: "Umusbong ang **Sinaunang Ehipto** sa tabi ng **Ilog Nile** sa hilagang-silangang Africa, na nagbigay ng tubig, transportasyon, at matabang **banlik** mula sa pana-panahong pagbaha.",
+    },
+    {
+      en: "Egyptians engineered **irrigation** and water-management practices to sustain agricultural fields along the valley.",
+      fil: "Bumuo ang mga Ehipsiyo ng mga pamamaraan ng **irigasyon** at pamamahala ng tubig upang masuportahan ang kanilang mga sakahan.",
+    },
+    {
+      en: "The **Nile Delta** became a rich hub for natural resources and economic life, while surrounding **deserts** served as natural barriers shaping settlement patterns.",
+      fil: "Naging mahalagang lugar para sa likas na yaman ang **Nile Delta**, samantalang nagsilbing likas na hadlang ang mga nakapaligid na **disyerto**.",
+    },
+    {
+      en: "The **pyramids** remain among the most remarkable architectural and cultural legacies of ancient Egyptian civilization.",
+      fil: "Nananatili ang mga **piramide** bilang isa sa mga pinakakilalang ambag at pamanang kultural ng sinaunang kabihasnang Ehipto.",
+    },
+  ],
+  keyTerms: [
+    {
+      term: { en: "Nile River", fil: "Ilog Nile" },
+      definition: {
+        en: "The major river that supported the development of ancient Egyptian civilization.",
+        fil: "Pangunahing ilog na sumuporta sa pag-unlad ng sinaunang kabihasnang Ehipto.",
+      },
+    },
+    {
+      term: { en: "The Gift of the Nile", fil: "Regalo ng Nile" },
+      definition: {
+        en: "An expression describing the importance of the Nile to Egypt.",
+        fil: "Pahayag na naglalarawan sa kahalagahan ng Nile sa Ehipto.",
+      },
+    },
+    {
+      term: { en: "Silt", fil: "Banlik (Silt)" },
+      definition: {
+        en: "Fine sediment deposited by river water.",
+        fil: "Pinong latak na iniiwan ng tubig ng ilog.",
+      },
+    },
+    {
+      term: { en: "Irrigation", fil: "Irigasyon" },
+      definition: {
+        en: "The controlled supply of water to agricultural fields.",
+        fil: "Kontroladong pagbibigay ng tubig sa mga lupang sakahan.",
+      },
+    },
+    {
+      term: { en: "Nile Delta", fil: "Nile Delta" },
+      definition: {
+        en: "The area at the mouth of the Nile where it flows into the Mediterranean Sea.",
+        fil: "Lugar sa bukana ng Nile kung saan ito dumadaloy patungo sa Mediterranean Sea.",
+      },
+    },
+    {
+      term: { en: "Pyramids", fil: "Mga Piramide" },
+      definition: {
+        en: "Monumental structures that reflect the architectural and cultural achievements of ancient Egypt.",
+        fil: "Malalaking estrukturang nagpapakita ng mga tagumpay ng sinaunang Ehipto sa arkitektura at kultura.",
+      },
+    },
   ],
   kaiGuideQuestion: {
-    en: "What does the building of the Great Pyramids reveal about how Ancient Egyptians organized labor, science, and religious beliefs?",
-    fil: "Ano ang ipinapakita ng pagtatayo ng mga Dakilang Piramide tungkol sa organisasyon ng paggawa, agham, at paniniwala ng mga Sinaunang Ehipsyo?",
+    en: "How did the Nile River and the surrounding deserts influence the settlement and way of life of ancient Egyptians? Explain how these geographical features contributed to the development of their civilization.",
+    fil: "Paano nakaimpluwensiya ang Ilog Nile at mga disyertong nakapaligid dito sa paninirahan at pamumuhay ng mga sinaunang Ehipsiyo? Ipaliwanag kung paano nakatulong ang mga katangiang heograpikal na ito sa pag-unlad ng kanilang kabihasnan.",
   },
 };
 
@@ -140,127 +288,241 @@ export const INDUS_LESSON: LessonContent = {
     fil: "Rebolusyonaryong Lambak ng Indus",
   },
   subtitle: {
-    en: "Master urban planners of Harappa and Mohenjo-daro",
-    fil: "Mga dalubhasang tagaplano ng lungsod ng Harappa at Mohenjo-daro",
+    en: "Mohenjo-Daro · Urban Planning & Water Engineering",
+    fil: "Mohenjo-Daro · Pagpaplano ng Lungsod at Pamamahala ng Tubig",
   },
   era: { en: "c. 2600 BCE – 1900 BCE", fil: "c. 2600 BCE – 1900 BCE" },
-  region: { en: "Indus River Basin", fil: "Lambak ng Ilog Indus" },
+  region: { en: "South Asia · Indus River Valley", fil: "Timog Asya · Lambak ng Ilog Indus" },
   estimatedMinutes: 14,
   hasQuiz: true,
   accentColor: "#4A8CB0",
   introduction: {
-    en: "Along the fertile banks of the Indus River rose two remarkably modern-looking ancient cities: Harappa and Mohenjo-daro. Unlike other ancient empires focused on royal tombs, the Indus Valley excelled in civic engineering, sanitation, and standardized trade.",
-    fil: "Sa matabang pampang ng Ilog Indus umusbong ang dalawang maunlad na lungsod: ang Harappa at Mohenjo-daro. Kilala ang Lambak ng Indus sa mahusay na pagpaplano ng lungsod, kalinisan, at pamantayang kalakalan.",
+    en: "Our next destination is the **Indus Valley** in **South Asia**, home to one of the most organized early civilizations of the ancient world. Nourished by the **Indus River** and framed by the **Himalayas** and **Tibetan Plateau**, its people built planned cities like **Harappa** and **Mohenjo-Daro**.",
+    fil: "Ang susunod nating destinasyon ay ang **Lambak Indus** sa **Timog Asya**, tahanan ng isa sa pinaka-organisadong sinaunang kabihasnan sa daigdig. Binigyang-buhay ng **Ilog Indus** at napaliligiran ng **Kabundukang Himalayas** at **Talampas ng Tibet**, itinayo rito ang mga planadong lungsod ng **Harappa** at **Mohenjo-Daro**.",
   },
   objectives: [
     {
-      en: "Examine the grid street plans, citadels, and drainage systems of Harappa and Mohenjo-daro.",
-      fil: "Masuri ang grid pattern ng kalsada, citadel, at sistemang paagusan ng Harappa at Mohenjo-daro.",
+      en: "Describe the **geographical location** and characteristics of the **Indus River Valley**.",
+      fil: "Nailalarawan ang **lokasyong heograpikal** at mga katangian ng **Lambak ng Ilog Indus**.",
     },
     {
-      en: "Identify Indus trade artifacts including standardized weights and carved steatite seals.",
-      fil: "Matukoy ang mga kagamitang pangkalakalan tulad ng pantay na timbangan at mga selyong bato.",
+      en: "Explain how the **Indus River** and **fertile land** supported agriculture and the development of settlements.",
+      fil: "Naipaliliwanag kung paano nakatulong ang **Ilog Indus** at **matabang lupa** sa pagsasaka at pag-unlad ng mga pamayanan.",
     },
     {
-      en: "Evaluate theories explaining the decline of the Indus Valley civilization.",
-      fil: "Masuri ang mga teorya tungkol sa paghina ng kabihasnang Lambak ng Indus.",
+      en: "Identify the important characteristics of Indus cities, particularly **Harappa** and **Mohenjo-Daro**.",
+      fil: "Natutukoy ang mahahalagang katangian ng mga lungsod sa Kabihasnang Indus, lalo na ang **Harappa** at **Mohenjo-Daro**.",
+    },
+    {
+      en: "Explain the importance of **urban planning**, **drainage systems**, and **water management** in Indus communities.",
+      fil: "Naipaliliwanag ang kahalagahan ng **pagpaplano ng lungsod**, **sistema ng paagusan**, at **pamamahala ng tubig** sa mga pamayanan sa Indus.",
     },
   ],
   sections: [
     {
       id: "indus-s1",
       heading: {
-        en: "Planned Grid Cities & Public Sanitation",
-        fil: "Planadong Lungsod at Sistemang Pangkalinisan",
+        en: "Discovering the Indus Valley",
+        fil: "Pagtuklas sa Lambak Indus",
       },
       paragraphs: [
         {
-          en: "Harappa and Mohenjo-daro were built using uniform baked bricks arranged along wide north-south and east-west avenues meeting at right angles. Almost every home connected to covered street drains and wells.",
-          fil: "Ang Harappa at Mohenjo-daro ay itinayo gamit ang magkakasukat na ladrilyo sa mga tuwid na kalsadang nakadisenyo sa grid pattern. Halos bawat tahanan ay may koneksyon sa maayos na paagusan at balon.",
-        },
-        {
-          en: "Perched atop a fortified mud-brick platform called the citadel stood public granaries and the famous Great Bath of Mohenjo-daro, likely used for ritual purification.",
-          fil: "Sa mataas na bahagi na tinatawag na citadel matatagpuan ang mga bodega ng butil at ang tanyag na Great Bath ng Mohenjo-daro.",
+          en: "Located in **South Asia**, the Indus Valley became home to one of the most important early civilizations of the ancient world.",
+          fil: "Matatagpuan sa **Timog Asya**, naging tahanan ang Lambak Indus ng isa sa mahahalagang sinaunang kabihasnan sa daigdig.",
         },
       ],
-      keyTakeaway: {
-        en: "The Indus Valley civilization prioritized everyday public infrastructure—drainage, uniform bricks, and clean water—millennia before modern urban planning.",
-        fil: "Pinahalagahan ng kabihasnang Indus ang imprastrakturang pampubliko tulad ng malinis na tubig at paagusan libong taon bago ang makabagong panahon.",
-      },
+      bullets: [
+        {
+          en: "The **Indus River** provided water and deposited **fertile silt** along its banks, creating ideal conditions for agriculture.",
+          fil: "Nagbigay ang **Ilog Indus** ng tubig at nag-iwan ng **matabang banlik** sa mga pampang nito para sa pagsasaka.",
+        },
+        {
+          en: "The **Himalayan mountain system** and the **Tibetan Plateau** formed major physical features of the wider region.",
+          fil: "Kabilang sa mahahalagang anyong lupa sa paligid nito ang **Kabundukang Himalayas** at **Talampas ng Tibet**.",
+        },
+      ],
     },
     {
       id: "indus-s2",
       heading: {
-        en: "Trade Seals, Weights & Unsolved Mysteries",
-        fil: "Selyong Pangkalakalan, Timbangan, at Misteryo",
+        en: "The Indus River and Agriculture",
+        fil: "Ang Ilog Indus at Pagsasaka",
       },
       paragraphs: [
         {
-          en: "Indus artisans carved miniature stone seals depicting bulls, unicorns, and undeciphered script to stamp cotton and bead shipments traded as far away as Mesopotamia.",
-          fil: "Nag-ukit ang mga manggagawa ng maliliit na selyong bato na may larawan ng hayop at hindi pa nababasang sulat upang tatakan ang kanilang mga kalakal hanggang Mesopotamia.",
-        },
-        {
-          en: "Around 1900 BCE, the major cities gradually declined. Archaeologists point to shifting river courses, prolonged monsoon droughts, and disrupted trade rather than a single sudden catastrophe.",
-          fil: "Noong humigit-kumulang 1900 BCE, unti-unting humina ang mga lungsod dahil sa pagbabago ng daloy ng ilog, tagtuyot, at paghina ng kalakalan.",
+          en: "The **Indus River** sustained daily needs and agricultural livelihoods across the valley.",
+          fil: "Nakatulong ang **Ilog Indus** sa pang-araw-araw na pangangailangan at kabuhayan ng mga pamayanan.",
         },
       ],
+      bullets: [
+        {
+          en: "Floodwaters deposited **silt** that enriched the surrounding soil, making parts of the valley suitable for growing crops.",
+          fil: "Nag-iwan ang tubig-baha ng **banlik** na nagpataba sa lupa, kaya naging angkop sa pagtatanim ang lambak.",
+        },
+        {
+          en: "Fertile land encouraged permanent settlements, and **farming** became essential to sustaining growing communities.",
+          fil: "Hinikayat ng matabang lupa ang paninirahan, at naging mahalagang bahagi ng mga pamayanan ang **pagsasaka**.",
+        },
+      ],
+    },
+    {
+      id: "indus-s3",
+      heading: {
+        en: "Harappa and Mohenjo-Daro",
+        fil: "Harappa at Mohenjo-Daro",
+      },
+      paragraphs: [
+        {
+          en: "Two of the most well-known ancient cities of the Indus Valley Civilization were **Harappa** and **Mohenjo-Daro**.",
+          fil: "Dalawa sa pinakakilalang sinaunang lungsod ng Kabihasnang Indus ang **Harappa** at **Mohenjo-Daro**.",
+        },
+      ],
+      bullets: [
+        {
+          en: "These twin cities provide strong evidence of **organized urban communities** in the region.",
+          fil: "Nagbibigay ang mga lungsod na ito ng katibayan ng **organisadong pamumuhay sa lungsod**.",
+        },
+        {
+          en: "Their growth shows how communities evolved beyond simple villages into **structured living spaces**.",
+          fil: "Ipinakikita nito kung paano lumawak ang mga pamayanan mula simpleng tirahan tungo sa **mas maayos na lungsod**.",
+        },
+      ],
+    },
+    {
+      id: "indus-s4",
+      heading: {
+        en: "Systematic Streets and Urban Planning",
+        fil: "Sistematikong mga Kalsada at Pagpaplano ng Lungsod",
+      },
+      paragraphs: [
+        {
+          en: "A standout feature of Indus cities was their **organized arrangement of streets and buildings**.",
+          fil: "Isa sa mga kapansin-pansing katangian ng mga lungsod sa Indus ang **maayos na pagkakaayos ng mga kalsada at gusali**.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Demonstrates that inhabitants practiced careful **urban planning** when designing their settlements.",
+          fil: "Ipinahihiwatig nito ang maingat na **pagpaplano ng lungsod** sa pagbuo ng kanilang mga pamayanan.",
+        },
+        {
+          en: "Structured residential areas and streets reflected the importance of **organization** in maintaining a growing city.",
+          fil: "Ipinakikita ng maayos na tirahan at kalsada ang kahalagahan ng **organisasyon** sa lumalaking komunidad.",
+        },
+      ],
+      keyTakeaway: {
+        en: "Careful **urban planning** turned Harappa and Mohenjo-Daro into models of ancient civic order.",
+        fil: "Ginawa ng maingat na **pagpaplano ng lungsod** ang Harappa at Mohenjo-Daro na modelo ng kaayusan.",
+      },
+    },
+    {
+      id: "indus-s5",
+      heading: {
+        en: "Drainage Systems and Water Management",
+        fil: "Sistema ng Paagusan at Pamamahala ng Tubig",
+      },
+      paragraphs: [
+        {
+          en: "The Indus Valley Civilization is renowned for its **drainage systems** and civic water engineering.",
+          fil: "Kilala rin ang Kabihasnang Indus sa maunlad nitong **sistema ng paagusan** at pamamahala ng tubig.",
+        },
+      ],
+      bullets: [
+        {
+          en: "**Drainage systems** carried away wastewater and helped maintain **cleanliness** across urban neighborhoods.",
+          fil: "Nakatulong ang mga **sistema ng paagusan** sa pag-aalis ng maruming tubig at pagpapanatili ng **kalinisan** sa lungsod.",
+        },
+        {
+          en: "Combined with **irrigation** and water management, these systems show how communities adapted to support an organized urban population.",
+          fil: "Kasama ng **irigasyon** at pamamahala ng tubig, ipinakikita nito kung paano iniangkop ng mga tao ang kanilang lungsod sa lumalaking populasyon.",
+        },
+      ],
+      keyTakeaway: {
+        en: "Cleanliness and water control were engineered directly into everyday Indus city life.",
+        fil: "Nakasama mismo sa disenyo ng pang-araw-araw na buhay sa Indus ang kalinisan at pamamahala ng tubig.",
+      },
     },
   ],
   panoramas: [
     {
       id: "pano-indus-1",
       title: {
-        en: "360° Mohenjo-daro Great Bath & Lower Town",
-        fil: "360° Great Bath at Mababang Lungsod ng Mohenjo-daro",
+        en: "Reconstructed Environment of Mohenjo-Daro",
+        fil: "Muling Binuong Kapaligiran ng Mohenjo-Daro",
       },
       caption: {
-        en: "Inspect the baked-brick civic engineering and ancient drainage channels of Mohenjo-daro.",
-        fil: "Siyasatin ang mga gawa sa ladrilyong imprastraktura at sinaunang paagusan ng Mohenjo-daro.",
+        en: "Observe the systematic streets, buildings, drainage features, and surrounding landscape. Visit each hotspot to learn how the Indus River supported settlement and agriculture, and how urban planning organized daily life.",
+        fil: "Pagmasdan ang mga kalsada, gusali, sistema ng paagusan, at kapaligiran. Bisitahin ang bawat hotspot upang matutuhan kung paano sinuportahan ng Ilog Indus ang paninirahan at pagpaplano ng lungsod.",
       },
-      panoCoolUrl: { en: "", fil: "" },
+      panoCoolUrl: {
+        en: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/indus-valley-english?embed&fullscreen=true",
+        fil: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/indus-valley-filipino?embed&fullscreen=true",
+      },
       themePreset: "indus-valley",
-      hotspots: [
-        {
-          id: "hs-indus-1",
-          yaw: 15,
-          pitch: 8,
-          title: { en: "The Great Bath", fil: "Ang Great Bath" },
-          description: {
-            en: "Waterproofed with natural bitumen tar, this sunken brick pool likely hosted community rituals.",
-            fil: "Sinelyuhan ng natural na bitumen upang hindi tumagas ang tubig para sa mga ritwal.",
-          },
-        },
-        {
-          id: "hs-indus-2",
-          yaw: 145,
-          pitch: -5,
-          title: { en: "Covered Brick Drains", fil: "May Takip na Paagusan" },
-          description: {
-            en: "Inspection stones allowed workers to clean underground drainage channels regularly.",
-            fil: "May mga batong takip na madaling buksan upang linisin ang kanal ng lungsod.",
-          },
-        },
-        {
-          id: "hs-indus-3",
-          yaw: 270,
-          pitch: 12,
-          title: { en: "Citadel Granary", fil: "Bodega sa Citadel" },
-          description: {
-            en: "Elevated airflow ducts kept stored wheat and barley dry during humid monsoon months.",
-            fil: "May daluyan ng hangin upang manatiling tuyo ang imbakan ng trigo at sebada.",
-          },
-        },
-      ],
+      hotspots: [],
     },
   ],
-  references: [
-    "DepEd Grade 8 Araling Panlipunan Learning Module — Kabihasnang Indus.",
-    "Kenoyer, J. M. (1998). Ancient Cities of the Indus Valley Civilization. Oxford University Press.",
-    "UNESCO World Heritage Centre — Archaeological Ruins at Moenjodaro.",
+  summary: [
+    {
+      en: "The **Indus Valley Civilization** developed in **South Asia**, where the **Indus River** provided water and deposited fertile **silt** supporting agriculture.",
+      fil: "Umusbong ang **Kabihasnang Indus** sa **Timog Asya**, kung saan nagbigay ng tubig ang **Ilog Indus** at nag-iwan ng matabang **banlik** para sa pagsasaka.",
+    },
+    {
+      en: "Two of its prominent ancient cities, **Harappa** and **Mohenjo-Daro**, demonstrated organized urban life through **systematic streets**, planned buildings, and **drainage systems**.",
+      fil: "Ipinakita ng dalawang kilalang lungsod nito, ang **Harappa** at **Mohenjo-Daro**, ang organisadong pamumuhay sa pamamagitan ng **sistematikong kalsada**, planadong gusali, at **sistema ng paagusan**.",
+    },
+    {
+      en: "These achievements reveal how the people of the Indus Valley applied **knowledge and natural resources** to sustain growing urban communities.",
+      fil: "Ipinakikita ng mga katangiang ito kung paano ginamit ng mga mamamayan ng Lambak Indus ang kanilang **kaalaman at likas na yaman** para sa lumalaking pamayanan.",
+    },
+  ],
+  keyTerms: [
+    {
+      term: { en: "Indus River", fil: "Ilog Indus" },
+      definition: {
+        en: "A major river in South Asia that supported the development of the Indus Valley Civilization.",
+        fil: "Isang pangunahing ilog sa Timog Asya na nakatulong sa pag-unlad ng Kabihasnang Indus.",
+      },
+    },
+    {
+      term: { en: "Harappa", fil: "Harappa" },
+      definition: {
+        en: "One of the prominent ancient cities of the Indus Valley Civilization.",
+        fil: "Isa sa mga kilalang sinaunang lungsod ng Kabihasnang Indus.",
+      },
+    },
+    {
+      term: { en: "Mohenjo-Daro", fil: "Mohenjo-Daro" },
+      definition: {
+        en: "Another prominent ancient city of the Indus Valley Civilization.",
+        fil: "Isa pang kilalang sinaunang lungsod ng Kabihasnang Indus.",
+      },
+    },
+    {
+      term: { en: "Urban Planning", fil: "Pagpaplano ng Lungsod" },
+      definition: {
+        en: "The organized arrangement and development of a settlement.",
+        fil: "Organisadong pagsasaayos at pagpapaunlad ng isang pamayanan.",
+      },
+    },
+    {
+      term: { en: "Drainage System", fil: "Sistema ng Paagusan" },
+      definition: {
+        en: "A system that carries away excess water and wastewater.",
+        fil: "Sistemang nagdadala at nag-aalis ng sobrang tubig at maruming tubig.",
+      },
+    },
+    {
+      term: { en: "Irrigation", fil: "Irigasyon" },
+      definition: {
+        en: "The controlled supply of water to agricultural land.",
+        fil: "Kontroladong pagbibigay ng tubig sa lupang sakahan.",
+      },
+    },
   ],
   kaiGuideQuestion: {
-    en: "What modern city-planning lessons can Filipino towns and cities still learn from the sanitation and grid design of Mohenjo-daro?",
-    fil: "Anong mga aral sa pagpaplano ng lungsod ang maaari pa ring matutunan ng mga bayan at lungsod sa Pilipinas mula sa Mohenjo-daro?",
+    en: "Why were organized urban planning and drainage systems important to a settlement like Mohenjo-Daro? How might these systems have helped improve the daily lives of its inhabitants?",
+    fil: "Bakit mahalaga ang maayos na pagpaplano ng lungsod at sistema ng paagusan sa isang pamayanan tulad ng Mohenjo-Daro? Paano kaya nakatulong ang mga ito sa pang-araw-araw na pamumuhay ng mga tao?",
   },
 };
 
@@ -272,68 +534,161 @@ export const CHINA_LESSON: LessonContent = {
     fil: "Sa Kabila ng Sinaunang Tsina",
   },
   subtitle: {
-    en: "Yellow River dynasties, philosophies, and the Silk Road",
-    fil: "Mga dinastiya ng Ilog Dilaw, pilosopiya, at ang Silk Road",
+    en: "Agricultural Settlement along the Huang He River",
+    fil: "Pamayanang Agrikultural sa Tabi ng Ilog Huang He",
   },
-  era: { en: "c. 1600 BCE – 220 CE", fil: "c. 1600 BCE – 220 CE" },
-  region: { en: "Huang He & Yangtze River Basins", fil: "Lambak ng Huang He at Yangtze" },
+  era: { en: "c. 2070 BCE – 220 CE", fil: "c. 2070 BCE – 220 CE" },
+  region: { en: "East Asia · Huang He River Valley", fil: "Silangang Asya · Lambak ng Ilog Huang He" },
   estimatedMinutes: 15,
   hasQuiz: true,
-  accentColor: "#016180",
+  accentColor: "#6D3A2A",
   introduction: {
-    en: "Cradled by the Huang He (Yellow River) and Yangtze River, Ancient China developed one of the world's longest continuous civilizations. Across the Shang, Zhou, Qin, and Han dynasties, Chinese thinkers and inventors reshaped global trade, science, and governance.",
-    fil: "Sa paligid ng Ilog Huang He at Yangtze umusbong ang isa sa pinakamatagal na tuloy-tuloy na kabihasnan sa mundo. Mula sa Dinastiyang Shang, Zhou, Qin, hanggang Han, binago ng Sinaunang Tsina ang kalakalan, agham, at pamamahala.",
+    en: "Our journey now takes us to **Ancient China**, particularly the fertile plains surrounding the **Huang He River** (also known as the **Yellow River**). Its waters and rich **loess** soil sustained early farming communities—yet its destructive floods also tested human ingenuity in **flood control** and **irrigation**.",
+    fil: "Ang ating paglalakbay ay magpapatuloy sa **Sinaunang Tsina**, partikular sa matabang kapatagang nakapaligid sa **Ilog Huang He** (kilala rin bilang **Yellow River** o Dilaw na Ilog). Sinuportahan ng tubig at **loess** nito ang mga unang pamayanang agrikultural—ngunit sinubok din ng mapaminsalang pagbaha nito ang husay ng tao sa **pagkontrol sa baha** at **irigasyon**.",
   },
   objectives: [
     {
-      en: "Trace the succession of the Shang, Zhou, Qin, and Han dynasties and the Mandate of Heaven.",
-      fil: "Matunton ang pagkakasunod ng mga Dinastiyang Shang, Zhou, Qin, at Han at ang Mandate of Heaven.",
+      en: "Describe the **geographical characteristics** of the **Huang He River Valley**.",
+      fil: "Nailalarawan ang mga **katangiang heograpikal** ng **Lambak ng Ilog Huang He**.",
     },
     {
-      en: "Compare core philosophies—Confucianism, Daoism, and Legalism—and their influence on society.",
-      fil: "Maihambing ang Confucianism, Daoism, at Legalism at ang impluwensya nito sa lipunan.",
+      en: "Explain the importance of **loess** and **fertile land** in supporting agricultural settlements.",
+      fil: "Naipaliliwanag ang kahalagahan ng **loess** at **matabang lupa** sa pagsuporta sa mga pamayanang agrikultural.",
     },
     {
-      en: "Recognize enduring Chinese inventions including papermaking, silk, the compass, and the Silk Road.",
-      fil: "Makilala ang mga ambag ng Tsina tulad ng papel, seda, kompas, at ang Silk Road.",
+      en: "Discuss the effects of **flooding** along the Huang He River on the lives of ancient Chinese communities.",
+      fil: "Natatalakay ang mga epekto ng **pagbaha** sa Ilog Huang He sa pamumuhay ng mga sinaunang pamayanang Tsino.",
+    },
+    {
+      en: "Explain the importance of **flood-control** and **irrigation** practices in supporting agriculture and settlements.",
+      fil: "Naipaliliwanag ang kahalagahan ng mga paraan ng **pagkontrol sa pagbaha** at **irigasyon** sa pagsuporta sa pagsasaka at mga pamayanan.",
     },
   ],
   sections: [
     {
       id: "china-s1",
       heading: {
-        en: "Dynasties & the Mandate of Heaven",
-        fil: "Mga Dinastiya at ang Mandate of Heaven",
+        en: "Discovering Ancient China",
+        fil: "Pagtuklas sa Sinaunang Tsina",
+      },
+      spotlight: {
+        label: { en: "River Name", fil: "Ibang Tawag" },
+        term: "Huang He",
+        meaning: {
+          en: "\"Yellow River\"",
+          fil: "\"Yellow River / Dilaw na Ilog\"",
+        },
       },
       paragraphs: [
         {
-          en: "The Shang Dynasty mastered bronze casting and oracle bone calligraphy—the ancestor of modern Chinese characters. The Zhou Dynasty introduced the Mandate of Heaven, teaching that rulers keep authority only while governing justly.",
-          fil: "Naging dalubhasa ang Dinastiyang Shang sa tanso at pagsulat sa oracle bones. Ipinakilala naman ng Dinastiyang Zhou ang Mandate of Heaven—ang paniniwalang mananatili lamang sa kapangyarihan ang pinuno kung siya ay makatarungan.",
-        },
-        {
-          en: "Emperor Qin Shi Huang unified China in 221 BCE, standardizing currency, weights, and script while linking northern border fortifications into the early Great Wall.",
-          fil: "Pinag-isa ni Emperador Qin Shi Huang ang Tsina noong 221 BCE, nagtakda ng iisang salapi at pagsulat, at pinagdugtong ang mga pader na naging simula ng Great Wall.",
+          en: "The **Huang He River** became a defining geographical feature in the development of early Chinese communities.",
+          fil: "Naging mahalagang katangiang heograpikal ang **Ilog Huang He** sa pag-unlad ng mga sinaunang pamayanang Tsino.",
         },
       ],
-      keyTakeaway: {
-        en: "The Dynastic Cycle linked natural disasters or corruption to the loss of moral legitimacy, encouraging accountable rule.",
-        fil: "Iniuugnay ng Dynastic Cycle ang katiwalian o sakuna sa pagkawala ng basbas ng langit sa isang pinuno.",
-      },
+      bullets: [
+        {
+          en: "Supplied vital water resources and supported **agricultural activities** across the surrounding plains.",
+          fil: "Nagbigay ng mga likas na yaman at sumuporta sa mga **gawaing agrikultural** sa nakapaligid na kapatagan.",
+        },
+        {
+          en: "Also notorious for **destructive floods**, making life along its banks both **productive and challenging**.",
+          fil: "Kilala rin sa **mapaminsalang pagbaha**, kaya naging kapwa **kapaki-pakinabang at mapanghamon** ang pamumuhay sa paligid nito.",
+        },
+      ],
     },
     {
       id: "china-s2",
       heading: {
-        en: "Philosophies, Inventions & the Silk Road",
-        fil: "Mga Pilosopiya, Imbensyon, at ang Silk Road",
+        en: "The Huang He River and Loess",
+        fil: "Ang Ilog Huang He at Loess",
       },
       paragraphs: [
         {
-          en: "Confucius taught filial piety, education, and ethical leadership; Laozi's Daoism emphasized harmony with nature. Under the Han Dynasty, scholar-officials earned government posts through civil service exams.",
-          fil: "Itinuro ni Confucius ang paggalang sa pamilya, edukasyon, at marangal na pamumuno; itinuro ng Daoism ang pakikiisa sa kalikasan. Sa Dinastiyang Han, ipinatupad ang civil service exams.",
+          en: "One distinctive feature of the Huang He region is **loess**—a fine, **yellowish sediment** deposited across the surrounding plains.",
+          fil: "Isa sa natatanging katangian ng rehiyon ng Huang He ang **loess**—isang pinong **dilaw na banlik** na idinideposito sa mga nakapaligid na kapatagan.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Loess deposits enriched the soil, making the plains **fertile and well-suited for agriculture**.",
+          fil: "Nakatulong ang mga latak na ito upang maging **mataba ang lupa at angkop sa pagsasaka**.",
         },
         {
-          en: "Han innovations—paper, the magnetic compass, seismoscopes, and fine silk—traveled along the Silk Road, connecting East Asia to India, Persia, and the Roman Empire.",
-          fil: "Ang mga imbensyon tulad ng papel, kompas, at seda ay kumalat sa pamamagitan ng Silk Road na nag-ugnay sa Silangang Asya hanggang Europa.",
+          en: "Enabled early communities to **cultivate crops** and establish **permanent settlements** in the valley.",
+          fil: "Dahil dito, nakapagtanim ng mga pananim at nakapagtatag ng **permanenteng pamayanan** ang mga tao sa rehiyon.",
+        },
+      ],
+    },
+    {
+      id: "china-s3",
+      heading: {
+        en: "Agricultural Settlements",
+        fil: "Mga Pamayanang Agrikultural",
+      },
+      paragraphs: [
+        {
+          en: "The fertile plains surrounding the Huang He encouraged early communities to practice organized **farming**.",
+          fil: "Hinikayat ng matabang kapatagan sa paligid ng Huang He ang mga tao na magsagawa ng **pagsasaka**.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Reliable access to **water** and **suitable agricultural land** fueled the steady growth of settlements.",
+          fil: "Nakatulong ang pagkakaroon ng **tubig** at **angkop na lupang sakahan** sa pag-unlad ng mga pamayanan.",
+        },
+        {
+          en: "As people relied on environmental resources, **agriculture** became central to daily life and community expansion.",
+          fil: "Dahil umaasa ang mga tao sa kapaligiran, naging mahalagang bahagi ng pang-araw-araw na buhay ang **agrikultura**.",
+        },
+      ],
+    },
+    {
+      id: "china-s4",
+      heading: {
+        en: "Flooding and Flood Control",
+        fil: "Pagbaha at Pagkontrol sa Tubig",
+      },
+      paragraphs: [
+        {
+          en: "Despite its agricultural gifts, the Huang He's overflowing waters could **damage settlements and farmland**.",
+          fil: "Sa kabila ng mga pakinabang nito, maaaring **makasira ng mga pamayanan at lupang sakahan** ang pag-apaw ng Huang He.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Over time, communities engineered methods to **manage river water** and reduce the dangers of flooding.",
+          fil: "Sa paglipas ng panahon, bumuo ang mga pamayanan ng mga paraan upang **pamahalaan ang tubig** at mabawasan ang epekto ng baha.",
+        },
+        {
+          en: "Traditional Chinese accounts honor **Emperor Yu**, remembered for early **flood-control efforts** and building **dikes**.",
+          fil: "Binabanggit sa mga tradisyonal na salaysay si **Emperador Yu**, na iniuugnay sa mga unang pagsisikap sa **pagkontrol sa baha** at pagtatayo ng mga **dike**.",
+        },
+      ],
+      keyTakeaway: {
+        en: "Traditional accounts credit **Emperor Yu** with taming the Yellow River through organized **dikes** and water control.",
+        fil: "Iniuugnay sa mga tradisyonal na salaysay si **Emperador Yu** sa pagkontrol sa baha at pagtatayo ng mga **dike**.",
+      },
+    },
+    {
+      id: "china-s5",
+      heading: {
+        en: "Irrigation Systems",
+        fil: "Sistema ng Irigasyon",
+      },
+      paragraphs: [
+        {
+          en: "Another vital practice in agricultural communities was **irrigation**—the **controlled distribution of water** to fields.",
+          fil: "Isa pang mahalagang gawain sa mga pamayanang agrikultural ang **irigasyon**—ang **kontroladong pagdaloy ng tubig** patungo sa mga sakahan.",
+        },
+      ],
+      bullets: [
+        {
+          en: "Water-management systems delivered steady water to crops and sustained **year-round farming activities**.",
+          fil: "Nakatulong ang pamamahala ng tubig upang makapagbigay ng tubig sa mga pananim at masuportahan ang **pagsasaka**.",
+        },
+        {
+          en: "Demonstrates how early Chinese communities **adapted to their environment** to protect and nourish their settlements.",
+          fil: "Ipinakikita nito kung paano **umangkop ang mga tao sa kanilang kapaligiran** upang mapanatili ang kanilang mga pamayanan.",
         },
       ],
     },
@@ -342,56 +697,81 @@ export const CHINA_LESSON: LessonContent = {
     {
       id: "pano-china-1",
       title: {
-        en: "360° Northern Watchtower & Silk Road Pass",
-        fil: "360° Bantayang Tore at Daang Silk Road",
+        en: "Agricultural Settlement along the Huang He River",
+        fil: "Pamayanang Agrikultural sa Tabi ng Ilog Huang He",
       },
       caption: {
-        en: "Look across the mountain frontier and explore hotspots from the Qin and Han eras.",
-        fil: "Tanawin ang hangganan ng kabundukan at galugarin ang mga hotspot mula sa panahon ng Qin at Han.",
+        en: "Observe the river, fertile plains, agricultural activities, and water-management structures. Select each hotspot to discover how loess, flooding, dikes, and irrigation shaped early Chinese communities.",
+        fil: "Pagmasdan ang ilog, matabang kapatagan, mga gawaing agrikultural, at mga estrukturang pang-tubig. Piliin ang bawat hotspot upang matuklasan ang papel ng loess, pagbaha, mga dike, at irigasyon.",
       },
-      panoCoolUrl: { en: "", fil: "" },
+      panoCoolUrl: {
+        en: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/ancient-chinese-english?embed&fullscreen=true",
+        fil: "https://pano.cool/@kasaysaiwebsitevQFpDMXb/ancient-chinese-filipino?embed&fullscreen=true",
+      },
       themePreset: "ancient-china",
-      hotspots: [
-        {
-          id: "hs-china-1",
-          yaw: 30,
-          pitch: 16,
-          title: { en: "Beacon Watchtower", fil: "Toreng Hudyat ng Usok" },
-          description: {
-            en: "Guards used smoke signals by day and fire beacons by night to relay messages rapidly along the frontier.",
-            fil: "Gumamit ang mga bantay ng usok sa araw at apoy sa gabi upang magpadala ng mabilis na mensahe.",
-          },
-        },
-        {
-          id: "hs-china-2",
-          yaw: 160,
-          pitch: 2,
-          title: { en: "Silk Road Caravan", fil: "Karaban ng Silk Road" },
-          description: {
-            en: "Merchants exchanged Chinese silk, tea, and paper for glass, spices, and new ideas from across Eurasia.",
-            fil: "Nagpalitan ang mga mangangalakal ng seda, tsaa, at papel kapalit ng pampalasa at bagong kaalaman.",
-          },
-        },
-        {
-          id: "hs-china-3",
-          yaw: 280,
-          pitch: -3,
-          title: { en: "Han Paper & Woodblock Scroll", fil: "Papel at Kaligrapiya ng Han" },
-          description: {
-            en: "Cai Lun's papermaking technique made books affordable and accelerated education worldwide.",
-            fil: "Pinadali ng paggawa ng papel ni Cai Lun ang pagpapalaganap ng kaalaman sa buong mundo.",
-          },
-        },
-      ],
+      hotspots: [],
     },
   ],
-  references: [
-    "DepEd Grade 8 Araling Panlipunan Learning Module — Kabihasnang Tsino.",
-    "Ebrey, P. B. (2010). The Cambridge Illustrated History of China. Cambridge University Press.",
-    "UNESCO Silk Roads Programme — Historical Routes & Cultural Exchange.",
+  summary: [
+    {
+      en: "The **Huang He (Yellow River)** provided water and deposited **loess**—a fine yellowish sediment that made the surrounding plains fertile for agriculture.",
+      fil: "Nagbigay ang **Huang He (Yellow River)** ng tubig at nagdeposito ng **loess**—isang pinong dilaw na banlik na nagpabunga sa mga kapatagan para sa pagsasaka.",
+    },
+    {
+      en: "Because river flooding also posed serious dangers, communities engineered **flood-control measures** and **irrigation** to protect and sustain their settlements.",
+      fil: "Dahil nagdulot din ng malulubhang hamon ang pagbaha, bumuo ang mga tao ng mga hakbang sa **pagkontrol sa baha** at **irigasyon**.",
+    },
+    {
+      en: "Traditional Chinese accounts associate **Emperor Yu** with early flood-control efforts and the construction of **dikes**.",
+      fil: "Iniuugnay sa mga tradisyonal na salaysay si **Emperador Yu** sa mga unang pagsisikap na kontrolin ang pagbaha at pagtatayo ng mga **dike**.",
+    },
+  ],
+  keyTerms: [
+    {
+      term: { en: "Huang He", fil: "Huang He" },
+      definition: {
+        en: "Also known as the Yellow River.",
+        fil: "Kilala rin bilang Yellow River o Dilaw na Ilog.",
+      },
+    },
+    {
+      term: { en: "Loess", fil: "Loess" },
+      definition: {
+        en: "Fine, yellowish sediment deposited in the Huang He region.",
+        fil: "Pinong dilaw na banlik na idineposito sa rehiyon ng Huang He.",
+      },
+    },
+    {
+      term: { en: "Flooding", fil: "Pagbaha" },
+      definition: {
+        en: "The overflow of water onto normally dry land.",
+        fil: "Pag-apaw ng tubig patungo sa mga lugar na karaniwang tuyo.",
+      },
+    },
+    {
+      term: { en: "Dike", fil: "Dike" },
+      definition: {
+        en: "A structure built to help control or contain water.",
+        fil: "Estrukturang itinayo upang makatulong sa pagkontrol o pagpigil sa tubig.",
+      },
+    },
+    {
+      term: { en: "Flood Control", fil: "Pagkontrol sa Baha" },
+      definition: {
+        en: "Measures used to reduce the effects of flooding.",
+        fil: "Mga hakbang na ginagamit upang mabawasan ang epekto ng pagbaha.",
+      },
+    },
+    {
+      term: { en: "Irrigation", fil: "Irigasyon" },
+      definition: {
+        en: "The controlled distribution of water to agricultural fields.",
+        fil: "Kontroladong pagdaloy ng tubig patungo sa mga lupang sakahan.",
+      },
+    },
   ],
   kaiGuideQuestion: {
-    en: "How did the Silk Road do more than move physical goods—and how do ideas like Confucian ethics or papermaking still shape Asia today?",
-    fil: "Paano naging higit pa sa palitan ng produkto ang Silk Road—at paano pa rin nakakaimpluwensya ngayon ang mga ideya tulad ng Confucianism at paggawa ng papel?",
+    en: "The Huang He River provided fertile soil for farming but also caused destructive floods. If you were part of an ancient community living along the river, what measure would you suggest to benefit from the river while reducing the dangers of flooding? Explain your answer.",
+    fil: "Ang Ilog Huang He ay nagbigay ng matabang lupa para sa pagsasaka ngunit nagdulot din ng mapaminsalang pagbaha. Kung ikaw ay kabilang sa isang sinaunang pamayanan sa tabi nito, anong paraan ang maaari mong imungkahi upang mapakinabangan ang ilog habang nababawasan ang panganib ng pagbaha? Ipaliwanag ang iyong sagot.",
   },
 };

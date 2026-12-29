@@ -274,8 +274,8 @@ function Awards() {
           <div className="rounded-2xl bg-white border border-dashed border-[#8C5C47]/35 p-6 text-center text-sm text-[#4C2C17]/70">
             {filter === "all"
               ? language === "fil"
-                ? "Tapusin ang A Civil Introduction upang mabuksan ang iyong unang parangal."
-                : "Complete A Civil Introduction to unlock your very first achievement."
+                ? "Tapusin ang \"A Civil Introduction\" upang mabuksan ang iyong unang parangal."
+                : "Complete \"A Civil Introduction\" to unlock your very first achievement."
               : language === "fil"
                 ? "Wala ka pang nakukuhang parangal sa kategoryang ito."
                 : "No achievements earned in this category yet."}

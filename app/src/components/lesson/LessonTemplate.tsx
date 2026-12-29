@@ -10,17 +10,23 @@ import {
   Clock,
   Compass,
   FileText,
-  Lightbulb,
   MapPin,
-  Target,
   Trophy,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useData } from "../../context/DataContext";
 import { useLanguage } from "../../context/LanguageContext";
+import { ACHIEVEMENTS } from "../../services/achievementEngine";
+import { LESSONS_BY_SLUG } from "../../services/lessonsData";
 import type { LessonContent, QuizLessonSlug } from "../../services/types";
+import CivilizationScenery from "../../pages/student/dashboard/components/CivilizationScenery";
+import ChapterLessonContent from "./ChapterLessonContent";
+import ChinaLessonContent from "./ChinaLessonContent";
+import EgyptLessonContent from "./EgyptLessonContent";
+import IndusLessonContent from "./IndusLessonContent";
+import IntroLessonContent from "./IntroLessonContent";
 import KaiReflectionBox from "./KaiReflectionBox";
-import PanoramaViewer from "./PanoramaViewer";
+import UnlockCelebrationModal from "./UnlockCelebrationModal";
 
 interface LessonTemplateProps {
   lesson: LessonContent;
@@ -49,6 +55,7 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
   const { pick, t, language } = useLanguage();
   const navigate = useNavigate();
   const [introJustCompleted, setIntroJustCompleted] = useState(false);
+  const [showCelebration, setShowCelebration] = useState(false);
 
   const progress =
     mode === "student" && studentUser
@@ -68,7 +75,12 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
     if (!studentUser) return;
     await completeIntroduction(studentUser.lrn);
     setIntroJustCompleted(true);
+    setShowCelebration(true);
   };
+
+  const introAchievement = ACHIEVEMENTS.find((a) => a.id === "complete-intro");
+  const nextUnlockedLesson =
+    lesson.slug === "introduction" ? LESSONS_BY_SLUG.mesopotamia : undefined;
 
   return (
     <div className="space-y-7 ks-fade-in">
@@ -94,123 +106,63 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
 
       {/* Hero Banner */}
       <header
-        className="rounded-3xl p-6 sm:p-8 text-[#F8EDE5] shadow-xl relative overflow-hidden"
+        className="rounded-3xl p-5 sm:p-8 text-[#F8EDE5] shadow-xl relative overflow-hidden"
         style={{ background: getHeroGradient(lesson.slug) }}
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 text-xs font-semibold mb-3.5">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-white/15 px-3 py-1 font-mono">
-              {lesson.order === 0 ? "00 · Intro" : `0${lesson.order} · Chapter`}
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
-              <Clock size={12} />
-              {lesson.estimatedMinutes} min
-            </span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
-              <MapPin size={12} />
-              {pick(lesson.region)}
-            </span>
-          </div>
+        <CivilizationScenery slug={lesson.slug} />
+
+        {/* Top row: chapter pill left, completed badge always top-right */}
+        <div className="relative z-10 flex items-center justify-between gap-2 text-xs font-semibold mb-3.5">
+          <span className="rounded-full bg-white/15 backdrop-blur-xs px-3 py-1 font-mono">
+            {lesson.order === 0
+              ? "Setting the Context"
+              : `0${lesson.order} · Chapter`}
+          </span>
 
           {isCompleted && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E7A56] px-3.5 py-1 font-bold text-[#FBF4EE] shadow-xs shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1E7A56] px-3 py-1 font-bold text-[#FBF4EE] shadow-xs shrink-0">
               <CheckCircle2 size={13} />
               {t.common.completed}
             </span>
           )}
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight text-[#FBF4EE]">
+        <h1 className="relative z-10 font-display text-2xl sm:text-4xl font-bold leading-tight text-[#FBF4EE]">
           {pick(lesson.title)}
         </h1>
-        <p className="mt-2 text-sm sm:text-base text-[#F8EDE5]/90 max-w-3xl">
+        <p className="relative z-10 mt-1.5 text-sm sm:text-base text-[#F8EDE5]/90 max-w-3xl">
           {pick(lesson.subtitle)}
         </p>
-        <div className="mt-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/20 border border-white/15 px-3 py-1 text-xs font-mono font-semibold text-[#E3B261]">
+
+        {/* Bottom metadata strip: clean wrap on mobile & desktop */}
+        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/25 backdrop-blur-xs border border-white/15 px-3 py-1 font-mono text-[#E3B261]">
             <Calendar size={12} className="shrink-0" />
             <span>{pick(lesson.era)}</span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 backdrop-blur-xs px-3 py-1 text-[#F8EDE5]">
+            <MapPin size={12} className="shrink-0" />
+            <span>{pick(lesson.region)}</span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/15 backdrop-blur-xs px-3 py-1 text-[#F8EDE5]">
+            <Clock size={12} className="shrink-0" />
+            <span>{lesson.estimatedMinutes} min</span>
           </span>
         </div>
       </header>
 
-      {/* 1. Introduction */}
-      <section className="ks-card rounded-2xl p-5 sm:p-6 space-y-2.5">
-        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#016180]">
-          <Compass size={16} />
-          <span>
-            {lesson.slug === "introduction"
-              ? language === "fil"
-                ? "Paunang Salita"
-                : "Preface"
-              : t.student.introduction}
-          </span>
-        </div>
-        <p className="text-sm sm:text-base text-[#4C2C17]/90 leading-relaxed">
-          {pick(lesson.introduction)}
-        </p>
-      </section>
-
-      {/* 2. Objectives (omitted for Introduction lesson) */}
-      {lesson.objectives && lesson.objectives.length > 0 && (
-        <section className="ks-card-warm rounded-2xl p-5 sm:p-6 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#8C5C47]">
-            <Target size={16} />
-            <span>{t.student.objectives}</span>
-          </div>
-          <ul className="space-y-2">
-            {lesson.objectives.map((obj, idx) => (
-              <li
-                key={idx}
-                className="flex items-start gap-2.5 text-sm text-[#4C2C17]"
-              >
-                <span className="w-5 h-5 rounded-full bg-[#8C5C47] text-[#F8EDE5] text-[11px] font-bold inline-flex items-center justify-center shrink-0 mt-0.5">
-                  {idx + 1}
-                </span>
-                <span className="leading-relaxed">{pick(obj)}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
+      {/* Dedicated immersive layout per lesson */}
+      {lesson.slug === "introduction" ? (
+        <IntroLessonContent lesson={lesson} />
+      ) : lesson.slug === "indus-valley" ? (
+        <IndusLessonContent lesson={lesson} />
+      ) : lesson.slug === "ancient-china" ? (
+        <ChinaLessonContent lesson={lesson} />
+      ) : lesson.slug === "ancient-egypt" ? (
+        <EgyptLessonContent lesson={lesson} />
+      ) : (
+        <ChapterLessonContent lesson={lesson} />
       )}
-
-      {/* 3. Main Contents + 360 Panoramas */}
-      <section className="space-y-5">
-        <h2 className="font-display text-2xl font-bold text-[#4C2C17]">
-          {t.student.mainContent}
-        </h2>
-
-        {lesson.sections.map((sec) => (
-          <article key={sec.id} className="ks-card rounded-2xl p-5 sm:p-6 space-y-3">
-            <h3 className="font-display text-xl font-bold text-[#016180]">
-              {pick(sec.heading)}
-            </h3>
-            <div className="space-y-3 text-sm sm:text-base text-[#4C2C17]/90 leading-relaxed">
-              {sec.paragraphs.map((para, pIdx) => (
-                <p key={pIdx}>{pick(para)}</p>
-              ))}
-            </div>
-            {sec.keyTakeaway && (
-              <div className="rounded-xl bg-[#016180]/8 border-l-4 border-[#016180] p-3.5 flex items-start gap-2.5">
-                <Lightbulb size={18} className="text-[#8C5C47] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm font-semibold text-[#4C2C17]">
-                  {pick(sec.keyTakeaway)}
-                </p>
-              </div>
-            )}
-          </article>
-        ))}
-
-        {/* 360° Panoramic Scenes */}
-        <div className="space-y-4">
-          <h3 className="font-display text-xl font-bold text-[#4C2C17]">
-            {t.student.panoramas}
-          </h3>
-          {lesson.panoramas.map((pano) => (
-            <PanoramaViewer key={pano.id} panorama={pano} />
-          ))}
-        </div>
-      </section>
 
       {/* 4. References (omitted for Introduction) */}
       {lesson.references && lesson.references.length > 0 && (
@@ -285,7 +237,7 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
                       : "Marvels in Mesopotamia is Now Unlocked!"
                     : language === "fil"
                       ? "Tapusin ang Panimula"
-                      : "Complete A Civil Introduction"}
+                      : "Complete the Introduction"}
                 </h3>
                 {introJustCompleted && (
                   <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F8EDE5] bg-[#1E7A56] px-3 py-1 rounded-full">
@@ -324,6 +276,25 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
           )}
         </>
       )}
+
+      {/* Celebratory Unlock Overlay (Achievement + Next Lesson Card) */}
+      <UnlockCelebrationModal
+        open={showCelebration}
+        onClose={() => setShowCelebration(false)}
+        completedTitle={pick(lesson.title)}
+        achievement={introAchievement}
+        unlockedLesson={nextUnlockedLesson}
+        onViewAwards={() => {
+          setShowCelebration(false);
+          navigate("/student/awards");
+        }}
+        onProceed={() => {
+          setShowCelebration(false);
+          if (nextUnlockedLesson) {
+            navigate(`/student/learning/${nextUnlockedLesson.slug}`);
+          }
+        }}
+      />
     </div>
   );
 }

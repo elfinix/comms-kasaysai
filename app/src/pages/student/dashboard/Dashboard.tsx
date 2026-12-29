@@ -164,8 +164,8 @@ function Dashboard() {
             <Award size={28} className="mx-auto text-[#8C5C47]" />
             <p className="text-sm font-semibold text-[#4C2C17]">
               {language === "fil"
-                ? "Wala ka pang parangal — tapusin ang A Civil Introduction upang makuha ang iyong unang badge!"
-                : "No achievements yet — complete A Civil Introduction to unlock your first badge!"}
+                ? "Wala ka pang parangal — tapusin ang \"A Civil Introduction\" upang makuha ang iyong unang badge!"
+                : "No achievements yet — complete \"A Civil Introduction\" to unlock your first badge!"}
             </p>
           </div>
         ) : (

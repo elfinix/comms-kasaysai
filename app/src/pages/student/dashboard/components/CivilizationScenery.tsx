@@ -26,16 +26,14 @@ function CivilizationScenery({ slug }: CivilizationSceneryProps) {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 right-0 w-[68%] sm:w-[58%] overflow-hidden"
+      className="pointer-events-none absolute inset-y-0 right-0 w-full sm:w-[62%] overflow-hidden"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 28%, rgba(0,0,0,1) 58%)",
+        maskImage:
+          "linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.45) 28%, rgba(0,0,0,1) 58%)",
+      }}
     >
-      {/* Soft fade mask on the left so foreground copy stays ultra legible */}
-      <div
-        className="absolute inset-0 z-10"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 100%)",
-        }}
-      />
 
       {slug === "introduction" && (
         <svg

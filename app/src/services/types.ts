@@ -82,11 +82,30 @@ export interface PanoramaAsset {
   hotspots: PanoramaHotspot[];
 }
 
+export interface SectionSpotlight {
+  label: LocalizedText;
+  term: string;
+  meaning: LocalizedText;
+}
+
+export interface LessonKeyTerm {
+  term: LocalizedText;
+  definition: LocalizedText;
+}
+
 export interface LessonSection {
   id: string;
   heading: LocalizedText;
+  spotlight?: SectionSpotlight;
   paragraphs: LocalizedText[];
+  bullets?: LocalizedText[];
   keyTakeaway?: LocalizedText;
+}
+
+export interface IntroductionHighlights {
+  lead: LocalizedText;
+  points: LocalizedText[];
+  closing?: LocalizedText;
 }
 
 export interface LessonContent {
@@ -99,9 +118,12 @@ export interface LessonContent {
   estimatedMinutes: number;
   hasQuiz: boolean;
   introduction: LocalizedText;
+  introductionHighlights?: IntroductionHighlights;
   objectives?: LocalizedText[];
   sections: LessonSection[];
   panoramas: PanoramaAsset[];
+  summary?: LocalizedText[];
+  keyTerms?: LessonKeyTerm[];
   references?: string[];
   kaiGuideQuestion: LocalizedText;
   accentColor: string;

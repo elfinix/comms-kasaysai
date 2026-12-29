@@ -132,6 +132,246 @@
   animation: ksWaveDrift var(--wd, 7s) linear infinite;
 }
 
+@keyframes ksCelebrateSpark {
+  0%,
+  100% {
+    transform: translateY(0px) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-7px) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+.ks-celebrate-spark {
+  animation: ksCelebrateSpark 2.5s ease-in-out infinite;
+}
+
+@keyframes ksSunburstSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.ks-sunburst-spin {
+  animation: ksSunburstSpin 22s linear infinite;
+}
+
+/* Radial ink-wash bloom for tactile card hover color inversion */
+.ks-ink-bloom {
+  clip-path: circle(0% at var(--ink-x, 30px) var(--ink-y, 30px));
+  transition: clip-path 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: clip-path;
+}
+
+.group:hover .ks-ink-bloom,
+.group:focus-within .ks-ink-bloom {
+  clip-path: circle(155% at var(--ink-x, 30px) var(--ink-y, 30px));
+}
+
+@keyframes ksClayStamp {
+  0% {
+    transform: scale(1.06) translateY(-6px);
+    opacity: 0.7;
+  }
+  55% {
+    transform: scale(0.97) translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.ks-clay-stamp {
+  animation: ksClayStamp 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ksClayThud {
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  35% {
+    transform: scale(0.988) translateY(3px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
+}
+
+.ks-clay-thud {
+  animation: ksClayThud 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ksMudRipple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.85;
+    border-width: 6px;
+  }
+  100% {
+    transform: scale(1.16);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.ks-mud-ripple {
+  animation: ksMudRipple 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ksMudSplat {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.95;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--mx, 0px)), calc(-50% + var(--my, 0px))) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.ks-mud-splat {
+  animation: ksMudSplat 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ── Intro Lesson Easter Egg Screen Overlays ────────────────────── */
+@keyframes ksEggWaveFlow {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.ks-egg-wave-flow {
+  animation: ksEggWaveFlow var(--egg-dur, 4.6s) linear infinite;
+}
+
+@keyframes ksEggFloatUp {
+  0% {
+    transform: translateY(32px) translateX(0px) rotate(var(--egg-rot, 0deg)) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--egg-op, 0.5);
+  }
+  80% {
+    opacity: var(--egg-op, 0.45);
+  }
+  100% {
+    transform: translateY(-95px) translateX(var(--egg-dx, 14px)) rotate(calc(var(--egg-rot, 0deg) + 10deg)) scale(1.06);
+    opacity: 0;
+  }
+}
+
+.ks-egg-float-up {
+  opacity: 0;
+  animation: ksEggFloatUp var(--egg-dur, 2.8s) cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+
+@keyframes ksEggTwinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22) rotate(12deg);
+  }
+}
+
+.ks-egg-twinkle {
+  opacity: 0;
+  animation: ksEggTwinkle var(--egg-dur, 2.2s) ease-in-out infinite both;
+}
+
+@keyframes ksEggRayPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.ks-egg-ray-pulse {
+  transform-origin: 50% 0%;
+  animation: ksEggRayPulse 3.2s ease-in-out infinite;
+}
+
+@keyframes ksEggBrushDraw {
+  0% {
+    stroke-dashoffset: 1800;
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.48;
+  }
+  80% {
+    opacity: 0.38;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.24;
+  }
+}
+
+.ks-egg-brush-draw {
+  opacity: 0;
+  stroke-dasharray: 1800;
+  stroke-dashoffset: 1800;
+  animation: ksEggBrushDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ksEggRouteDash {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.ks-egg-route-dash {
+  stroke-dasharray: 14 10;
+  animation: ksEggRouteDash 3.6s linear infinite;
+}
+
+@keyframes ksEggSproutRise {
+  0% {
+    transform: translateY(28px) scaleY(0.5);
+    opacity: 0;
+  }
+  45% {
+    transform: translateY(0px) scaleY(1.04);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translateY(0px) scaleY(1);
+    opacity: 0.65;
+  }
+}
+
+.ks-egg-sprout-rise {
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: ksEggSproutRise 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ks-skeleton,
   .ks-float,
@@ -140,7 +380,23 @@
   .ks-sheen-sweep,
   .ks-hero-bubble,
   .group:hover .ks-fizz-bubble,
-  .ks-wave-flow {
+  .ks-wave-flow,
+  .ks-celebrate-spark,
+  .ks-sunburst-spin,
+  .ks-clay-stamp,
+  .ks-clay-thud,
+  .ks-mud-ripple,
+  .ks-mud-splat,
+  .ks-egg-wave-flow,
+  .ks-egg-float-up,
+  .ks-egg-twinkle,
+  .ks-egg-ray-pulse,
+  .ks-egg-brush-draw,
+  .ks-egg-route-dash,
+  .ks-egg-sprout-rise {
     animation: none;
+  }
+  .ks-ink-bloom {
+    transition: none;
   }
 }

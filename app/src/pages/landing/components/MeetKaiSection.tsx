@@ -24,7 +24,7 @@ const KAI_HIGHLIGHTS = [
   {
     icon: <ShieldCheck size={18} />,
     accent: "#DF9A7E",
-    title: { en: "Safe, Optional & Privacy-First", fil: "Ligtas, Opsyonal, at Pribado" },
+    title: { en: "Safe & Privacy-First", fil: "Ligtas at Pribado" },
     desc: {
       en: "Your personal details stay private—nothing sensitive is ever sent to AI, and feedback is smartly generated.",
       fil: "Mananatiling pribado ang iyong impormasyon—walang sensitibong detalye na ipinapadala sa AI.",
