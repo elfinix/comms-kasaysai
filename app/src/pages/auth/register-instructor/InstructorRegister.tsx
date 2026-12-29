@@ -129,7 +129,7 @@ function InstructorRegister() {
                 </>
               ) : (
                 <>
-                  Instructor Portal{" "}
+                  Instructor Portal{" "} | {" "}
                   <span>
                     KASAYS<span className="text-[#E3B261]">AI</span>
                   </span>

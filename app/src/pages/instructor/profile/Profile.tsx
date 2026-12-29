@@ -15,6 +15,7 @@ import { usePreferences } from "../../../context/PreferencesContext";
 import { formatFullName } from "../../../services/pdfExportService";
 import type { Gender } from "../../../services/types";
 import GenderAvatarIcon from "../../../components/brand/GenderAvatarIcon";
+import ProfileKaiBanner3D from "../../../components/three/ProfileKaiBanner3D";
 import PrivacyPolicyCard from "../../../components/common/PrivacyPolicyCard";
 
 function Profile() {
@@ -113,7 +114,7 @@ function Profile() {
             }}
           />
 
-          <div className="relative z-10 flex items-center gap-4 min-w-0">
+          <div className="relative z-10 flex items-center gap-4 min-w-0 sm:pr-44">
             <div className="rounded-full p-1 bg-[#F8EDE5]/95 shadow-md shrink-0">
               <GenderAvatarIcon gender={instructorUser.gender} size="lg" />
             </div>
@@ -129,6 +130,8 @@ function Profile() {
               </p>
             </div>
           </div>
+
+          <ProfileKaiBanner3D />
         </div>
 
         <div className="p-5 sm:p-6 space-y-4">

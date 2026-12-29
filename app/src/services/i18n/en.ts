@@ -66,9 +66,9 @@ export const en = {
   auth: {
     registerTitle: "Create Your KASAYSAI Account",
     registerSubtitle: "Join as a Grade 8 Student or an Araling Panlipunan Instructor.",
-    studentLoginTitle: "Student Sign In",
+    studentLoginTitle: "Welcome back, student!",
     studentLoginSubtitle: "Enter your 12-digit Student LRN and password to continue learning.",
-    instructorLoginTitle: "Instructor Sign In",
+    instructorLoginTitle: "Welcome back, prof!",
     instructorLoginSubtitle: "Access class progress, presentation lessons, and PDF reports.",
     firstName: "First Name",
     middleName: "Middle Name",

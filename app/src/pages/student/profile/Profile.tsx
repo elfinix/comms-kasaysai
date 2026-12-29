@@ -19,6 +19,7 @@ import {
 } from "../../../services/pdfExportService";
 import type { Gender } from "../../../services/types";
 import GenderAvatarIcon from "../../../components/brand/GenderAvatarIcon";
+import ProfileKaiBanner3D from "../../../components/three/ProfileKaiBanner3D";
 import PrivacyPolicyCard from "../../../components/common/PrivacyPolicyCard";
 import { studentProfileStyles } from "./Profile.styles";
 
@@ -142,11 +143,13 @@ function Profile() {
             onClick={() =>
               exportStudentProgressPdf(studentUser, progress, language)
             }
-            className={`relative z-10 ${studentProfileStyles.downloadBtn}`}
+            className={`relative z-10 sm:mr-40 lg:mr-44 ${studentProfileStyles.downloadBtn}`}
           >
             <FileDown size={17} />
             <span>{t.student.downloadReport}</span>
           </button>
+
+          <ProfileKaiBanner3D />
         </div>
 
         <div className="p-5 sm:p-6 space-y-4">
