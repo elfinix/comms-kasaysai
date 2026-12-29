@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clock, MapPin } from "lucide-react";
+import { ChevronDown, Clock, MapPin } from "lucide-react";
 import RichText from "../../../components/common/RichText";
 import { useLanguage } from "../../../context/LanguageContext";
 import { LESSONS_LIST } from "../../../services/lessonsData";
@@ -8,6 +8,7 @@ import { landingStyles } from "../Landing.styles";
 function ChaptersSection() {
   const { t, pick, language } = useLanguage();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mobileOpenIndex, setMobileOpenIndex] = useState<number | null>(0);
   const activeLesson = LESSONS_LIST[activeIndex];
 
   return (
@@ -71,8 +72,107 @@ function ChaptersSection() {
           </div>
         </div>
 
-        {/* 5 Interactive Chapter Cards */}
-        <div className="mt-8 lg:mt-0 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* Mobile / Tablet Accordion Roadmap (one expanded at a time) */}
+        <div className="lg:hidden mt-8 space-y-3">
+          {LESSONS_LIST.map((lesson, index) => {
+            const isOpen = mobileOpenIndex === index;
+            return (
+              <div
+                key={lesson.slug}
+                data-anime
+                className={`relative overflow-hidden rounded-2xl border transition-all duration-300 ease-out ${
+                  isOpen
+                    ? "bg-white border-[#4C2C17]/20 shadow-lg shadow-[#4C2C17]/10"
+                    : "bg-white/80 border-[#4C2C17]/12 shadow-2xs"
+                }`}
+              >
+                {/* Top Chapter Color Accent Bar */}
+                <div
+                  className="absolute top-0 left-0 right-0 transition-all duration-300 ease-out"
+                  style={{
+                    height: isOpen ? "4px" : "3px",
+                    backgroundColor: lesson.accentColor,
+                    opacity: isOpen ? 1 : 0.65,
+                  }}
+                />
+
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  onClick={() =>
+                    setMobileOpenIndex((prev) => (prev === index ? null : index))
+                  }
+                  className="w-full p-4 pt-5 text-left flex items-start justify-between gap-3 cursor-pointer"
+                >
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="text-[10px] font-mono font-bold uppercase tracking-wider"
+                        style={{ color: isOpen ? lesson.accentColor : "#8C5C47" }}
+                      >
+                        {index === 0 ? "Setting the Context" : `0${index} · Chapter`}
+                      </span>
+                      <span className="text-[10px] font-mono text-[#4C2C17]/55 shrink-0">
+                        {lesson.estimatedMinutes}m
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-base font-bold text-[#4C2C17] leading-snug">
+                      {pick(lesson.title)}
+                    </h3>
+                    <p className="text-xs text-[#4C2C17]/72 leading-relaxed">
+                      {pick(lesson.subtitle)}
+                    </p>
+                  </div>
+
+                  <span
+                    className={`mt-5 w-7 h-7 rounded-full inline-flex items-center justify-center shrink-0 transition-all duration-300 ${
+                      isOpen ? "rotate-180 text-[#FBF4EE]" : "bg-[#F8EDE5] text-[#4C2C17]"
+                    }`}
+                    style={isOpen ? { backgroundColor: lesson.accentColor } : undefined}
+                  >
+                    <ChevronDown size={16} />
+                  </span>
+                </button>
+
+                {/* Smooth Collapsible Body */}
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-4 pb-4 pt-3 border-t border-[#4C2C17]/10 space-y-3">
+                      <p className="text-xs sm:text-sm text-[#4C2C17]/84 leading-relaxed">
+                        <RichText text={pick(lesson.introduction)} />
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-[#4C2C17]/80">
+                        <span
+                          className="rounded-full bg-[#F8EDE5] px-2.5 py-1 font-mono font-bold"
+                          style={{ color: lesson.accentColor }}
+                        >
+                          {pick(lesson.era)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F8EDE5] px-2.5 py-1">
+                          <MapPin size={12} style={{ color: lesson.accentColor }} />
+                          {pick(lesson.region)}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F8EDE5] px-2.5 py-1 font-mono">
+                          <Clock size={12} style={{ color: lesson.accentColor }} />
+                          {lesson.estimatedMinutes} min
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* 5 Interactive Chapter Cards (Desktop) */}
+        <div className="hidden lg:grid grid-cols-5 gap-4">
           {LESSONS_LIST.map((lesson, index) => {
             const isActive = index === activeIndex;
             return (
@@ -149,9 +249,9 @@ function ChaptersSection() {
           })}
         </div>
 
-        {/* Dynamic Selected Chapter Preview Strip */}
+        {/* Dynamic Selected Chapter Preview Strip (Desktop) */}
         <div
-          className="mt-6 rounded-2xl border border-[#4C2C17]/12 bg-white/85 px-5 py-4 overflow-hidden relative transition-colors duration-500"
+          className="hidden lg:block mt-6 rounded-2xl border border-[#4C2C17]/12 bg-white/85 px-5 py-4 overflow-hidden relative transition-colors duration-500"
           style={{ borderLeftWidth: "4px", borderLeftColor: activeLesson.accentColor }}
         >
           <div

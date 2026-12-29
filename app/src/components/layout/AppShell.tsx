@@ -60,9 +60,7 @@ function AppShell() {
 
   const navItems = currentUser.role === "student" ? studentNav : instructorNav;
   const mobileBottomItems =
-    currentUser.role === "student" ? studentNav : instructorNav.slice(0, 5);
-  const profileRoute =
-    currentUser.role === "student" ? "/student/profile" : "/instructor/profile";
+    currentUser.role === "student" ? studentNav : instructorNav;
 
   const handleLogout = () => {
     logout();
@@ -82,52 +80,54 @@ function AppShell() {
           }`}
         >
           <header
-            className="sticky top-0 z-30 flex items-center justify-between px-4 py-3 text-[#F8EDE5] border-b border-[#F8EDE5]/12"
+            className="sticky top-0 z-30 h-16 flex items-center justify-between gap-3 px-4 text-[#F8EDE5] border-b border-[#F8EDE5]/12"
             style={{
               background: "linear-gradient(90deg, #2A160B 0%, #4C2C17 100%)",
             }}
           >
-            <Link to="/" aria-label={t.nav.backToHome}>
+            <Link
+              to="/"
+              aria-label={t.nav.backToHome}
+              className="inline-flex items-center shrink-0"
+            >
               <KasaysaiLogo variant="dark" size="sm" />
             </Link>
-            <div className="flex items-center gap-2.5">
-              <Link
-                to={profileRoute}
-                className="flex items-center gap-2 rounded-full bg-white/10 pr-2.5 pl-1 py-1 hover:bg-white/20 transition"
-              >
-                <GenderAvatarIcon gender={currentUser.gender} size="sm" />
-                <span className="text-xs font-semibold max-w-[96px] truncate">
-                  {currentUser.firstName}
-                </span>
-              </Link>
-              <button
-                type="button"
-                onClick={handleLogout}
-                aria-label={t.common.logout}
-                className="p-2 rounded-lg bg-white/10 hover:bg-[#8C5C47] transition"
-              >
-                <LogOut size={16} />
-              </button>
-            </div>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              aria-label={t.common.logout}
+              title={t.common.logout}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F8EDE5]/22 bg-white/8 px-3 py-1.5 text-xs font-semibold text-[#F8EDE5] hover:bg-[#E3B261] hover:border-[#E3B261] hover:text-[#2A160B] transition shrink-0 whitespace-nowrap"
+            >
+              <LogOut size={14} className="shrink-0" />
+              <span>{t.common.logout}</span>
+            </button>
           </header>
 
-          <main className="flex-1 px-4 pt-5 pb-24">
+          <main className="flex-1 min-w-0 px-4 pt-5 pb-24">
             <Outlet />
           </main>
 
           <nav
             className={`${
               simulatedMobile ? "sticky" : "fixed"
-            } bottom-0 left-0 right-0 z-30 bg-[#2A160B] text-[#F8EDE5] border-t border-[#F8EDE5]/15 px-1.5 py-2 shadow-lg`}
+            } bottom-0 left-0 right-0 z-30 bg-[#2A160B] text-[#F8EDE5] border-t border-[#F8EDE5]/15 px-1 py-2 shadow-lg`}
             aria-label="Mobile Navigation"
           >
-            <div className="grid grid-cols-5 gap-1">
+            <div
+              className={`grid gap-0.5 ${
+                mobileBottomItems.length === 6 ? "grid-cols-6" : "grid-cols-5"
+              }`}
+            >
               {mobileBottomItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl text-[10px] font-semibold transition ${
+                    `flex flex-col items-center justify-center gap-0.5 py-1.5 px-0.5 rounded-xl font-semibold transition ${
+                      mobileBottomItems.length === 6 ? "text-[9px]" : "text-[10px]"
+                    } ${
                       isActive
                         ? "bg-[#016180] text-[#F8EDE5] shadow-xs"
                         : "text-[#F8EDE5]/78 hover:bg-white/10"

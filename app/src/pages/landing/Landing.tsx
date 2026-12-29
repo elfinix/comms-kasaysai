@@ -193,7 +193,7 @@ function Landing() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 mt-6 lg:mt-0">
             <HeroArtifactCanvas />
           </div>
         </div>
