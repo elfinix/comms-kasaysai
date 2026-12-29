@@ -2,6 +2,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { ACHIEVEMENTS, LESSON_ORDER, QUIZ_LESSONS } from "./achievementEngine";
 import { LESSONS_BY_SLUG } from "./lessonsData";
+import { QUIZ_BANKS } from "./quizData";
 import type {
   InstructorUser,
   Language,
@@ -19,6 +20,13 @@ export function formatFullName(user: {
     .map((p) => p.trim())
     .filter(Boolean)
     .join(" ");
+}
+
+function formatGenderTitleCase(gender: string): string {
+  return gender
+    .split("-")
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1).toLowerCase() : ""))
+    .join("-");
 }
 
 export function formatLastNameFirst(user: {
@@ -155,7 +163,7 @@ export function exportStudentProgressPdf(
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
   doc.text(`Student LRN: ${student.lrn}`, 40, 154);
-  doc.text(`Gender: ${student.gender}`, 40, 170);
+  doc.text(`Gender: ${formatGenderTitleCase(student.gender)}`, 40, 170);
 
   // KPI Summary
   const attempts = QUIZ_LESSONS.map((slug) => progress.quizAttempts[slug]).filter(Boolean);
@@ -264,7 +272,85 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
 
   drawKasaysaiPdfLogo(doc, 505, 28, 50);
 
-  // Gender Breakdown
+  const drawSectionHeading = (title: string, y: number, rgb: [number, number, number]): number => {
+    const pageH = doc.internal.pageSize.getHeight();
+    let headingY = y;
+    if (headingY > pageH - 140) {
+      doc.addPage();
+      headingY = 56;
+    }
+    doc.setFillColor(rgb[0], rgb[1], rgb[2]);
+    doc.rect(40, headingY - 9, 3.5, 11, "F");
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    doc.setTextColor(76, 44, 23);
+    doc.text(title, 49, headingY);
+    return headingY + 8;
+  };
+
+  // Chapter Quiz Mastery & Status Breakdown Table (Done / Pending / Unopened)
+  const chapterRows = QUIZ_LESSONS.map((slug, idx) => {
+    let completed = 0;
+    let pending = 0;
+    let notTaken = 0;
+    let scoreSum = 0;
+    let passed = 0;
+    let perfect = 0;
+
+    students.forEach((s) => {
+      const record = progressMap[s.lrn];
+      const attempt = record?.quizAttempts[slug];
+      const opened = record?.openedLessons?.includes(slug) ?? false;
+      if (attempt) {
+        completed += 1;
+        scoreSum += attempt.percentage;
+        if (attempt.percentage >= 75) passed += 1;
+        if (attempt.percentage === 100) perfect += 1;
+      } else if (opened) {
+        pending += 1;
+      } else {
+        notTaken += 1;
+      }
+    });
+
+    const avg = completed > 0 ? Math.round(scoreSum / completed) : 0;
+    const turnoutPct = students.length > 0 ? Math.round((completed / students.length) * 100) : 0;
+    return [
+      `#${idx + 1} ${LESSONS_BY_SLUG[slug].title[language]}`,
+      `${completed}/${students.length} (${turnoutPct}%)`,
+      completed > 0 ? `${avg}%` : "N/A",
+      `${passed} / ${perfect}`,
+      `${completed} / ${pending} / ${notTaken}`,
+    ];
+  });
+
+  const chapterTableStartY = drawSectionHeading(
+    language === "fil"
+      ? "Pagganap at Katayuan Bawat Pagsusulit"
+      : "Chapter Quiz Mastery & Status Breakdown",
+    134,
+    [1, 97, 128]
+  );
+
+  autoTable(doc, {
+    startY: chapterTableStartY,
+    head: [
+      [
+        "Chapter Quiz",
+        "Turnout",
+        "Avg Score",
+        "75%+ / 100%",
+        "Done / Pending / Unopened",
+      ],
+    ],
+    body: chapterRows,
+    headStyles: { fillColor: [1, 97, 128], textColor: 255 },
+    styles: { fontSize: 8.8 },
+  });
+
+  // Gender Cohort Summary Table
+  const afterChapterY = (doc as unknown as { lastAutoTable?: { finalY: number } })
+    .lastAutoTable?.finalY;
   const genders: Array<"male" | "female" | "non-binary"> = ["male", "female", "non-binary"];
   const genderRows = genders.map((g) => {
     const group = students.filter((s) => s.gender === g);
@@ -284,77 +370,201 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
         ? Math.round(allScores.reduce((a, b) => a + b, 0) / allScores.length)
         : 0;
     return [
-      g.toUpperCase(),
+      formatGenderTitleCase(g),
       String(group.length),
       `${completionPct}%`,
       allScores.length > 0 ? `${avgScore}%` : "N/A",
     ];
   });
 
+  const genderTableStartY = drawSectionHeading(
+    language === "fil"
+      ? "Buod ng Demograpiya (Kasarian)"
+      : "Gender Cohort Summary",
+    (afterChapterY ?? 220) + 28,
+    [74, 140, 176]
+  );
+
   autoTable(doc, {
-    startY: 128,
+    startY: genderTableStartY,
     head: [["Gender Cohort", "Students", "Avg Completion", "Avg Quiz Score"]],
     body: genderRows,
-    headStyles: { fillColor: [1, 97, 128], textColor: 255 },
-    styles: { fontSize: 9.5 },
+    headStyles: { fillColor: [74, 140, 176], textColor: 255 },
+    styles: { fontSize: 9 },
   });
 
-  // Per-Lesson Mastery Table
+  // Most Incorrectly Answered Question per Quiz Table
   const afterGenderY = (doc as unknown as { lastAutoTable?: { finalY: number } })
     .lastAutoTable?.finalY;
-  const lessonMasteryRows = QUIZ_LESSONS.map((slug) => {
-    const attempts = students
-      .map((s) => progressMap[s.lrn]?.quizAttempts[slug])
-      .filter((a): a is NonNullable<typeof a> => Boolean(a));
-    const avg =
-      attempts.length > 0
-        ? Math.round(attempts.reduce((s, a) => s + a.percentage, 0) / attempts.length)
-        : 0;
-    const perfect = attempts.filter((a) => a.percentage === 100).length;
-    const passed = attempts.filter((a) => a.percentage >= 75).length;
+  const mostMissedRows = QUIZ_LESSONS.map((slug, idx) => {
+    const bank = QUIZ_BANKS[slug];
+    const counts = bank.questions.map((q, qIdx) => {
+      let wrong = 0;
+      let total = 0;
+      students.forEach((s) => {
+        const att = progressMap[s.lrn]?.quizAttempts[slug];
+        if (!att) return;
+        const ans = att.answers.find((a) => a.questionId === q.id) ?? att.answers[qIdx];
+        if (!ans) return;
+        total += 1;
+        if (!ans.isCorrect) wrong += 1;
+      });
+      return {
+        qNum: qIdx + 1,
+        prompt: q.prompt[language],
+        wrong,
+        total,
+        missRate: total > 0 ? Math.round((wrong / total) * 100) : 0,
+      };
+    });
+    const hasAttempts = counts.some((c) => c.total > 0);
+    const top = [...counts].sort(
+      (a, b) => b.wrong - a.wrong || b.missRate - a.missRate
+    )[0];
+
+    if (!hasAttempts) {
+      return [`Quiz #${idx + 1}`, "—", "No attempts recorded yet", "—"];
+    }
+    if (!top || top.wrong === 0) {
+      return [`Quiz #${idx + 1}`, "—", "100% accuracy (no missed questions)", "0%"];
+    }
     return [
-      LESSONS_BY_SLUG[slug].title[language],
-      `${attempts.length} / ${students.length}`,
-      attempts.length > 0 ? `${avg}%` : "N/A",
-      `${passed} (${attempts.length > 0 ? Math.round((passed / attempts.length) * 100) : 0}%)`,
-      String(perfect),
+      `Quiz #${idx + 1}`,
+      `Q${top.qNum}`,
+      top.prompt,
+      `${top.wrong}/${top.total} (${top.missRate}%)`,
     ];
   });
 
+  const missedTableStartY = drawSectionHeading(
+    language === "fil"
+      ? "Pinakamadalas na Maling Tanong Bawat Pagsusulit"
+      : "Most Incorrectly Answered Question per Quiz",
+    (afterGenderY ?? 310) + 28,
+    [158, 107, 36]
+  );
+
   autoTable(doc, {
-    startY: (afterGenderY ?? 220) + 18,
-    head: [["Civilization Quiz", "Takers", "Avg Score", "75%+ Mastery", "Perfect (100%)"]],
-    body: lessonMasteryRows,
-    headStyles: { fillColor: [74, 140, 176], textColor: 255 },
-    styles: { fontSize: 9.5 },
+    startY: missedTableStartY,
+    head: [["Quiz", "Item", "Most Incorrectly Answered Question", "Miss Rate"]],
+    body: mostMissedRows,
+    headStyles: { fillColor: [158, 107, 36], textColor: 255 },
+    styles: { fontSize: 8.5 },
+    columnStyles: {
+      0: { cellWidth: 52 },
+      1: { cellWidth: 36, halign: "center" },
+      3: { cellWidth: 74, halign: "center" },
+    },
   });
 
-  // Student Roster Summary
-  const afterMasteryY = (doc as unknown as { lastAutoTable?: { finalY: number } })
+  // Students Needing Follow-Up (Aggregated across all 4 quizzes < 75%)
+  const afterMissedY = (doc as unknown as { lastAutoTable?: { finalY: number } })
     .lastAutoTable?.finalY;
-  const rosterRows = students.map((s) => {
+  const totalPossibleAllFour = QUIZ_LESSONS.reduce(
+    (sum, slug) => sum + QUIZ_BANKS[slug].questions.length,
+    0
+  );
+  const followUpRows = students
+    .map((s) => {
+      const p = progressMap[s.lrn];
+      let totalCorrect = 0;
+      let quizzesTaken = 0;
+      QUIZ_LESSONS.forEach((slug) => {
+        const att = p?.quizAttempts[slug];
+        if (att) {
+          totalCorrect += att.score;
+          quizzesTaken += 1;
+        }
+      });
+      const pct =
+        totalPossibleAllFour > 0
+          ? Math.round((totalCorrect / totalPossibleAllFour) * 100)
+          : 0;
+      return { s, totalCorrect, quizzesTaken, pct };
+    })
+    .filter((r) => r.pct < 75)
+    .sort((a, b) => a.pct - b.pct || a.quizzesTaken - b.quizzesTaken)
+    .map((r) => [
+      r.s.lrn,
+      formatLastNameFirst(r.s),
+      `${r.quizzesTaken}/4`,
+      `${r.totalCorrect}/${totalPossibleAllFour}`,
+      `${r.pct}%`,
+    ]);
+
+  const followUpStartY = drawSectionHeading(
+    language === "fil"
+      ? "Mga Mag-aaral na Dapat Subaybayan (<75% Kabuuan)"
+      : "Students Needing Follow-Up (<75% Aggregated)",
+    (afterMissedY ?? 430) + 28,
+    [184, 107, 25]
+  );
+
+  autoTable(doc, {
+    startY: followUpStartY,
+    head: [
+      [
+        "LRN",
+        "Student Name",
+        "Quizzes Taken",
+        "Total Correct",
+        "Aggregate %",
+      ],
+    ],
+    body:
+      followUpRows.length > 0
+        ? followUpRows
+        : [["—", "All students achieved 75%+ across all 4 quizzes", "—", "—", "—"]],
+    headStyles: { fillColor: [184, 107, 25], textColor: 255 },
+    styles: { fontSize: 8.5 },
+  });
+
+  // Student Roster Summary (sorted alphabetically by Last Name, then First Name)
+  const rosterRows = [...students]
+    .sort(
+      (a, b) =>
+        a.lastName.localeCompare(b.lastName) ||
+        a.firstName.localeCompare(b.firstName)
+    )
+    .map((s) => {
     const p = progressMap[s.lrn];
     const done = p?.completedLessons.length ?? 0;
-    const scores = QUIZ_LESSONS.map((q) => p?.quizAttempts[q]?.percentage).filter(
-      (v): v is number => typeof v === "number"
-    );
-    const avg =
-      scores.length > 0
-        ? `${Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)}%`
-        : "—";
+    let totalCorrect = 0;
+    let taken = 0;
+    QUIZ_LESSONS.forEach((q) => {
+      const att = p?.quizAttempts[q];
+      if (att) {
+        totalCorrect += att.score;
+        taken += 1;
+      }
+    });
+    const aggPct =
+      totalPossibleAllFour > 0
+        ? Math.round((totalCorrect / totalPossibleAllFour) * 100)
+        : 0;
     return [
       s.lrn,
-      formatFullName(s),
-      s.gender,
+      formatLastNameFirst(s),
+      formatGenderTitleCase(s.gender),
       `${done}/5`,
-      avg,
+      taken > 0 ? `${totalCorrect}/${totalPossibleAllFour} (${aggPct}%)` : "0/20 (0%)",
       `${p?.unlockedAchievements.length ?? 0}/12`,
     ];
   });
 
+  // Always start Student Roster Summary cleanly on a new page
+  doc.addPage();
+  const rosterStartY = drawSectionHeading(
+    language === "fil"
+      ? "Buod ng Talaan ng mga Mag-aaral"
+      : "Student Roster Summary",
+    56,
+    [140, 92, 71]
+  );
+
   autoTable(doc, {
-    startY: (afterMasteryY ?? 370) + 18,
-    head: [["LRN", "Student Name", "Gender", "Lessons", "Quiz Avg", "Awards"]],
+    startY: rosterStartY,
+    head: [["LRN", "Student Name", "Gender", "Lessons", "Total Quiz Score", "Awards"]],
     body: rosterRows,
     headStyles: { fillColor: [140, 92, 71], textColor: 255 },
     styles: { fontSize: 8.5 },

@@ -263,7 +263,23 @@ function Dashboard() {
                     <Cell key={idx} fill={c.color} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <Tooltip
+                  content={({ active, payload }) => {
+                    if (!active || !payload?.length) return null;
+                    const entry = payload[0]?.payload as {
+                      name: string;
+                      value: number;
+                      color: string;
+                    };
+                    return (
+                      <div className="rounded-lg bg-white border border-[#4C2C17]/15 shadow-md px-3 py-2 text-xs font-bold">
+                        <span style={{ color: entry.color }}>
+                          {entry.name}: {entry.value}
+                        </span>
+                      </div>
+                    );
+                  }}
+                />
               </PieChart>
             </ResponsiveContainer>
           </div>
