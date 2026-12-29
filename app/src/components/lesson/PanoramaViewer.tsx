@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe, Maximize2, Minimize2 } from "lucide-react";
+import { Compass, Globe, Info, Maximize2, Minimize2 } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import type { PanoramaAsset } from "../../services/types";
 import KasaysaiLogo from "../brand/KasaysaiLogo";
@@ -38,17 +38,17 @@ function PanoramaViewer({ panorama }: PanoramaViewerProps) {
   };
 
   return (
-    <div className="ks-card rounded-2xl p-4 sm:p-5 space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h4 className="font-display text-lg font-bold text-[#4C2C17]">
+    <div className="ks-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
+          <h4 className="font-display text-lg font-bold text-[#4C2C17] leading-snug">
             {pick(panorama.title)}
           </h4>
-          <p className="text-xs text-[#4C2C17]/70 mt-0.5">
+          <p className="text-xs text-[#4C2C17]/70 mt-1 leading-relaxed">
             {pick(panorama.caption)}
           </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A8CB0]/15 text-[#016180] px-3 py-1 text-[11px] font-bold">
+        <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#4A8CB0]/15 text-[#016180] px-3 py-1 text-[11px] font-bold">
           <Globe size={13} />
           <span>{language === "fil" ? "Eksena: FIL" : "Scene: EN"}</span>
         </span>
@@ -109,6 +109,35 @@ function PanoramaViewer({ panorama }: PanoramaViewerProps) {
           hotspots={panorama.hotspots}
         />
       )}
+
+      {/* Historical Reconstruction Disclaimer & How to Explore Note */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+        <div className="rounded-xl bg-[#FDF9F6] border border-[#8C5C47]/18 px-3.5 py-3 flex items-start gap-2.5">
+          <Info size={15} className="text-[#8C5C47] shrink-0 mt-0.5" />
+          <p className="text-xs text-[#3B2112]/82 leading-relaxed">
+            <strong className="font-bold text-[#4C2C17]">
+              {language === "fil"
+                ? "Paunawa sa Historical Reconstruction: "
+                : "Historical Reconstruction Disclaimer: "}
+            </strong>
+            {language === "fil"
+              ? "Ang 360° environment na ito ay isang historical reconstruction sa tulong ng Artificial Intelligence (AI) para sa layuning pang-edukasyon. Nakabatay ito sa mga makasaysayang sanggunian at kagamitang pampagkatuto. Hindi ito tunay na litrato o eksaktong reproduksiyon ng aktuwal na makasaysayang lugar."
+              : "This 360° environment is an AI-assisted historical reconstruction created for educational purposes. It is based on available historical references and learning materials. It is not an authentic photograph or an exact reproduction of the actual historical setting."}
+          </p>
+        </div>
+
+        <div className="rounded-xl bg-[#016180]/[0.05] border border-[#016180]/15 px-3.5 py-3 flex items-start gap-2.5">
+          <Compass size={15} className="text-[#016180] shrink-0 mt-0.5" />
+          <p className="text-xs text-[#3B2112]/82 leading-relaxed">
+            <strong className="font-bold text-[#016180]">
+              {language === "fil" ? "Paano Maggalugad: " : "How to Explore: "}
+            </strong>
+            {language === "fil"
+              ? "Igalaw o i-swipe ang iyong screen upang masuri ang buong kapaligiran. I-click o i-tap ang mga tuldok (hotspots) upang lumabas at mabasa ang mga paglalarawan tungkol sa mahahalagang katangian at elemento ng kabihasnang iyong ginagalugad."
+              : "Look around and explore the full 360° environment by dragging or swiping across your screen. Click or tap the interactive hotspot dots to reveal and read descriptions about the important historical features and elements of the civilization you are exploring."}
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
