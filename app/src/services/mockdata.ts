@@ -362,10 +362,11 @@ const RAW_PROGRESS: StudentProgressRecord[] = [
     unlockedAchievements: [],
     achievementDates: {},
   },
-  // Completed Introduction only
+  // Completed Introduction only (opened Mesopotamia, quiz not taken yet)
   {
     studentLrn: "109876543217",
     completedLessons: ["introduction"],
+    openedLessons: ["introduction", "mesopotamia"],
     quizAttempts: {},
     reflections: {},
     unlockedAchievements: [],

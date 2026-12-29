@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, CheckCircle2, Copy, KeyRound, Trophy } from "lucide-react";
+import { Check, CheckCircle2, Clock, Copy, KeyRound, Trophy } from "lucide-react";
 import { normalizeDefaultPassword, useData } from "../../../../context/DataContext";
 import { useLanguage } from "../../../../context/LanguageContext";
 import { ACHIEVEMENTS, LESSON_ORDER } from "../../../../services/achievementEngine";
@@ -100,6 +100,7 @@ function StudentDetailModal({
               {LESSON_ORDER.map((slug) => {
                 const lesson = LESSONS_BY_SLUG[slug];
                 const done = progress?.completedLessons.includes(slug);
+                const opened = progress?.openedLessons?.includes(slug) ?? false;
                 const attempt =
                   slug === "introduction"
                     ? undefined
@@ -128,9 +129,14 @@ function StudentDetailModal({
                           <CheckCircle2 size={12} />
                           Completed
                         </span>
+                      ) : opened ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24] px-2.5 py-0.5 text-[11px] font-bold shrink-0">
+                          <Clock size={11} />
+                          Pending
+                        </span>
                       ) : (
                         <span className="rounded-full bg-[#4C2C17]/[0.06] text-[#4C2C17]/55 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">
-                          Pending
+                          Not Started
                         </span>
                       )
                     ) : attempt ? (
@@ -143,6 +149,11 @@ function StudentDetailModal({
                       >
                         <Trophy size={11} />
                         {attempt.score}/{attempt.totalQuestions} ({attempt.percentage}%)
+                      </span>
+                    ) : opened ? (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[#E3B261]/55 bg-[#FDF2E3] text-[#9E6B24] px-2.5 py-0.5 text-[11px] font-bold shrink-0">
+                        <Clock size={11} />
+                        Pending
                       </span>
                     ) : (
                       <span className="rounded-full bg-[#4C2C17]/[0.06] text-[#4C2C17]/55 px-2.5 py-0.5 text-[11px] font-semibold shrink-0">

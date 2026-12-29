@@ -20,6 +20,7 @@ import {
 } from "recharts";
 import { useData } from "../../../context/DataContext";
 import { useLanguage } from "../../../context/LanguageContext";
+import { usePreferences } from "../../../context/PreferencesContext";
 import { QUIZ_LESSONS } from "../../../services/achievementEngine";
 import { LESSONS_BY_SLUG } from "../../../services/lessonsData";
 import {
@@ -49,6 +50,7 @@ function getStatusKey(attempt?: QuizAttempt): Exclude<StatusFilter, "all"> {
 function Results() {
   const { students, progressMap } = useData();
   const { t, pick, language } = useLanguage();
+  const { effectiveMobileView } = usePreferences();
   const [activeLesson, setActiveLesson] = useState<QuizLessonSlug>("mesopotamia");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
@@ -152,23 +154,38 @@ function Results() {
         </h1>
       </div>
 
-      {/* Chapter selector pills */}
-      <div className="flex flex-wrap gap-2">
-        {QUIZ_LESSONS.map((slug) => (
-          <button
-            key={slug}
-            type="button"
-            onClick={() => setActiveLesson(slug)}
-            className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors border ${
-              activeLesson === slug
-                ? "bg-[#016180] text-[#FBF4EE] border-[#016180]"
-                : "bg-white text-[#4C2C17] border-[#4C2C17]/15 hover:border-[#016180]"
-            }`}
-          >
-            {pick(LESSONS_BY_SLUG[slug].title)}
-          </button>
-        ))}
-      </div>
+      {/* Chapter selector: dropdown on mobile, pills on desktop */}
+      {effectiveMobileView ? (
+        <CustomDropdown
+          value={activeLesson}
+          options={QUIZ_LESSONS.map((slug) => ({
+            value: slug,
+            label: pick(LESSONS_BY_SLUG[slug].title),
+          }))}
+          onChange={setActiveLesson}
+          ariaLabel={
+            language === "fil" ? "Pumili ng kabihasnan" : "Select civilization"
+          }
+          className="w-full"
+        />
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {QUIZ_LESSONS.map((slug) => (
+            <button
+              key={slug}
+              type="button"
+              onClick={() => setActiveLesson(slug)}
+              className={`rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-colors border cursor-pointer ${
+                activeLesson === slug
+                  ? "bg-[#016180] text-[#FBF4EE] border-[#016180]"
+                  : "bg-white text-[#4C2C17] border-[#4C2C17]/15 hover:border-[#016180]"
+              }`}
+            >
+              {pick(LESSONS_BY_SLUG[slug].title)}
+            </button>
+          ))}
+        </div>
+      )}
 
       <section className={resultsStyles.kpiGrid}>
         <StatCard

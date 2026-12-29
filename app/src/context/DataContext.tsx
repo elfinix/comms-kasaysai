@@ -78,6 +78,7 @@ interface DataContextValue {
   registerInstructor: (
     payload: RegisterInstructorPayload
   ) => Promise<ServiceResult<InstructorUser>>;
+  markLessonOpened: (lrn: string, lessonSlug: LessonSlug) => void;
   completeIntroduction: (
     lrn: string
   ) => Promise<ServiceResult<{ newlyUnlocked: AchievementId[] }>>;
@@ -279,6 +280,21 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [progressMap]
   );
 
+  const markLessonOpened = useCallback((lrn: string, lessonSlug: LessonSlug) => {
+    setProgressMap((prev) => {
+      const current = prev[lrn] ?? createEmptyProgress(lrn);
+      const existing = current.openedLessons ?? [];
+      if (existing.includes(lessonSlug)) return prev;
+      return {
+        ...prev,
+        [lrn]: {
+          ...current,
+          openedLessons: [...existing, lessonSlug],
+        },
+      };
+    });
+  }, []);
+
   const saveReflection = useCallback(
     async (
       lrn: string,
@@ -450,6 +466,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       authenticateInstructor,
       registerStudent,
       registerInstructor,
+      markLessonOpened,
       completeIntroduction,
       saveReflection,
       submitQuizAttempt,
@@ -466,6 +483,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       authenticateInstructor,
       registerStudent,
       registerInstructor,
+      markLessonOpened,
       completeIntroduction,
       saveReflection,
       submitQuizAttempt,

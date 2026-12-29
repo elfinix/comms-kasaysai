@@ -182,6 +182,7 @@ export interface QuizAttempt {
 export interface StudentProgressRecord {
   studentLrn: string;
   completedLessons: LessonSlug[];
+  openedLessons?: LessonSlug[];
   quizAttempts: Partial<Record<QuizLessonSlug, QuizAttempt>>;
   reflections: Partial<Record<LessonSlug, KaiReflectionEntry>>;
   unlockedAchievements: AchievementId[];

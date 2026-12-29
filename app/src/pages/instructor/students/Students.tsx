@@ -27,7 +27,7 @@ type SortDir = "asc" | "desc";
 function Students() {
   const { students, progressMap } = useData();
   const { t, language } = useLanguage();
-  const { defaultLayout, setDefaultLayout } = usePreferences();
+  const { defaultLayout, setDefaultLayout, effectiveMobileView } = usePreferences();
 
   const [query, setQuery] = useState("");
   const [genderFilter, setGenderFilter] = useState<"all" | Gender>("all");
@@ -149,13 +149,17 @@ function Students() {
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div
+          className={`flex items-center gap-2 shrink-0 ${
+            effectiveMobileView ? "w-full" : "flex-wrap"
+          }`}
+        >
           <CustomDropdown
             value={genderFilter}
             options={genderOptions}
             onChange={setGenderFilter}
             ariaLabel="Filter by gender"
-            className="w-[162px]"
+            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[162px]"}
           />
 
           <CustomDropdown
@@ -164,22 +168,30 @@ function Students() {
             onChange={setSortBy}
             ariaLabel="Sort students by"
             align="right"
-            className="w-[154px]"
+            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[154px]"}
           />
 
           <button
             type="button"
             onClick={() => setSortDir((d) => (d === "asc" ? "desc" : "asc"))}
-            title={sortDir === "asc" ? "Ascending (click for Descending)" : "Descending (click for Ascending)"}
+            title={
+              sortDir === "asc"
+                ? "Ascending (click for Descending)"
+                : "Descending (click for Ascending)"
+            }
             aria-label={sortDir === "asc" ? "Ascending order" : "Descending order"}
-            className="inline-flex h-[38px] items-center gap-1.5 rounded-full border border-[#4C2C17]/18 bg-[#FDF9F6] hover:bg-white hover:border-[#016180] px-3.5 text-xs font-bold text-[#4C2C17] transition-all whitespace-nowrap"
+            className={`inline-flex h-[38px] items-center justify-center rounded-full border border-[#4C2C17]/18 bg-[#FDF9F6] hover:bg-white hover:border-[#016180] text-xs font-bold text-[#4C2C17] transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+              effectiveMobileView ? "w-[38px] px-0" : "gap-1.5 px-3.5"
+            }`}
           >
             {sortDir === "asc" ? (
               <ArrowUpNarrowWide size={15} className="text-[#016180]" />
             ) : (
               <ArrowDownWideNarrow size={15} className="text-[#8C5C47]" />
             )}
-            <span>{sortDir === "asc" ? "Asc" : "Desc"}</span>
+            {!effectiveMobileView && (
+              <span>{sortDir === "asc" ? "Asc" : "Desc"}</span>
+            )}
           </button>
         </div>
       </div>

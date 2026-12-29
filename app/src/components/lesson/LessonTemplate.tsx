@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
@@ -51,11 +51,17 @@ function getHeroGradient(slug: LessonContent["slug"]): string {
 
 function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
   const { studentUser } = useAuth();
-  const { getStudentProgress, completeIntroduction } = useData();
+  const { getStudentProgress, markLessonOpened, completeIntroduction } = useData();
   const { pick, t, language } = useLanguage();
   const navigate = useNavigate();
   const [introJustCompleted, setIntroJustCompleted] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
+
+  useEffect(() => {
+    if (mode === "student" && studentUser) {
+      markLessonOpened(studentUser.lrn, lesson.slug);
+    }
+  }, [mode, studentUser, lesson.slug, markLessonOpened]);
 
   const progress =
     mode === "student" && studentUser
