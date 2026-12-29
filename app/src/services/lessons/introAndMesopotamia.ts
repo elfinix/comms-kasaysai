@@ -4,11 +4,11 @@ export const INTRO_LESSON: LessonContent = {
   slug: "introduction",
   order: 0,
   title: {
-    en: "A Civil Introduction",
+    en: "Preface: A Civil Introduction",
     fil: "Isang Panimulang Sibilisasyon",
   },
   subtitle: {
-    en: "Exploring the Early Civilizations",
+    en: "Exploring the context of Early Civilizations",
     fil: "Paggalugad sa mga Sinaunang Kabihasnan",
   },
   era: { en: "c. 8000 BCE – 3000 BCE", fil: "c. 8000 BCE – 3000 BCE" },

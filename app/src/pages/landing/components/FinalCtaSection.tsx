@@ -79,8 +79,8 @@ function FinalCtaSection() {
 
           <p className="text-sm sm:text-base text-[#F8EDE5]/85 leading-relaxed max-w-xl">
             {language === "fil"
-              ? "Tuklasin ang limang makasaysayang kabanata, magnilay kasama si KAI, at mangolekta ng 12 achievements."
-              : "Explore five historical chapters in 360°, reflect with KAI, and unlock all 12 achievements along the way."}
+              ? "Tuklasin ang limang makasaysayang kabanata, galugarin ang apat na 360° panorama, magnilay kasama si KAI, at mangolekta ng 12 parangal."
+              : "Explore five historical chapters, tour four 360° civilizations, reflect with KAI, and unlock all 12 achievements along the way."}
           </p>
         </div>
 

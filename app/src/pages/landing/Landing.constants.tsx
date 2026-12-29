@@ -14,7 +14,7 @@ export interface LandingPillar {
 
 export const HERO_TYPEWRITER_WORDS: Record<Language, readonly string[]> = {
   en: ["Civilizations", "Mesopotamia", "Indus Valley", "China", "Egypt"],
-  fil: ["Kabihasnan", "Mesopotamia", "Lambak ng Indus", "Tsina", "Ehipto"],
+  fil: ["Kabihasnan", "Mesopotamia", "Lambak Indus", "Tsina", "Ehipto"],
 };
 
 export const LANDING_PILLARS: LandingPillar[] = [
@@ -25,8 +25,8 @@ export const LANDING_PILLARS: LandingPillar[] = [
     icon: <Compass size={22} />,
     title: { en: "360° Panoramic Exploration", fil: "360° Panoramic na Paglalakbay" },
     desc: {
-      en: "Step inside ancient courtyards, pyramids, and citadels via interactive panoramas.",
-      fil: "Pumasok sa mga sinaunang templo, piramide, at citadel gamit ang mga interaktibong panorama.",
+      en: "Step inside Mesopotamia, Mohenjo-Daro, Ancient China, and Ancient Egypt through interactive 360° panoramas.",
+      fil: "Pasukin ang Mesopotamia, Mohenjo-Daro, Sinaunang Tsina, at Sinaunang Ehipto gamit ang mga 360° panorama.",
     },
     tag: { en: "Immersive Scenes", fil: "Interaktibong Eksena" },
   },
@@ -61,8 +61,8 @@ export const LANDING_PILLARS: LandingPillar[] = [
     icon: <Award size={22} />,
     title: { en: "Gamified Quizzes & Achievements", fil: "Gamified na Pagsusulit at 12 Parangal" },
     desc: {
-      en: "Unlock civilizations progressively, conquer themed quiz trials, and collect mastery badges.",
-      fil: "Buksan ang bawat kabihasnan nang sunod-sunod at kolektahin ang 12 parangal.",
+      en: "Unlock civilizations progressively, conquer four distinct themed quiz trials, and collect 12 mastery badges.",
+      fil: "Buksan ang bawat kabihasnan nang sunod-sunod, tapusin ang apat na natatanging pagsusulit, at kolektahin ang 12 parangal.",
     },
     tag: { en: "Mastery Progress", fil: "Progreso at Parangal" },
   },

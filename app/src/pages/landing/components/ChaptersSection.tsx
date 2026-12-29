@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Clock, MapPin } from "lucide-react";
+import RichText from "../../../components/common/RichText";
 import { useLanguage } from "../../../context/LanguageContext";
 import { LESSONS_LIST } from "../../../services/lessonsData";
 import { landingStyles } from "../Landing.styles";
@@ -164,15 +165,15 @@ function ChaptersSection() {
               >
                 {activeLesson.order === 0
                   ? language === "fil"
-                    ? "Panimulang Kabanata"
-                    : "Opening Chapter"
+                    ? "Pagtatakda ng Konteksto"
+                    : "Setting the Context"
                   : `${language === "fil" ? "Kabanata" : "Chapter"} 0${
                       activeLesson.order
                     }`}{" "}
                 · {pick(activeLesson.title)}
               </p>
               <p className="text-xs sm:text-sm text-[#4C2C17]/82 leading-relaxed">
-                {pick(activeLesson.introduction)}
+                <RichText text={pick(activeLesson.introduction)} />
               </p>
             </div>
 

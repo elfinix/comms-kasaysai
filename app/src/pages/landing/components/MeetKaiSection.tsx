@@ -18,7 +18,7 @@ const KAI_HIGHLIGHTS = [
     title: { en: "Bilingual Constructive Feedback", fil: "Bilingguwal na Nakabubuong Puna" },
     desc: {
       en: "Submit reflections in English or Filipino and receive encouraging, age-appropriate feedback.",
-      fil: "Magsulat ng 50+ karakter sa Ingles o Filipino upang makatanggap ng makabuluhang puna.",
+      fil: "Isumite ang iyong repleksyon sa Ingles o Filipino at makatanggap ng nakabubuong puna na akma sa mag-aaral.",
     },
   },
   {
