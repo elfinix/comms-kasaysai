@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from "react";
 import {
   Check,
+  Circle,
   FileDown,
+  Languages,
   LayoutGrid,
   List,
-  Monitor,
   Pencil,
-  Smartphone,
   X,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
@@ -27,8 +27,12 @@ function Profile() {
   const { studentUser } = useAuth();
   const { getStudentProgress, updateUserProfile } = useData();
   const { t, language } = useLanguage();
-  const { defaultView, defaultLayout, setDefaultView, setDefaultLayout } =
-    usePreferences();
+  const {
+    defaultLayout,
+    langToggleStyle,
+    setDefaultLayout,
+    setLangToggleStyle,
+  } = usePreferences();
 
   const [isEditing, setIsEditing] = useState(false);
   const [firstName, setFirstName] = useState("");
@@ -346,38 +350,38 @@ function Profile() {
           <div className={studentProfileStyles.prefGroup}>
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#016180]">
-                {t.student.defaultView}
+                {language === "fil" ? "Translation Toggle" : "Translation Toggle"}
               </p>
               <p className="text-[11px] text-[#4C2C17]/60 mt-0.5">
                 {language === "fil"
-                  ? "Sidebar (Desktop) o bottom bar (Mobile)"
-                  : "Sidebar navigation or compact mobile bar"}
+                  ? "Pill-shaped button o bilog na icon"
+                  : "Pill-shaped bar or compact circle icon"}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setDefaultView("desktop")}
-                className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold border transition-all duration-200 ${
-                  defaultView === "desktop"
+                onClick={() => setLangToggleStyle("pill")}
+                className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                  langToggleStyle === "pill"
                     ? "bg-[#016180] text-[#F8EDE5] border-[#016180]"
                     : "bg-white text-[#4C2C17] border-[#4C2C17]/18 hover:border-[#016180]"
                 }`}
               >
-                <Monitor size={15} />
-                <span>Desktop</span>
+                <Languages size={15} />
+                <span>Pill-shaped</span>
               </button>
               <button
                 type="button"
-                onClick={() => setDefaultView("mobile")}
-                className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold border transition-all duration-200 ${
-                  defaultView === "mobile"
+                onClick={() => setLangToggleStyle("icon")}
+                className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                  langToggleStyle === "icon"
                     ? "bg-[#016180] text-[#F8EDE5] border-[#016180]"
                     : "bg-white text-[#4C2C17] border-[#4C2C17]/18 hover:border-[#016180]"
                 }`}
               >
-                <Smartphone size={15} />
-                <span>Mobile</span>
+                <Circle size={15} />
+                <span>Icon</span>
               </button>
             </div>
           </div>

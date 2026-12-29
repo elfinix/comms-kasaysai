@@ -3,6 +3,7 @@ export type UserRole = "student" | "instructor";
 export type Gender = "male" | "female" | "non-binary";
 export type ViewMode = "desktop" | "mobile";
 export type LayoutMode = "card" | "rows";
+export type LangToggleStyle = "pill" | "icon";
 
 export type LessonSlug =
   | "introduction"
@@ -35,6 +36,7 @@ export interface LocalizedText {
 export interface UserPreferences {
   defaultView: ViewMode;
   defaultLayout: LayoutMode;
+  langToggleStyle?: LangToggleStyle;
 }
 
 export interface BaseUser {
