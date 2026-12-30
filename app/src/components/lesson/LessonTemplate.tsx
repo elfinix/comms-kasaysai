@@ -170,20 +170,38 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
         <ChapterLessonContent lesson={lesson} />
       )}
 
-      {/* 4. References (omitted for Introduction) */}
-      {lesson.references && lesson.references.length > 0 && (
-        <section className="ks-card rounded-2xl p-5 sm:p-6 space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4C2C17]/75">
-            <FileText size={16} />
-            <span>{t.student.references}</span>
-          </div>
-          <ul className="space-y-1.5 text-xs sm:text-sm text-[#4C2C17]/80 list-disc list-inside">
-            {lesson.references.map((ref, idx) => (
-              <li key={idx}>{ref}</li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* 4. References (APA 7th edition — shown on every lesson) */}
+      <section className="ks-card rounded-2xl p-5 sm:p-6 space-y-3">
+        <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#4C2C17]/75">
+          <FileText size={16} />
+          <span>{language === "fil" ? "Mga Sanggunian" : "References"}</span>
+        </div>
+        <div className="space-y-2.5 text-xs sm:text-sm text-[#4C2C17]/85 leading-relaxed">
+          <p className="pl-7 -indent-7">
+            Department of Education. (2024–2025).{" "}
+            <em>
+              Modelong banghay-aralin sa Araling Panlipunan 8, Kuwarter 1,
+              Aralin 2 (Linggo 2): Pilot implementation of the MATATAG K to 10
+              Curriculum
+            </em>
+            . Philippine Normal University, Research Institute for Teacher
+            Quality, and SiMERR National Research Centre.
+          </p>
+          <p className="pl-7 -indent-7">
+            Department of Education. (n.d.).{" "}
+            <em>
+              Araling Panlipunan 8: Unang Markahan, Modyul 4. Heograpiya sa
+              pagbuo at pag-unlad ng mga sinaunang kabihasnan sa daigdig
+            </em>
+            .
+          </p>
+          <p className="pl-7 -indent-7">
+            Gozon, M. A. (2026).{" "}
+            <em>AP8 Term 1 Week 2: Trimester Daily Lesson Log</em> [Local lesson
+            plan, Lolomboy National High School].
+          </p>
+        </div>
+      </section>
 
       {/* 5 & 6. Student-only KAI Reflection & Quiz / Completion Banner */}
       {mode === "student" && (
