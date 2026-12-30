@@ -26,10 +26,20 @@ function LandingSections() {
 
       <FinalCtaSection />
 
-      <footer className="bg-[#241309] text-[#F8EDE5] py-12 px-4 sm:px-6">
+      <footer className="bg-[#241309] text-[#F8EDE5] pt-12 pb-22 sm:py-12 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <KasaysaiLogo variant="dark" size="md" />
+          <div className="space-y-2 w-full sm:w-auto">
+            <div className="flex items-center justify-between gap-3">
+              <KasaysaiLogo variant="dark" size="md" />
+              <button
+                type="button"
+                onClick={scrollToTop}
+                className="sm:hidden inline-flex items-center gap-1 rounded-full border border-[#F8EDE5]/25 px-3 py-1 text-[11px] font-bold text-[#F8EDE5] hover:border-[#E3B261] hover:text-[#E3B261] transition-colors shrink-0"
+              >
+                <span>{language === "fil" ? "Itaas" : "Top"}</span>
+                <ArrowUp size={12} />
+              </button>
+            </div>
             <p className="text-xs text-[#F8EDE5]/75 max-w-md leading-relaxed">
               {t.common.tagline} —{" "}
               {language === "fil"
@@ -58,7 +68,7 @@ function LandingSections() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1 rounded-full border border-[#F8EDE5]/25 px-3 py-1 text-[11px] font-bold text-[#F8EDE5] hover:border-[#E3B261] hover:text-[#E3B261] transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#F8EDE5]/25 px-3 py-1 text-[11px] font-bold text-[#F8EDE5] hover:border-[#E3B261] hover:text-[#E3B261] transition-colors"
             >
               <span>{language === "fil" ? "Itaas" : "Top"}</span>
               <ArrowUp size={12} />
