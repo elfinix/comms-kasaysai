@@ -4,9 +4,4 @@ export const DEMO_INSTRUCTORS = [
     id: "INST-2026-001",
     password: "password123",
   },
-  {
-    label: "Mr. Marco Villanueva (Social Sciences)",
-    id: "INST-2026-002",
-    password: "password123",
-  },
 ] as const;
