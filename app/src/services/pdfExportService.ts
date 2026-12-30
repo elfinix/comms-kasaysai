@@ -467,13 +467,14 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
     },
   });
 
-  // Students Needing Follow-Up (Aggregated across all 4 quizzes < 75%)
+  // Students Needing Follow-Up (Completed ALL 4 quizzes AND aggregated < 75%)
   const afterMissedY = (doc as unknown as { lastAutoTable?: { finalY: number } })
     .lastAutoTable?.finalY;
   const totalPossibleAllFour = QUIZ_LESSONS.reduce(
     (sum, slug) => sum + QUIZ_BANKS[slug].questions.length,
     0
   );
+  let completedAllFourCount = 0;
   const followUpRows = students
     .map((s) => {
       const p = progressMap[s.lrn];
@@ -486,14 +487,17 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
           quizzesTaken += 1;
         }
       });
+      if (quizzesTaken === QUIZ_LESSONS.length) {
+        completedAllFourCount += 1;
+      }
       const pct =
         totalPossibleAllFour > 0
           ? Math.round((totalCorrect / totalPossibleAllFour) * 100)
           : 0;
       return { s, totalCorrect, quizzesTaken, pct };
     })
-    .filter((r) => r.pct < 75)
-    .sort((a, b) => a.pct - b.pct || a.quizzesTaken - b.quizzesTaken)
+    .filter((r) => r.quizzesTaken === QUIZ_LESSONS.length && r.pct < 75)
+    .sort((a, b) => a.pct - b.pct)
     .map((r) => [
       r.s.lrn,
       formatLastNameFirst(r.s),
@@ -524,7 +528,17 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
     body:
       followUpRows.length > 0
         ? followUpRows
-        : [["—", "All students achieved 75%+ across all 4 quizzes", "—", "—", "—"]],
+        : [
+            [
+              "—",
+              completedAllFourCount === 0
+                ? "No students have completed all 4 quizzes yet"
+                : "All students who completed all 4 quizzes achieved 75%+",
+              "—",
+              "—",
+              "—",
+            ],
+          ],
     headStyles: { fillColor: [184, 107, 25], textColor: 255 },
     styles: { fontSize: 8.5 },
   });

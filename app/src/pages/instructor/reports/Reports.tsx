@@ -143,7 +143,8 @@ function Reports() {
       };
     });
 
-    // Students Needing Follow-Up: aggregated score across ALL 4 quizzes < 75%
+    // Students Needing Follow-Up: completed ALL 4 quizzes AND aggregated score < 75%
+    let completedAllFourCount = 0;
     const attentionList = filteredStudents
       .map((stu) => {
         const record = progressMap[stu.lrn];
@@ -158,6 +159,10 @@ function Reports() {
           }
         });
 
+        if (quizzesTaken === QUIZ_LESSONS.length) {
+          completedAllFourCount += 1;
+        }
+
         const aggregatePct =
           totalPossibleAllFour > 0
             ? Math.round((totalCorrect / totalPossibleAllFour) * 100)
@@ -171,10 +176,13 @@ function Reports() {
           quizzesTaken,
         };
       })
-      .filter((item) => item.aggregatePct < 75)
-      .sort((a, b) => a.aggregatePct - b.aggregatePct || a.quizzesTaken - b.quizzesTaken);
+      .filter(
+        (item) =>
+          item.quizzesTaken === QUIZ_LESSONS.length && item.aggregatePct < 75
+      )
+      .sort((a, b) => a.aggregatePct - b.aggregatePct);
 
-    return { perQuiz, attentionList, totalPossibleAllFour };
+    return { perQuiz, attentionList, totalPossibleAllFour, completedAllFourCount };
   }, [filteredStudents, progressMap]);
 
   if (!instructorUser) return null;
@@ -497,8 +505,10 @@ function Reports() {
               </div>
 
               {q.completed === 0 ? (
-                <div className="rounded-xl bg-[#FDF9F6] border border-[#4C2C17]/10 px-3.5 py-3 flex items-center gap-2 text-xs text-[#4C2C17]/60">
-                  <HelpCircle size={15} className="shrink-0" />
+                <div className="flex-1 min-h-[96px] rounded-xl bg-[#FDF9F6] border border-dashed border-[#4C2C17]/15 px-4 py-4 flex flex-col items-center justify-center text-center gap-2 text-xs text-[#4C2C17]/65">
+                  <span className="w-8 h-8 rounded-full bg-[#F8EDE5] border border-[#4C2C17]/10 inline-flex items-center justify-center text-[#8C5C47]">
+                    <HelpCircle size={16} />
+                  </span>
                   <span>
                     {language === "fil"
                       ? "Wala pang mag-aaral na sumagot sa pagsusulit na ito."
@@ -537,8 +547,10 @@ function Reports() {
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl bg-[#E7F5EE] border border-[#1E7A56]/30 px-3.5 py-3 flex items-center gap-2 text-xs font-semibold text-[#1E7A56]">
-                  <CheckCircle2 size={15} className="shrink-0" />
+                <div className="flex-1 min-h-[96px] rounded-xl bg-[#E7F5EE] border border-[#1E7A56]/30 px-4 py-4 flex flex-col items-center justify-center text-center gap-2 text-xs font-semibold text-[#1E7A56]">
+                  <span className="w-8 h-8 rounded-full bg-white/80 border border-[#1E7A56]/25 inline-flex items-center justify-center text-[#1E7A56]">
+                    <CheckCircle2 size={16} />
+                  </span>
                   <span>
                     {language === "fil"
                       ? "100% tama! Walang maling sagot ang naitala."
@@ -616,7 +628,7 @@ function Reports() {
           </div>
         </div>
 
-        <div className="lg:col-span-6 ks-card rounded-2xl p-5 space-y-4">
+        <div className="lg:col-span-6 ks-card rounded-2xl p-5 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="font-display text-lg font-bold text-[#4C2C17]">
@@ -636,14 +648,41 @@ function Reports() {
             </span>
           </div>
 
-          {quizAnalytics.attentionList.length === 0 ? (
-            <div className="rounded-xl bg-[#E7F5EE] border border-[#1E7A56]/30 px-4 py-4 flex items-center gap-2 text-xs font-semibold text-[#1E7A56]">
-              <CheckCircle2 size={16} className="shrink-0" />
-              <span>
-                {language === "fil"
-                  ? "Lahat ng mag-aaral ay nakakuha ng 75% pataas sa kabuuang 4 na pagsusulit!"
-                  : "All filtered students reached 75%+ across the 4 aggregated quizzes!"}
+          {quizAnalytics.completedAllFourCount === 0 ? (
+            <div className="flex-1 min-h-[140px] rounded-xl bg-[#FDF9F6] border border-dashed border-[#4C2C17]/15 px-5 py-6 flex flex-col items-center justify-center text-center gap-2.5">
+              <span className="w-10 h-10 rounded-full bg-[#F8EDE5] border border-[#4C2C17]/10 inline-flex items-center justify-center text-[#8C5C47]">
+                <HelpCircle size={20} />
               </span>
+              <div className="space-y-0.5 max-w-sm">
+                <p className="text-xs sm:text-sm font-bold text-[#4C2C17]">
+                  {language === "fil"
+                    ? "Wala pang nakatapos sa 4 na pagsusulit"
+                    : "No students have completed all 4 quizzes yet"}
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#4C2C17]/60 leading-relaxed">
+                  {language === "fil"
+                    ? "Lalabas dito ang mga mag-aaral na dapat subaybayan kapag nakompleto na nila ang lahat ng pagsusulit."
+                    : "Follow-up alerts will appear here once students finish all 4 quizzes."}
+                </p>
+              </div>
+            </div>
+          ) : quizAnalytics.attentionList.length === 0 ? (
+            <div className="flex-1 min-h-[140px] rounded-xl bg-[#E7F5EE] border border-[#1E7A56]/30 px-5 py-6 flex flex-col items-center justify-center text-center gap-2.5">
+              <span className="w-10 h-10 rounded-full bg-white/80 border border-[#1E7A56]/25 inline-flex items-center justify-center text-[#1E7A56]">
+                <CheckCircle2 size={20} />
+              </span>
+              <div className="space-y-0.5 max-w-sm">
+                <p className="text-xs sm:text-sm font-bold text-[#1E7A56]">
+                  {language === "fil"
+                    ? "Mahusay ang resulta ng klase!"
+                    : "All completed students are on track!"}
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#1E7A56]/85 leading-relaxed">
+                  {language === "fil"
+                    ? "Lahat ng mag-aaral na nakatapos ng 4 na pagsusulit ay nakakuha ng 75% pataas."
+                    : "Everyone who finished all 4 quizzes scored 75% or higher."}
+                </p>
+              </div>
             </div>
           ) : (
             <ul className="divide-y divide-[#4C2C17]/10 max-h-[168px] overflow-y-auto pr-1">
