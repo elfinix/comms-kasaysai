@@ -229,12 +229,12 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
               {pick(lesson.kaiGuideQuestion)}
             </p>
             <p className="text-xs font-medium text-[#016180] pt-0.5">
-              {getKaiStatusLine(trimmedLen, loading, Boolean(existing), language)}
+              {getKaiStatusLine(trimmedLen, loading, isLocked, language)}
             </p>
           </div>
         </div>
 
-        {existing ? (
+        {isLocked && existing ? (
           <div className="rounded-2xl border border-[#4C2C17]/15 bg-[#FDF9F6] p-4 sm:p-5 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C5C47]">

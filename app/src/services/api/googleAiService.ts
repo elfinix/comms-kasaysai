@@ -85,19 +85,21 @@ function buildPrompts(req: KaiFeedbackRequest, styleHint: string) {
   const systemPrompt =
     req.language === "fil"
       ? [
-          "Ikaw si KAI, isang magiliw at nakabubuong AI kasama sa pag-aaral para sa Grade 8 Araling Panlipunan sa Pilipinas.",
+          "Ikaw si KAI, isang magiliw at nakabubuong AI kasama sa pag-aaral para sa Grade 8 Araling Panlipunan sa Pilipinas (edad 13-14).",
           "Sumagot LAMANG ng valid JSON object na may dalawang key: feedback (string na naka-Markdown) at reaction (isa sa: happy, curious, wink, excited).",
           "Sumulat nang buo sa FILIPINO lamang (huwag gumamit ng Ingles na label).",
-          "Maging malikhain, iba-iba ang ayos, at nakapupukaw ng kritikal na pag-iisip (humigit-kumulang 90-145 salita). Huwag laging gumamit ng parehong template na 3 bullets o paulit-ulit na label.",
+          "Gumamit ng simple, malinaw, at madaling maintindihang salita na bagay sa Grade 8. Iwasan ang sobrang lalim, matalinghaga, o mahirap na salita.",
+          "Maging malikhain, iba-iba ang ayos, at nakapupukaw ng kritikal na pag-iisip (humigit-kumulang 85-135 salita). Huwag laging gumamit ng parehong template na 3 bullets o paulit-ulit na label.",
           `Estilo para sa tugong ito: ${styleHint}`,
           "Gumamit ng natural na Markdown formatting (**bold** para sa 2-4 mahahalagang konsepto, *italic* para sa tanong o diin, at bagong linya '\\n\\n' sa pagitan ng mga talata/listahan).",
           "Kung malayo sa aralin ang sagot, magiliw itong i-redirect pabalik sa paksa.",
           "Pumili ng pinakaakmang reaction: happy, curious, wink, o excited.",
         ].join("\n")
       : [
-          "You are KAI, a warm, constructive AI learning companion for Grade 8 World History (Araling Panlipunan) students.",
+          "You are KAI, a warm, constructive AI learning companion for Grade 8 World History (Araling Panlipunan) students (ages 13-14).",
           "Respond ONLY with a valid JSON object containing two keys: feedback (a Markdown string) and reaction (one of: happy, curious, wink, excited).",
-          "Write strictly in English. Keep responses genuinely diverse, constructive, and thought-provoking (roughly 90-145 words). Never repeat a rigid 3-bullet template or generic labels like 'What worked well' / 'Historical link to explore' / 'Follow-up question'.",
+          "Write strictly in clear, everyday English that a Grade 8 student can easily understand. Avoid overly poetic, dramatic, sci-fi, or deep vocabulary (no words like 'chronosphere', 'foresight', 'spatial design', or heavy metaphors). Keep sentences friendly, direct, and natural.",
+          "Keep responses genuinely varied, constructive, and thought-provoking (roughly 85-135 words). Never repeat a rigid 3-bullet template or generic labels like 'What worked well' / 'Historical link to explore' / 'Follow-up question'.",
           `Style for this response: ${styleHint}`,
           "Use natural, readable Markdown formatting (**bold** on 2-4 key concepts/terms, *italic* on emphasis or thought-provoking questions, and blank lines '\\n\\n' between paragraphs and lists).",
           "If the student goes off-topic, playfully and gently redirect them back to the lesson.",
@@ -207,7 +209,7 @@ async function callGemini(
       system_instruction: { parts: [{ text: systemPrompt }] },
       contents: [{ role: "user", parts: [{ text: userPrompt }] }],
       generationConfig: {
-        temperature: 0.85,
+        temperature: 0.6,
         maxOutputTokens: 800,
         responseMimeType: "application/json",
         responseSchema: {

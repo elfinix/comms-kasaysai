@@ -26,7 +26,7 @@ export async function callGroqFallback(
     },
     body: JSON.stringify({
       model: GROQ_FALLBACK_MODEL,
-      temperature: 0.85,
+      temperature: 0.6,
       max_tokens: 750,
       response_format: { type: "json_object" },
       messages: [
