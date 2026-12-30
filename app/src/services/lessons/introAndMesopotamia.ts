@@ -5,7 +5,7 @@ export const INTRO_LESSON: LessonContent = {
   order: 0,
   title: {
     en: "Preface: A Civil Introduction",
-    fil: "Isang Panimulang Sibilisasyon",
+    fil: "Pambungad: Isang Panimulang Sibilisasyon",
   },
   subtitle: {
     en: "Exploring the context of Early Civilizations",

@@ -59,12 +59,12 @@ export const LANDING_PILLARS: LandingPillar[] = [
     accentHex: "#DF9A7E",
     iconBg: "bg-[#9C573E] text-[#FBF4EE]",
     icon: <Award size={22} />,
-    title: { en: "Gamified Quizzes & Achievements", fil: "Gamified na Pagsusulit at 12 Parangal" },
+    title: { en: "Gamified Quizzes & Achievements", fil: "Gamified na Pagsusulit at 12 Achievements" },
     desc: {
       en: "Unlock civilizations progressively, conquer four distinct themed quiz trials, and collect 12 mastery badges.",
-      fil: "Buksan ang bawat kabihasnan nang sunod-sunod, tapusin ang apat na natatanging pagsusulit, at kolektahin ang 12 parangal.",
+      fil: "Buksan ang bawat kabihasnan nang sunod-sunod, tapusin ang apat na natatanging pagsusulit, at kolektahin ang 12 Achievements.",
     },
-    tag: { en: "Mastery Progress", fil: "Progreso at Parangal" },
+    tag: { en: "Mastery Progress", fil: "Progreso at Achievements" },
   },
 ];
 

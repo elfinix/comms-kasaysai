@@ -152,7 +152,7 @@ function Awards() {
         <div>
           <span className="text-xs font-bold uppercase tracking-widest text-[#8C5C47]">
             {language === "fil"
-              ? "Makasaysayang Parangal"
+              ? "Makasaysayang Achievements"
               : "Historical Milestones"}
           </span>
           <h1 className="font-display text-3xl font-bold text-[#4C2C17] mt-1">
@@ -221,7 +221,7 @@ function Awards() {
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3B261]">
                 {language === "fil"
-                  ? "Progreso ng mga Parangal"
+                  ? "Progreso ng Achievements"
                   : "Achievement Progress"}
               </p>
               <p className="font-display text-2xl sm:text-3xl font-bold text-[#FBF4EE] tabular-nums">
@@ -274,10 +274,10 @@ function Awards() {
           <div className="rounded-2xl bg-white border border-dashed border-[#8C5C47]/35 p-6 text-center text-sm text-[#4C2C17]/70">
             {filter === "all"
               ? language === "fil"
-                ? "Tapusin ang \"A Civil Introduction\" upang mabuksan ang iyong unang parangal."
+                ? "Tapusin ang \"A Civil Introduction\" upang mabuksan ang iyong unang Achievement."
                 : "Complete \"A Civil Introduction\" to unlock your very first achievement."
               : language === "fil"
-                ? "Wala ka pang nakukuhang parangal sa kategoryang ito."
+                ? "Wala ka pang nakukuhang Achievement sa kategoryang ito."
                 : "No achievements earned in this category yet."}
           </div>
         ) : (

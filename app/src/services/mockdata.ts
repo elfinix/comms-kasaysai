@@ -307,7 +307,7 @@ const RAW_PROGRESS: StudentProgressRecord[] = [
         responseText:
           "Mahalaga ang mga ilog sa pag-usbong ng kabihasnan dahil dito nagmula ang tubig para sa sakahan, pagkain, at kalakalan ng mga tao.",
         kaiFeedback:
-          "Napakahusay na pagninilay, Sofia! Malinaw mong naiugnay ang papel ng mga lambak-ilog sa agrikultura at pag-unlad ng sinaunang pamayanan.",
+          "Napakahusay na repleksyon, Sofia! Malinaw mong naiugnay ang papel ng mga lambak-ilog sa agrikultura at pag-unlad ng sinaunang pamayanan.",
         feedbackSource: "smart-fallback",
         submittedAt: "2026-12-02T09:15:00.000Z",
       },

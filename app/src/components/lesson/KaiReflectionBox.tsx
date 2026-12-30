@@ -3,8 +3,9 @@ import { Bot, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useData } from "../../context/DataContext";
 import { useLanguage } from "../../context/LanguageContext";
-import { generateKaiFeedback } from "../../services/api/groqService";
+import { generateKaiFeedback } from "../../services/api/googleAiService";
 import type { KaiReaction, LessonContent } from "../../services/types";
+import MarkdownText from "../common/MarkdownText";
 import KaiReflectionMascot from "./KaiReflectionMascot";
 
 interface KaiReflectionBoxProps {
@@ -47,10 +48,10 @@ function getKaiStatusLine(
 ): string {
   if (loading) {
     return language === "fil"
-      ? "Pinag-iisipan ni KAI ang iyong pagninilay..."
+      ? "Pinag-iisipan ni KAI ang iyong repleksyon..."
       : "KAI is reading your thoughts carefully...";
   }
-  if (len === 0 && hasExisting) {
+  if (hasExisting) {
     return language === "fil"
       ? "Nabasa na ni KAI ang iyong sagot!"
       : "KAI loved reading your reflection!";
@@ -94,20 +95,23 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
   if (!studentUser) return null;
 
   const trimmedLen = text.trim().length;
-  const canSubmit = trimmedLen >= MIN_CHARS && !loading;
+  const isLocked = Boolean(existing);
+  const canSubmit = !isLocked && trimmedLen >= MIN_CHARS && !loading;
   const progressPct = Math.min(100, Math.round((trimmedLen / MIN_CHARS) * 100));
 
   // Determine KAI's live 3D expression:
-  // thinking -> "curious"; fresh submitted reaction -> AI's reaction; typing -> length-reactive
+  // thinking -> "curious"; submitted -> AI's reaction; typing -> length-reactive
   const activeMood: KaiReaction = loading
     ? "curious"
-    : !isDirtyTyping && existing?.kaiReaction
+    : existing?.kaiReaction
       ? existing.kaiReaction
-      : getTypingMood(trimmedLen);
+      : !isDirtyTyping
+        ? "happy"
+        : getTypingMood(trimmedLen);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!canSubmit) return;
+    if (!canSubmit || isLocked) return;
     const pool = THINKING_BUBBLES[language];
     setThinkingPhrase(pool[Math.floor(Math.random() * pool.length)]);
     setLoading(true);
@@ -130,6 +134,7 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
         kaiFeedback: result.feedback,
         kaiReaction: result.reaction,
         feedbackSource: result.source,
+        feedbackModel: result.model,
         submittedAt: new Date().toISOString(),
       });
 
@@ -169,7 +174,7 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
           </h3>
           <p className="text-xs text-[#F8EDE5]/82">
             {language === "fil"
-              ? "Magbahagi ng iyong pagninilay at makatanggap ng puna mula kay KAI."
+              ? "Magbahagi ng iyong repleksyon at makatanggap ng puna mula kay KAI."
               : "Share your thoughts and receive constructive feedback from KAI."}
           </p>
         </div>
@@ -229,68 +234,103 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-3.5">
-          <textarea
-            rows={4}
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              if (!isDirtyTyping) setIsDirtyTyping(true);
-            }}
-            placeholder={
-              language === "fil"
-                ? "Isulat ang iyong pagninilay rito (hindi bababa sa 50 karakter)..."
-                : "Write your historical reflection here (at least 50 characters)..."
-            }
-            className="w-full rounded-2xl border border-[#4C2C17]/18 bg-[#FDF9F6] p-4 text-sm text-[#4C2C17] placeholder:text-[#4C2C17]/40 focus:bg-white focus:border-[#016180] focus:outline-none focus:ring-2 focus:ring-[#4A8CB0]/30 transition-all resize-y"
-          />
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="flex-1 space-y-1.5">
-              <div className="flex items-center justify-between text-xs font-mono">
-                <span
-                  className={
-                    trimmedLen >= MIN_CHARS
-                      ? "text-[#1E7A56] font-bold"
-                      : "text-[#8C5C47] font-semibold"
-                  }
-                >
-                  {trimmedLen} / {MIN_CHARS}{" "}
-                  {language === "fil" ? "karakter" : "characters"}
-                </span>
-                <span className="text-[11px] font-sans text-[#4C2C17]/60">
-                  {t.student.kaiMinChars}
-                </span>
-              </div>
-              <div className="h-1.5 w-full rounded-full bg-[#4C2C17]/10 overflow-hidden">
-                <div
-                  className="h-full rounded-full transition-all duration-300"
-                  style={{
-                    width: `${progressPct}%`,
-                    backgroundColor:
-                      trimmedLen >= MIN_CHARS ? "#1E7A56" : "#8C5C47",
-                  }}
-                />
-              </div>
+        {existing ? (
+          <div className="rounded-2xl border border-[#4C2C17]/15 bg-[#FDF9F6] p-4 sm:p-5 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#8C5C47]">
+                {language === "fil"
+                  ? "Iyong Isinumiteng Repleksyon"
+                  : "Your Submitted Reflection"}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#E7F5EE] text-[#1E7A56] px-2.5 py-0.5 text-[11px] font-bold">
+                <CheckCircle2 size={12} />
+                {language === "fil" ? "Isinumite" : "Submitted"}
+              </span>
             </div>
-
-            <button
-              type="submit"
-              disabled={!canSubmit}
-              className="group inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#F8EDE5] font-bold px-6 text-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#016180]/20 active:scale-[0.98] transition-all duration-200 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none shrink-0"
-            >
-              {loading ? (
-                <Loader2 size={16} className="animate-spin" />
-              ) : (
-                <Send
-                  size={15}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
-                />
-              )}
-              <span>{loading ? t.student.kaiThinking : t.student.kaiSubmit}</span>
-            </button>
+            <p className="text-sm sm:text-[15px] text-[#3B2112] leading-relaxed whitespace-pre-wrap">
+              {existing.responseText}
+            </p>
+            <p className="text-[11px] text-[#4C2C17]/55 pt-1">
+              {language === "fil"
+                ? "Isang repleksyon lamang bawat aralin."
+                : "One reflection attempt per lesson."}
+            </p>
           </div>
-        </form>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            <textarea
+              rows={4}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                if (!isDirtyTyping) setIsDirtyTyping(true);
+              }}
+              placeholder={
+                language === "fil"
+                  ? "Isulat ang iyong repleksyon rito (hindi bababa sa 50 karakter)..."
+                  : "Write your historical reflection here (at least 50 characters)..."
+              }
+              className="w-full rounded-2xl border border-[#4C2C17]/18 bg-[#FDF9F6] p-4 text-sm text-[#4C2C17] placeholder:text-[#4C2C17]/40 focus:bg-white focus:border-[#016180] focus:outline-none focus:ring-2 focus:ring-[#4A8CB0]/30 transition-all resize-y"
+            />
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex-1 space-y-1.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-0.5 sm:gap-2 text-xs font-mono">
+                  <span
+                    className={`whitespace-nowrap ${
+                      trimmedLen >= MIN_CHARS
+                        ? "text-[#1E7A56] font-bold"
+                        : "text-[#8C5C47] font-semibold"
+                    }`}
+                  >
+                    {trimmedLen >= MIN_CHARS
+                      ? language === "fil"
+                        ? `${trimmedLen} karakter · Sapat na!`
+                        : `${trimmedLen} characters · Ready!`
+                      : `${trimmedLen} / ${MIN_CHARS} ${
+                          language === "fil" ? "karakter" : "characters"
+                        }`}
+                  </span>
+                  <span className="text-[11px] font-sans text-[#4C2C17]/60 leading-snug">
+                    {trimmedLen >= MIN_CHARS
+                      ? language === "fil"
+                        ? "Isang pagsubok lamang bawat aralin"
+                        : "1 attempt only per lesson"
+                      : language === "fil"
+                        ? `${t.student.kaiMinChars} · Isang beses lang`
+                        : `${t.student.kaiMinChars} · 1 attempt only`}
+                  </span>
+                </div>
+                <div className="h-1.5 w-full rounded-full bg-[#4C2C17]/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full transition-all duration-300"
+                    style={{
+                      width: `${progressPct}%`,
+                      backgroundColor:
+                        trimmedLen >= MIN_CHARS ? "#1E7A56" : "#8C5C47",
+                    }}
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={!canSubmit}
+                className="group inline-flex h-[46px] items-center justify-center gap-2 rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#F8EDE5] font-bold px-6 text-sm hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#016180]/20 active:scale-[0.98] transition-all duration-200 disabled:opacity-45 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none shrink-0"
+              >
+                {loading ? (
+                  <Loader2 size={16} className="animate-spin" />
+                ) : (
+                  <Send
+                    size={15}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
+                )}
+                <span>{loading ? t.student.kaiThinking : t.student.kaiSubmit}</span>
+              </button>
+            </div>
+          </form>
+        )}
 
         {/* KAI Feedback Response */}
         {existing && (
@@ -306,20 +346,18 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
               </div>
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                  existing.feedbackSource === "groq"
+                  existing.feedbackSource !== "smart-fallback"
                     ? "bg-[#016180] text-[#F8EDE5]"
                     : "bg-[#8C5C47]/15 text-[#8C5C47] border border-[#8C5C47]/30"
                 }`}
               >
                 <Bot size={11} />
-                {existing.feedbackSource === "groq"
-                  ? "Regards, KAI"
+                {existing.feedbackSource !== "smart-fallback"
+                  ? "KAI"
                   : "Smart-Feedback"}
               </span>
             </div>
-            <p className="text-[15px] font-medium text-[#3B2112] leading-[1.7] max-w-[78ch] text-pretty">
-              {existing.kaiFeedback}
-            </p>
+            <MarkdownText content={existing.kaiFeedback} />
           </div>
         )}
       </div>

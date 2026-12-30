@@ -138,7 +138,7 @@ function InstructorRegister() {
             </h1>
             <p className="text-xs sm:text-sm text-[#F8EDE5]/80 mt-1.5">
               {language === "fil"
-                ? "Gumawa ng educator account upang pamahalaan ang progreso at ulat ng klase."
+                ? "Gumawa ng educator account upang pamahalaan ang progreso at report ng klase."
                 : "Create an educator account to track student progress, quiz results, and reports."}
             </p>
           </div>

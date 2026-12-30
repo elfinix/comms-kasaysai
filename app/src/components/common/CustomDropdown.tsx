@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
 export interface DropdownOption<T extends string = string> {
@@ -13,6 +14,7 @@ interface CustomDropdownProps<T extends string = string> {
   ariaLabel?: string;
   className?: string;
   align?: "left" | "right";
+  icon?: ReactNode;
 }
 
 function CustomDropdown<T extends string = string>({
@@ -22,6 +24,7 @@ function CustomDropdown<T extends string = string>({
   ariaLabel,
   className = "",
   align = "left",
+  icon,
 }: CustomDropdownProps<T>) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -60,7 +63,12 @@ function CustomDropdown<T extends string = string>({
             : "border-[#4C2C17]/18 hover:border-[#016180]/60 hover:bg-white"
         }`}
       >
-        <span className="truncate">{selected?.label}</span>
+        <span className="inline-flex items-center gap-2 min-w-0">
+          {icon && (
+            <span className="shrink-0 text-[#8C5C47]/80">{icon}</span>
+          )}
+          <span className="truncate">{selected?.label}</span>
+        </span>
         <ChevronDown
           size={15}
           className={`shrink-0 text-[#8C5C47] transition-transform duration-200 ${

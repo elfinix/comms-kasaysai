@@ -249,7 +249,7 @@ function LessonTemplate({ lesson, mode }: LessonTemplateProps) {
                   <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#F8EDE5] bg-[#1E7A56] px-3 py-1 rounded-full">
                     <Award size={14} />
                     {language === "fil"
-                      ? "Parangal Nabuksan: Unang Hakbang!"
+                      ? "Achievement Nabuksan: Unang Hakbang!"
                       : "Achievement Unlocked: First Footstep!"}
                   </p>
                 )}

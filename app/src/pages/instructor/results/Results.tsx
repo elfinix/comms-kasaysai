@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import {
   ArrowDownWideNarrow,
+  ArrowUpDown,
   ArrowUpNarrowWide,
   Award,
   CheckCircle2,
   Eye,
+  Filter,
   Search,
   Trophy,
   Users,
@@ -196,7 +198,7 @@ function Results() {
           accent="teal"
         />
         <StatCard
-          label={language === "fil" ? "Karaniwang Marka" : "Average Score"}
+          label={language === "fil" ? "Average na Marka" : "Average Score"}
           value={completedRows.length > 0 ? `${avgPct}%` : "—"}
           sublabel={pick(LESSONS_BY_SLUG[activeLesson].title)}
           icon={<Trophy size={20} />}
@@ -266,7 +268,8 @@ function Results() {
             options={statusOptions}
             onChange={setStatusFilter}
             ariaLabel="Filter by status"
-            className="w-[168px]"
+            icon={<Filter size={14} />}
+            className="w-[180px]"
           />
           <CustomDropdown
             value={sortBy}
@@ -274,7 +277,8 @@ function Results() {
             onChange={setSortBy}
             ariaLabel="Sort results by"
             align="right"
-            className="w-[144px]"
+            icon={<ArrowUpDown size={14} />}
+            className="w-[158px]"
           />
           <button
             type="button"

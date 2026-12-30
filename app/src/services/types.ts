@@ -141,7 +141,8 @@ export interface KaiReflectionEntry {
   responseText: string;
   kaiFeedback: string;
   kaiReaction?: KaiReaction;
-  feedbackSource: "groq" | "smart-fallback";
+  feedbackSource: "google-ai" | "groq" | "smart-fallback";
+  feedbackModel?: string;
   submittedAt: string;
 }
 

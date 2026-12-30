@@ -1,8 +1,10 @@
 import { useMemo, useState } from "react";
 import {
   ArrowDownWideNarrow,
+  ArrowUpDown,
   ArrowUpNarrowWide,
   Eye,
+  Filter,
   LayoutGrid,
   List,
   Search,
@@ -159,7 +161,8 @@ function Students() {
             options={genderOptions}
             onChange={setGenderFilter}
             ariaLabel="Filter by gender"
-            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[162px]"}
+            icon={<Filter size={14} />}
+            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[178px]"}
           />
 
           <CustomDropdown
@@ -168,7 +171,8 @@ function Students() {
             onChange={setSortBy}
             ariaLabel="Sort students by"
             align="right"
-            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[154px]"}
+            icon={<ArrowUpDown size={14} />}
+            className={effectiveMobileView ? "flex-1 min-w-0" : "w-[170px]"}
           />
 
           <button

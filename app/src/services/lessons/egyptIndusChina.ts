@@ -288,8 +288,8 @@ export const INDUS_LESSON: LessonContent = {
     fil: "Rebolusyonaryong Lambak ng Indus",
   },
   subtitle: {
-    en: "Mohenjo-Daro · Urban Planning & Water Engineering",
-    fil: "Mohenjo-Daro · Pagpaplano ng Lungsod at Pamamahala ng Tubig",
+    en: "Urban Planning & Water Engineering",
+    fil: "Pagpaplano ng Lungsod at Pamamahala ng Tubig",
   },
   era: { en: "c. 2600 BCE – 1900 BCE", fil: "c. 2600 BCE – 1900 BCE" },
   region: { en: "South Asia · Indus River Valley", fil: "Timog Asya · Lambak ng Ilog Indus" },

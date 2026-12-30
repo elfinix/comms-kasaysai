@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CheckCircle2,
   FileDown,
+  Filter,
   HelpCircle,
   Users,
 } from "lucide-react";
@@ -274,7 +275,8 @@ function Reports() {
             onChange={setGenderFilter}
             ariaLabel="Filter report by gender"
             align="right"
-            className="w-[164px]"
+            icon={<Filter size={14} />}
+            className="w-[180px]"
           />
 
           <button
@@ -644,7 +646,7 @@ function Reports() {
               </span>
             </div>
           ) : (
-            <ul className="divide-y divide-[#4C2C17]/10 max-h-60 overflow-y-auto pr-1">
+            <ul className="divide-y divide-[#4C2C17]/10 max-h-[168px] overflow-y-auto pr-1">
               {quizAnalytics.attentionList.map((item) => (
                 <li
                   key={item.student.lrn}

@@ -39,11 +39,9 @@ function CurrentLessonWidget({
         <div className="space-y-2.5 min-w-0 max-w-2xl flex-1">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F8EDE5]/15 backdrop-blur-xs border border-[#F8EDE5]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider whitespace-nowrap">
             {activeLesson
-              ? `${
-                  activeLesson.order === 0
-                    ? "00 Intro"
-                    : `0${activeLesson.order} / 04`
-                } · ${pick(activeLesson.era)}`
+              ? activeLesson.order === 0
+                ? pick(activeLesson.era)
+                : `0${activeLesson.order} / 04 · ${pick(activeLesson.era)}`
               : "100% Complete"}
           </span>
 

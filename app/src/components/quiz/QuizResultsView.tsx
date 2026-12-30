@@ -437,7 +437,7 @@ function QuizResultsView({ lessonSlug }: QuizResultsViewProps) {
             {nextLesson
               ? pick(nextLesson.title)
               : language === "fil"
-                ? "Tingnan ang Lahat ng Parangal"
+                ? "Tingnan ang Lahat ng Achievements"
                 : "View All Earned Awards"}
           </h3>
           {nextLesson && (

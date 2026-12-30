@@ -218,7 +218,7 @@ function UnlockCelebrationModal({
       role="dialog"
       aria-modal="true"
       aria-label={
-        language === "fil" ? "Bagong Tagumpay Nabuksan" : "Milestone Unlocked"
+        language === "fil" ? "Bagong Pagtatagumpay" : "Milestone Unlocked"
       }
       onClick={onClose}
     >
@@ -309,7 +309,7 @@ function UnlockCelebrationModal({
             </div>
 
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E3B261]/20 border border-[#E3B261]/35 px-3 py-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#E3B261]">
-              {language === "fil" ? "Bagong Tagumpay Nabuksan" : "Milestone Unlocked"}
+              {language === "fil" ? "Bagong Pagtatagumpay" : "Milestone Unlocked"}
             </span>
 
             <h2 className="mt-2 font-display text-2xl sm:text-[1.65rem] font-bold text-[#FBF4EE] leading-tight">
@@ -319,7 +319,7 @@ function UnlockCelebrationModal({
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-[#F8EDE5]/80 max-w-md">
               {language === "fil"
-                ? "Nakamit mo ang bagong parangal at ang susunod na kabanata."
+                ? "Nakamit mo ang bagong Achievement at ang susunod na kabanata."
                 : "You earned a new award and unlocked the next chapter."}
             </p>
 
@@ -355,10 +355,10 @@ function UnlockCelebrationModal({
                 <span>
                   {awardList.length > 1
                     ? language === "fil"
-                      ? `${awardList.length} Bagong Parangal Nabuksan`
+                      ? `${awardList.length} Bagong Achievements Nabuksan`
                       : `${awardList.length} New Achievements Unlocked`
                     : language === "fil"
-                      ? "Bagong Parangal Nabuksan"
+                      ? "Bagong Achievement Nabuksan"
                       : "New Achievement Unlocked"}
                 </span>
               </div>
@@ -412,7 +412,7 @@ function UnlockCelebrationModal({
                                   : "bg-[#E3B261] text-[#2A160B]"
                               }`}
                             >
-                              {language === "fil" ? "Parangal" : "Award"}
+                              {language === "fil" ? "Achievement" : "Award"}
                             </span>
                           </div>
                           <p
@@ -440,7 +440,7 @@ function UnlockCelebrationModal({
                         >
                           <Trophy size={16} className="shrink-0" />
                           <span className="inline-flex items-center gap-1 leading-tight">
-                            {language === "fil" ? "Mga Parangal" : "View Awards"}
+                            {language === "fil" ? "Achievements" : "View Awards"}
                             <ArrowRight size={13} className="shrink-0" />
                           </span>
                         </button>
@@ -529,7 +529,7 @@ function UnlockCelebrationModal({
                 >
                   <span>
                     {language === "fil"
-                      ? `Simulan ang ${pick(unlockedLesson.title)}`
+                      ? `Simulan ang Kabanata ${["I", "II", "III", "IV"][unlockedLesson.order - 1] ?? unlockedLesson.order}`
                       : `Explore ${pick(unlockedLesson.title)}`}
                   </span>
                   <ArrowRight size={16} />

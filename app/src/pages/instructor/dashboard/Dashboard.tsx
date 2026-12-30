@@ -228,7 +228,7 @@ function Dashboard() {
         <div className="lg:col-span-7 ks-card rounded-2xl p-5">
           <h2 className="font-display text-lg font-bold text-[#4C2C17]">
             {language === "fil"
-              ? "Karaniwang Marka Bawat Kabihasnan"
+              ? "Average na Marka Bawat Kabihasnan"
               : "Average Quiz Score by Civilization"}
           </h2>
           <div className="h-60 w-full mt-4">

@@ -70,7 +70,7 @@ function MeetKaiSection() {
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#E3B261]">
               <span className="w-6 h-[2px] bg-[#E3B261]/80 rounded-full" />
-              {language === "fil" ? "Kasamang AI sa Pagninilay" : "AI Reflection Companion"}
+              {language === "fil" ? "Kasamang AI sa Repleksyon" : "AI Reflection Companion"}
             </span>
             <h2 className="mt-3 text-3xl sm:text-4xl lg:text-[2.6rem] font-display font-bold text-[#FBF4EE] leading-tight">
               {language === "fil" ? "Kilalanin si K" : "Meet K"}

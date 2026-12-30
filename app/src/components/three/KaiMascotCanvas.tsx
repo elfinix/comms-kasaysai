@@ -39,7 +39,7 @@ const KAI_STATES: Array<{
     label: { en: "Excited", fil: "Sabik" },
     message: {
       en: "Ace all 4 civilization quizzes to unlock the Grand Master of KASAYSAI achievement!",
-      fil: "Sagutan ang 4 na pagsusulit upang makuha ang parangal na Grand Master of KASAYSAI!",
+      fil: "Sagutan ang 4 na pagsusulit upang makuha ang Achievement na Grand Master of KASAYSAI!",
     },
   },
 ];

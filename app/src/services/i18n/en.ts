@@ -120,7 +120,7 @@ export const en = {
     takeQuiz: "Start Quiz Challenge",
     quizCompletedBanner: "Quiz Completed — View Your Results",
     viewResults: "View Quiz Results",
-    completeIntroBtn: "Complete Introduction & Unlock Mesopotamia",
+    completeIntroBtn: "Complete Introduction",
     introCompletedBadge: "Introduction Completed",
     historyTitle: "Learning History",
     awardsTitle: "Achievements & Milestones",

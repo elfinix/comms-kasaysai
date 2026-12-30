@@ -301,8 +301,13 @@ export function DataProvider({ children }: { children: ReactNode }) {
       lessonSlug: LessonSlug,
       entry: KaiReflectionEntry
     ): Promise<ServiceResult<KaiReflectionEntry>> => {
+      const existingEntry = progressMap[lrn]?.reflections[lessonSlug];
+      if (existingEntry) {
+        return { ok: false, error: "Reflection already submitted for this lesson." };
+      }
       setProgressMap((prev) => {
         const current = prev[lrn] ?? createEmptyProgress(lrn);
+        if (current.reflections[lessonSlug]) return prev;
         return {
           ...prev,
           [lrn]: {
@@ -316,7 +321,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       });
       return { ok: true, data: entry };
     },
-    []
+    [progressMap]
   );
 
   const submitQuizAttempt = useCallback(

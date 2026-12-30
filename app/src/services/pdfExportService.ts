@@ -144,7 +144,7 @@ export function exportStudentProgressPdf(
   doc.setFontSize(11);
   doc.text(
     language === "fil"
-      ? "Ulat ng Pag-usad ng Mag-aaral · Grade 8 Araling Panlipunan"
+      ? "Report ng Pag-usad ng Mag-aaral · Grade 8 Araling Panlipunan"
       : "Student Progress Report · Grade 8 Araling Panlipunan",
     40,
     62

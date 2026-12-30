@@ -7,6 +7,7 @@ import {
   Calendar,
   ChevronDown,
   Clock,
+  Feather,
   Trophy,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
@@ -16,6 +17,7 @@ import { usePreferences } from "../../../context/PreferencesContext";
 import { LESSON_ORDER, QUIZ_LESSONS } from "../../../services/achievementEngine";
 import { LESSONS_BY_SLUG } from "../../../services/lessonsData";
 import type { LessonSlug, QuizLessonSlug } from "../../../services/types";
+import MarkdownText from "../../../components/common/MarkdownText";
 import StatCard from "../../../components/common/StatCard";
 import { historyStyles } from "./History.styles";
 
@@ -237,14 +239,14 @@ function History() {
                               <span className="inline-flex items-center gap-1 rounded-full bg-[#016180]/10 text-[#016180] px-2.5 py-0.5 font-semibold">
                                 <Bot size={12} />
                                 {language === "fil"
-                                  ? "May Pagninilay"
+                                  ? "May Repleksyon"
                                   : "KAI Reflected"}
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 rounded-full bg-[#4C2C17]/[0.05] text-[#4C2C17]/50 px-2.5 py-0.5 font-medium">
                                 <Bot size={12} />
                                 {language === "fil"
-                                  ? "Walang pagninilay"
+                                  ? "Walang repleksyon"
                                   : "No reflection"}
                               </span>
                             )}
@@ -274,7 +276,7 @@ function History() {
                               className="inline-flex items-center gap-1 rounded-full border border-[#8C5C47]/30 bg-white px-3.5 py-2 text-xs font-semibold text-[#8C5C47] hover:border-[#8C5C47] transition-colors"
                             >
                               <span>
-                                {language === "fil" ? "Pagninilay" : "Journal"}
+                                {language === "fil" ? "Repleksyon" : "Journal"}
                               </span>
                               <ChevronDown
                                 size={14}
@@ -315,26 +317,41 @@ function History() {
                         >
                           <div className="overflow-hidden">
                             <div className="mt-4 pt-3.5 border-t border-[#4C2C17]/10 grid grid-cols-1 md:grid-cols-2 gap-3">
-                              <div className="rounded-xl bg-white border border-[#4C2C17]/10 p-3.5 space-y-1">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-[#8C5C47]">
+                              <div className="relative overflow-hidden rounded-xl bg-white border border-[#4C2C17]/10 p-3.5 space-y-1">
+                                <Feather
+                                  aria-hidden="true"
+                                  size={104}
+                                  strokeWidth={1.15}
+                                  className="pointer-events-none absolute -right-4 -bottom-4 -rotate-12 text-[#8C5C47]/[0.06]"
+                                />
+                                <p className="relative z-10 text-[10px] font-bold uppercase tracking-wider text-[#8C5C47]">
                                   {language === "fil"
-                                    ? "Iyong Pagninilay"
+                                    ? "Iyong Repleksyon"
                                     : "Your Reflection"}
                                 </p>
-                                <p className="text-xs sm:text-[13px] text-[#4C2C17] leading-relaxed">
+                                <p className="relative z-10 text-xs sm:text-[13px] text-[#4C2C17] leading-relaxed">
                                   {reflection.responseText}
                                 </p>
                               </div>
-                              <div className="rounded-xl bg-[#016180]/[0.05] border border-[#016180]/18 border-l-[3px] border-l-[#016180] p-3.5 space-y-1">
-                                <p className="text-[10px] font-bold uppercase tracking-wider text-[#016180] inline-flex items-center gap-1">
+                              <div className="relative overflow-hidden rounded-xl bg-[#016180]/[0.05] border border-[#016180]/18 border-l-[3px] border-l-[#016180] p-3.5 space-y-1">
+                                <Bot
+                                  aria-hidden="true"
+                                  size={108}
+                                  strokeWidth={1.15}
+                                  className="pointer-events-none absolute -right-4 -bottom-4 rotate-6 text-[#016180]/[0.07]"
+                                />
+                                <p className="relative z-10 text-[10px] font-bold uppercase tracking-wider text-[#016180] inline-flex items-center gap-1">
                                   <Bot size={12} />
                                   {language === "fil"
                                     ? "Puna ni KAI"
                                     : "KAI's Feedback"}
                                 </p>
-                                <p className="text-xs sm:text-[13px] font-medium text-[#3B2112] leading-relaxed">
-                                  {reflection.kaiFeedback}
-                                </p>
+                                <div className="relative z-10">
+                                  <MarkdownText
+                                    content={reflection.kaiFeedback}
+                                    className="!text-xs sm:!text-[13px] !space-y-1.5"
+                                  />
+                                </div>
                               </div>
                             </div>
                           </div>

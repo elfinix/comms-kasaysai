@@ -77,9 +77,10 @@ function Lessons() {
         {/* Special Instructor-Only Quiz Answer Key Card */}
         {defaultLayout === "card" ? (
           <button
+            key="answer-key-card"
             type="button"
             onClick={() => setAnswerKeyOpen(true)}
-            className="group relative overflow-hidden rounded-2xl text-left flex flex-col justify-between border border-[#E3B261]/35 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#2A160B]/20 transition-all duration-300 cursor-pointer min-h-[210px]"
+            className="group relative overflow-hidden rounded-2xl text-left flex flex-col justify-between border border-[#E3B261]/35 shadow-sm hover:-translate-y-1 hover:shadow-xl hover:shadow-[#2A160B]/20 transition-[transform,box-shadow] duration-300 cursor-pointer min-h-[210px]"
             style={{
               background:
                 "linear-gradient(145deg, #2A160B 0%, #4C2C17 58%, #6D481B 100%)",
@@ -100,7 +101,7 @@ function Lessons() {
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#E3B261]/20 border border-[#E3B261]/40 px-2.5 py-0.5 text-[11px] font-bold text-[#FEF08A]">
                   <KeyRound size={11} />
-                  {language === "fil" ? "Gabay" : "Answer Key"}
+                  Answer Key
                 </span>
               </div>
 
@@ -129,7 +130,7 @@ function Lessons() {
 
             <div className="relative z-10 px-5 py-3.5 bg-black/20 border-t border-[#E3B261]/20 flex items-center justify-between text-xs font-bold text-[#FEF08A] group-hover:bg-[#E3B261] group-hover:text-[#2A160B] transition-colors duration-300">
               <span>
-                {language === "fil" ? "Buksan ang Gabay" : "View Answer Key"}
+                {language === "fil" ? "Buksan ang Answer Key" : "View Answer Key"}
               </span>
               <ArrowRight
                 size={15}
@@ -139,9 +140,10 @@ function Lessons() {
           </button>
         ) : (
           <button
+            key="answer-key-rows"
             type="button"
             onClick={() => setAnswerKeyOpen(true)}
-            className="group relative overflow-hidden rounded-2xl p-4 sm:px-5 text-left flex items-center justify-between gap-4 border border-[#E3B261]/35 shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300 cursor-pointer"
+            className="group relative overflow-hidden rounded-2xl p-4 sm:px-5 text-left flex items-center justify-between gap-4 border border-[#E3B261]/35 shadow-sm hover:-translate-y-0.5 hover:shadow-lg transition-[transform,box-shadow] duration-300 cursor-pointer"
             style={{
               background:
                 "linear-gradient(125deg, #2A160B 0%, #4C2C17 65%, #6D481B 100%)",
@@ -164,7 +166,7 @@ function Lessons() {
                 </div>
                 <p className="text-xs text-[#F8EDE5]/78 truncate">
                   {language === "fil"
-                    ? "Kumpletong gabay sa mga tamang sagot at paliwanag para sa bawat kabanata."
+                    ? "Kumpletong Answer Key at paliwanag para sa bawat kabanata."
                     : "Complete instructor reference of correct answers and explanations."}
                 </p>
               </div>

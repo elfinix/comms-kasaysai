@@ -43,9 +43,9 @@ const POLICY_SECTIONS: PolicySection[] = [
       ],
       fil: [
         "Sumusunod kami sa prinsipyo ng data minimization at kinokolekta lamang ang impormasyong kailangan para sa pagkatuto:",
-        "• Impormasyon ng Account: Buong pangalan, opsyonal na suffix, kasarian (para sa buod na ulat demograpiko at avatar), at pagkakakilanlan (12-digit na DepEd Student LRN o Instructor ID).",
-        "• Tala ng Pagkatuto: Mga natapos na kabanata, sagot at marka sa pagsusulit, oras ng pagtatapos, mga nakuhang parangal, at piniling wika o layout.",
-        "• Opsyonal na Pagninilay: Mga isinulat na sagot na boluntaryong ipinasa sa KAI Reflection Journal at ang kaugnay na puna.",
+        "• Impormasyon ng Account: Buong pangalan, opsyonal na suffix, kasarian (para sa buod na report demograpiko at avatar), at pagkakakilanlan (12-digit na DepEd Student LRN o Instructor ID).",
+        "• Tala ng Pagkatuto: Mga natapos na kabanata, sagot at marka sa pagsusulit, oras ng pagtatapos, mga nakuhang Achievements, at piniling wika o layout.",
+        "• Opsyonal na Repleksyon: Mga isinulat na sagot na boluntaryong ipinasa sa KAI Reflection Journal at ang kaugnay na puna.",
         "Hindi kumokolekta ang KASAYSAI ng impormasyong pinansyal, tirahan, numero ng telepono, lokasyon, o biometric na datos.",
       ],
     },
@@ -62,7 +62,7 @@ const POLICY_SECTIONS: PolicySection[] = [
         "Personal information is never sold, rented, or used for commercial advertising, behavioral profiling, or unrelated marketing.",
       ],
       fil: [
-        "Ginagamit lamang ang nakolektang impormasyon para sa mga lehitimong layuning pang-edukasyon: pag-authenticate ng account, sunod-sunod na pagbubukas ng kabanata, pagkalkula ng marka at parangal, pagpapakita at pag-export ng PDF na ulat, at pagbuo ng buod na pagsusuri para sa guro.",
+        "Ginagamit lamang ang nakolektang impormasyon para sa mga lehitimong layuning pang-edukasyon: pag-authenticate ng account, sunod-sunod na pagbubukas ng kabanata, pagkalkula ng marka at Achievements, pagpapakita at pag-export ng PDF na report, at pagbuo ng buod na pagsusuri para sa guro.",
         "Ang iyong personal na datos ay hindi kailanman ibinebenta, pinauupahan, o ginagamit sa komersyal na patalastas.",
       ],
     },
@@ -80,8 +80,8 @@ const POLICY_SECTIONS: PolicySection[] = [
         "When no live API key is configured, or if the external service is unavailable, KASAYSAI automatically operates an offline Smart-Feedback fallback engine and clearly labels the source on the feedback card.",
       ],
       fil: [
-        "Ang pagsusumite ng pagninilay kay KAI ay opsyonal at hindi kailanman pumipigil sa pagbubukas ng kabanata o pagsusulit. Si KAI ay gabay lamang sa mapanuring pag-iisip at hindi kapalit ng iyong guro o sariling pagkatuto.",
-        "Kapag aktibo ang Groq API, tanging unang pangalan, pamagat ng aralin, gabay na tanong, wika, at teksto ng pagninilay ang ipinapadala upang makabuo ng puna. Ang iyong 12-digit na Student LRN, buong pangalan, Instructor ID, at password ay hindi kailanman ipinapadala sa labas.",
+        "Ang pagsusumite ng repleksyon kay KAI ay opsyonal at hindi kailanman pumipigil sa pagbubukas ng kabanata o pagsusulit. Si KAI ay gabay lamang sa mapanuring pag-iisip at hindi kapalit ng iyong guro o sariling pagkatuto.",
+        "Kapag aktibo ang AI API, tanging unang pangalan, pamagat ng aralin, gabay na tanong, wika, at teksto ng repleksyon ang ipinapadala upang makabuo ng puna. Ang iyong 12-digit na Student LRN, buong pangalan, Instructor ID, at password ay hindi kailanman ipinapadala sa labas.",
         "Kapag walang aktibong API key o hindi maabot ang serbisyo, gumagamit ang KASAYSAI ng offline Smart-Feedback fallback na may malinaw na label sa puna.",
       ],
     },
@@ -98,7 +98,7 @@ const POLICY_SECTIONS: PolicySection[] = [
         "For production classroom deployments (e.g., Supabase integration), data will be protected through HTTPS/TLS encryption in transit, row-level access control separating Student and Instructor permissions, password hashing, and school-defined academic retention policies. Records will be retained only for the duration of the instructional term or as required by institutional guidelines.",
       ],
       fil: [
-        "Sa kasalukuyang prototype build, ang datos ng session ay tumatakbo lamang sa lokal na memory ng browser at bumabalik sa simula kapag nag-refresh ng pahina. Walang password o personal na pagninilay ang permanenteng itinatago sa labas na server.",
+        "Sa kasalukuyang prototype build, ang datos ng session ay tumatakbo lamang sa lokal na memory ng browser at bumabalik sa simula kapag nag-refresh ng pahina. Walang password o personal na repleksyon ang permanenteng itinatago sa labas na server.",
         "Para sa pormal na deployment sa paaralan (hal., Supabase), poprotektahan ang datos gamit ang encryption (HTTPS/TLS), role-based access control sa pagitan ng Mag-aaral at Guro, password hashing, at takdang panahon ng pag-iingat ng paaralan.",
       ],
     },

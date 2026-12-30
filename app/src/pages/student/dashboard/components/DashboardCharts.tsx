@@ -58,8 +58,8 @@ function DashboardCharts({ progress, completionPct }: DashboardChartsProps) {
           </h3>
           <p className="text-xs text-[#4C2C17]/65">
             {language === "fil"
-              ? "75% ang pamantayan para sa Honor Historian"
-              : "75% benchmark line for Honor Historian award"}
+              ? "75% ang pamantayan para sa isang Achievement"
+              : "75% benchmark line for an award"}
           </p>
         </div>
 

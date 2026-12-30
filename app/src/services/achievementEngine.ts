@@ -51,6 +51,34 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     iconName: "ScrollText",
   },
   {
+    id: "complete-indus",
+    category: "completion",
+    title: { en: "Architect of Harappa", fil: "Arkitekto ng Harappa" },
+    description: {
+      en: "Uncovered Harappan city grids and finished the Indus Valley quiz.",
+      fil: "Natuklasan ang mga lungsod ng Harappa at natapos ang pagsusulit sa Lambak Indus.",
+    },
+    criteria: {
+      en: "Complete Revolutionary Indus Valley",
+      fil: "Tapusin ang Revolutionary Indus Valley",
+    },
+    iconName: "Landmark",
+  },
+  {
+    id: "complete-china",
+    category: "completion",
+    title: { en: "Steward of Yellow Flow", fil: "Tagapangalaga ng Huang He" },
+    description: {
+      en: "Explored the Huang He river valley and finished the Ancient China quiz.",
+      fil: "Nagalugad ang lambak ng Ilog Huang He at natapos ang pagsusulit sa Sinaunang Tsina.",
+    },
+    criteria: {
+      en: "Complete Across Ancient China",
+      fil: "Tapusin ang Across Ancient China",
+    },
+    iconName: "Crown",
+  },
+  {
     id: "complete-egypt",
     category: "completion",
     title: { en: "Navigator of the Nile", fil: "Manlalakbay ng Nilo" },
@@ -63,34 +91,6 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       fil: "Tapusin ang Ancient Egypt and Beyond",
     },
     iconName: "Sun",
-  },
-  {
-    id: "complete-indus",
-    category: "completion",
-    title: { en: "Architect of Harappa", fil: "Arkitekto ng Harappa" },
-    description: {
-      en: "Uncovered Harappan city grids and finished the Indus Valley quiz.",
-      fil: "Natuklasan ang mga lungsod ng Harappa at natapos ang pagsusulit sa Lambak ng Indus.",
-    },
-    criteria: {
-      en: "Complete Revolutionary Indus Valley",
-      fil: "Tapusin ang Revolutionary Indus Valley",
-    },
-    iconName: "Landmark",
-  },
-  {
-    id: "complete-china",
-    category: "completion",
-    title: { en: "Keeper of the Dynasties", fil: "Tagapag-ingat ng Dinastiya" },
-    description: {
-      en: "Traveled the Silk Road and finished the Ancient China quiz.",
-      fil: "Nalakbay ang Silk Road at natapos ang pagsusulit sa Sinaunang Tsina.",
-    },
-    criteria: {
-      en: "Complete Across Ancient China",
-      fil: "Tapusin ang Across Ancient China",
-    },
-    iconName: "Crown",
   },
   {
     id: "perfect-mesopotamia",
@@ -107,6 +107,34 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     iconName: "Award",
   },
   {
+    id: "perfect-indus",
+    category: "mastery",
+    title: { en: "Citadel Virtuoso", fil: "Pantas ng Citadel" },
+    description: {
+      en: "Achieved a 100% perfect score on the Indus Valley quiz.",
+      fil: "Nakakuha ng perpektong 100% na marka sa pagsusulit ng Lambak Indus.",
+    },
+    criteria: {
+      en: "Score 100% on Indus Valley quiz",
+      fil: "Makakuha ng 100% sa pagsusulit ng Lambak Indus",
+    },
+    iconName: "ShieldCheck",
+  },
+  {
+    id: "perfect-china",
+    category: "mastery",
+    title: { en: "Loess Warden", fil: "Bantay ng Loess" },
+    description: {
+      en: "Achieved a 100% perfect score on the Ancient China quiz.",
+      fil: "Nakakuha ng perpektong 100% na marka sa pagsusulit ng Sinaunang Tsina.",
+    },
+    criteria: {
+      en: "Score 100% on Ancient China quiz",
+      fil: "Makakuha ng 100% sa pagsusulit ng Sinaunang Tsina",
+    },
+    iconName: "Sparkles",
+  },
+  {
     id: "perfect-egypt",
     category: "mastery",
     title: { en: "Pharaoh's Scholar", fil: "Iskolar ng Paraon" },
@@ -119,34 +147,6 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       fil: "Makakuha ng 100% sa pagsusulit ng Sinaunang Ehipto",
     },
     iconName: "Star",
-  },
-  {
-    id: "perfect-indus",
-    category: "mastery",
-    title: { en: "Citadel Virtuoso", fil: "Pantas ng Citadel" },
-    description: {
-      en: "Achieved a 100% perfect score on the Indus Valley quiz.",
-      fil: "Nakakuha ng perpektong 100% na marka sa pagsusulit ng Lambak ng Indus.",
-    },
-    criteria: {
-      en: "Score 100% on Indus Valley quiz",
-      fil: "Makakuha ng 100% sa pagsusulit ng Lambak ng Indus",
-    },
-    iconName: "ShieldCheck",
-  },
-  {
-    id: "perfect-china",
-    category: "mastery",
-    title: { en: "Sage of the Silk Road", fil: "Pantas ng Silk Road" },
-    description: {
-      en: "Achieved a 100% perfect score on the Ancient China quiz.",
-      fil: "Nakakuha ng perpektong 100% na marka sa pagsusulit ng Sinaunang Tsina.",
-    },
-    criteria: {
-      en: "Score 100% on Ancient China quiz",
-      fil: "Makakuha ng 100% sa pagsusulit ng Sinaunang Tsina",
-    },
-    iconName: "Sparkles",
   },
   {
     id: "complete-all-lessons",
@@ -165,7 +165,7 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
   {
     id: "high-achiever-all",
     category: "milestone",
-    title: { en: "Honor Historian", fil: "Marangal na Mananalaysay" },
+    title: { en: "Honored Historian", fil: "Marangal na Mananalaysay" },
     description: {
       en: "Scored at least 75% or above on every civilization quiz.",
       fil: "Nakakuha ng hindi bababa sa 75% o higit pa sa lahat ng pagsusulit.",
@@ -185,8 +185,8 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
       fil: "Nakakuha ng walang kapintasang 100% sa lahat ng apat na pagsusulit ng sinaunang kabihasnan.",
     },
     criteria: {
-      en: "Score 100% on all 4 quizzes (also awards Honor Historian)",
-      fil: "Makakuha ng 100% sa lahat ng 4 na pagsusulit (kasama ang Honor Historian)",
+      en: "Score 100% on all 4 quizzes (also awards Honored Historian)",
+      fil: "Makakuha ng 100% sa lahat ng 4 na pagsusulit (kasama ang Honored Historian)",
     },
     iconName: "Gem",
   },
