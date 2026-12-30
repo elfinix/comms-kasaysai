@@ -285,8 +285,8 @@ function KaiReflectionBox({ lesson }: KaiReflectionBoxProps) {
                   >
                     {trimmedLen >= MIN_CHARS
                       ? language === "fil"
-                        ? `${trimmedLen} karakter · Sapat na!`
-                        : `${trimmedLen} characters · Ready!`
+                        ? `Sapat na characters!`
+                        : `Ready for sending!`
                       : `${trimmedLen} / ${MIN_CHARS} ${
                           language === "fil" ? "karakter" : "characters"
                         }`}

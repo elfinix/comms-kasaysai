@@ -1,6 +1,7 @@
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { ACHIEVEMENTS, LESSON_ORDER, QUIZ_LESSONS } from "./achievementEngine";
+import { uploadReportToSupabase } from "./supabase/supabaseReportsApi";
 import { LESSONS_BY_SLUG } from "./lessonsData";
 import { QUIZ_BANKS } from "./quizData";
 import type {
@@ -235,7 +236,16 @@ export function exportStudentProgressPdf(
   });
 
   drawPdfFooters(doc, language);
-  doc.save(`KASAYSAI_Progress_${student.lrn}.pdf`);
+  const filename = `KASAYSAI_Progress_${student.lrn}.pdf`;
+  void uploadReportToSupabase({
+    blob: doc.output("blob"),
+    reportType: "student-progress",
+    generatedById: student.id,
+    studentId: student.id,
+    language,
+    filename,
+  });
+  doc.save(filename);
 }
 
 export interface InstructorReportPayload {
@@ -572,5 +582,14 @@ export function exportInstructorReportPdf(payload: InstructorReportPayload): voi
   });
 
   drawPdfFooters(doc, language);
-  doc.save(`KASAYSAI_Instructor_Report_${today}.pdf`);
+  const filename = `KASAYSAI_Instructor_Report_${today}.pdf`;
+  void uploadReportToSupabase({
+    blob: doc.output("blob"),
+    reportType: "instructor-cohort",
+    generatedById: instructor.id,
+    genderFilter: payload.genderFilter,
+    language,
+    filename,
+  });
+  doc.save(filename);
 }

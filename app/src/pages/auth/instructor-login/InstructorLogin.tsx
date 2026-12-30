@@ -5,6 +5,7 @@ import {
   ArrowRight,
   ChevronDown,
   GraduationCap,
+  Loader2,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -26,6 +27,7 @@ function InstructorLogin() {
     password?: string;
   }>({});
   const [showDemo, setShowDemo] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -51,12 +53,17 @@ function InstructorLogin() {
     }
 
     setFieldErrors({});
-    const res = await loginAsInstructor(instructorId, password);
-    if (!res.ok) {
-      setError(res.error ?? "Login failed.");
-      return;
+    setSubmitting(true);
+    try {
+      const res = await loginAsInstructor(instructorId, password);
+      if (!res.ok) {
+        setError(res.error ?? "Login failed.");
+        return;
+      }
+      navigate("/instructor/dashboard");
+    } finally {
+      setSubmitting(false);
     }
-    navigate("/instructor/dashboard");
   };
 
   return (
@@ -152,10 +159,25 @@ function InstructorLogin() {
           </div>
 
           <div className="pt-1">
-            <button type="submit" className={registerStyles.submitInstructor}>
-              <span>{t.auth.signIn}</span>
+            <button
+              type="submit"
+              disabled={submitting}
+              aria-busy={submitting}
+              className={`${registerStyles.submitInstructor} disabled:opacity-80 disabled:cursor-wait`}
+            >
+              <span>
+                {submitting
+                  ? language === "fil"
+                    ? "Nag-sa-sign in..."
+                    : "Signing in..."
+                  : t.auth.signIn}
+              </span>
               <span className="w-7 h-7 rounded-full bg-[#2A160B] text-[#FBF4EE] inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
-                <ArrowRight size={15} />
+                {submitting ? (
+                  <Loader2 size={15} className="animate-spin" />
+                ) : (
+                  <ArrowRight size={15} />
+                )}
               </span>
             </button>
           </div>

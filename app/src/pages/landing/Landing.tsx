@@ -20,9 +20,11 @@ function Landing() {
   const heroSectionRef = useRef<HTMLElement | null>(null);
   const heroBubblesRef = useRef<HTMLDivElement | null>(null);
 
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthLoading } = useAuth();
   const { t, pick, language } = useLanguage();
   const [isCtaHovered, setIsCtaHovered] = useState(false);
+  const [isHero3DReady, setIsHero3DReady] = useState(false);
+  const isSyncLoading = isAuthLoading || !isHero3DReady;
 
   const { text: typedWord } = useTypewriterCycle({
     words: HERO_TYPEWRITER_WORDS[language],
@@ -32,10 +34,15 @@ function Landing() {
   useAnimeEntrance(containerRef, "[data-anime]", [language]);
   useHeroBubbles(heroSectionRef, heroBubblesRef);
 
-  const registerTarget =
-    currentUser?.role === "student" ? "/student/dashboard" : "/register";
-  const loginTarget =
-    currentUser?.role === "student" ? "/student/dashboard" : "/login/student";
+  const isLoggedIn = Boolean(currentUser);
+  const continueTarget =
+    currentUser?.role === "instructor"
+      ? "/instructor/dashboard"
+      : "/student/dashboard";
+  const continueLabel = language === "fil" ? "Magpatuloy" : "Continue";
+
+  const registerTarget = isLoggedIn ? continueTarget : "/register";
+  const loginTarget = isLoggedIn ? continueTarget : "/login/student";
   const instructorCtaTarget =
     currentUser?.role === "instructor"
       ? "/instructor/dashboard"
@@ -43,7 +50,7 @@ function Landing() {
 
   return (
     <div ref={containerRef} className={landingStyles.page}>
-      <LandingHeader />
+      <LandingHeader isSyncLoading={isSyncLoading} />
 
       <section ref={heroSectionRef} className={landingStyles.heroSection}>
         {/* Subtle Hero-Only Cursor Bubble Trail */}
@@ -96,51 +103,54 @@ function Landing() {
 
             <p className={landingStyles.heroSubtitle}>{t.landing.heroSubtitle}</p>
 
-            <div className="flex flex-col items-start gap-4 pt-2 pb-1">
-              <div className="flex flex-wrap items-center gap-3.5">
-                <Link
-                  to={registerTarget}
-                  onMouseEnter={() => setIsCtaHovered(true)}
-                  onMouseLeave={() => setIsCtaHovered(false)}
-                  className={landingStyles.primaryCta}
-                >
-                  <span>
-                    {currentUser?.role === "student"
-                      ? t.landing.goToStudentPanel
-                      : t.landing.letsLearn}
-                  </span>
-                  <span className={landingStyles.primaryCtaIcon}>
-                    <ArrowRight size={16} />
-                  </span>
-                </Link>
-
-                {currentUser?.role !== "student" && (
-                  <Link to={loginTarget} className={landingStyles.secondaryCta}>
-                    <span className={landingStyles.secondaryCtaIcon}>
-                      <LogIn size={16} />
-                    </span>
-                    <span>{language === "fil" ? "Mag-log In" : "Log In"}</span>
-                  </Link>
-                )}
-              </div>
-
-              <Link
-                to={instructorCtaTarget}
-                className={`${landingStyles.instructorLink} pl-2`}
-              >
-                <GraduationCap size={15} className="shrink-0" />
-                <span className="underline decoration-[#8C5C47]/40 underline-offset-4 group-hover:decoration-[#4C2C17]">
-                  {currentUser?.role === "instructor"
-                    ? t.landing.goToInstructorPanel
-                    : language === "fil"
-                      ? "Para sa mga Guro"
-                      : "For Instructors"}
-                </span>
-                <ArrowRight
-                  size={13}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
+            <div className="flex flex-col items-start gap-4 pt-2 pb-1 min-h-[96px]">
+              {isSyncLoading ? (
+                <div
+                  aria-hidden="true"
+                  className="h-[52px] w-40 rounded-full ks-skeleton"
                 />
-              </Link>
+              ) : (
+                <>
+                  <div className="flex flex-wrap items-center gap-3.5 ks-fade-in">
+                    <Link
+                      to={registerTarget}
+                      onMouseEnter={() => setIsCtaHovered(true)}
+                      onMouseLeave={() => setIsCtaHovered(false)}
+                      className={landingStyles.primaryCta}
+                    >
+                      <span>{isLoggedIn ? continueLabel : t.landing.letsLearn}</span>
+                      <span className={landingStyles.primaryCtaIcon}>
+                        <ArrowRight size={16} />
+                      </span>
+                    </Link>
+
+                    {!isLoggedIn && (
+                      <Link to={loginTarget} className={landingStyles.secondaryCta}>
+                        <span className={landingStyles.secondaryCtaIcon}>
+                          <LogIn size={16} />
+                        </span>
+                        <span>{language === "fil" ? "Mag-log In" : "Log In"}</span>
+                      </Link>
+                    )}
+                  </div>
+
+                  {!isLoggedIn && (
+                    <Link
+                      to={instructorCtaTarget}
+                      className={`${landingStyles.instructorLink} pl-2 ks-fade-in`}
+                    >
+                      <GraduationCap size={15} className="shrink-0" />
+                      <span className="underline decoration-[#8C5C47]/40 underline-offset-4 group-hover:decoration-[#4C2C17]">
+                        {language === "fil" ? "Para sa mga Guro" : "For Instructors"}
+                      </span>
+                      <ArrowRight
+                        size={13}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  )}
+                </>
+              )}
             </div>
 
             <div className={landingStyles.statStrip}>
@@ -194,7 +204,10 @@ function Landing() {
           </div>
 
           <div className="lg:col-span-6 mt-6 lg:mt-0">
-            <HeroArtifactCanvas />
+            <HeroArtifactCanvas
+              holdReveal={isAuthLoading}
+              onReadyChange={setIsHero3DReady}
+            />
           </div>
         </div>
       </section>

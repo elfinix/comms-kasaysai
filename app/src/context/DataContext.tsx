@@ -8,12 +8,31 @@ import {
 } from "react";
 import { evaluateAchievements } from "../services/achievementEngine";
 import {
+  fetchAllStudentsFromDb,
+  signInInstructorWithSupabase,
+  signInStudentWithSupabase,
+  signUpInstructorWithSupabase,
+  signUpStudentWithSupabase,
+  updatePreferencesInDb,
+  updateProfileInDb,
+} from "../services/supabase/supabaseAuthApi";
+import { isSupabaseConfigured, isSupabaseUuid } from "../services/supabase/supabaseClient";
+import {
+  fetchProgressMapFromDb,
+  insertAchievementsInDb,
+  insertQuizAttemptInDb,
+  insertReflectionInDb,
+  recordLessonCompletedInDb,
+  recordLessonOpenedInDb,
+} from "../services/supabase/supabaseProgressApi";
+import {
   INITIAL_INSTRUCTORS,
   INITIAL_PROGRESS_MAP,
   INITIAL_STUDENTS,
 } from "../services/mockdata";
 import type {
   AchievementId,
+  AppUser,
   Gender,
   InstructorUser,
   KaiReflectionEntry,
@@ -64,6 +83,7 @@ interface DataContextValue {
   instructors: InstructorUser[];
   progressMap: Record<string, StudentProgressRecord>;
   getStudentProgress: (lrn: string) => StudentProgressRecord;
+  hydrateFromSupabaseUser: (user: AppUser) => Promise<void>;
   authenticateStudent: (
     lrn: string,
     password: string
@@ -128,11 +148,15 @@ export function normalizeDefaultPassword(lastName: string, lrn: string): string 
 }
 
 export function DataProvider({ children }: { children: ReactNode }) {
-  const [students, setStudents] = useState<StudentUser[]>(INITIAL_STUDENTS);
-  const [instructors, setInstructors] =
-    useState<InstructorUser[]>(INITIAL_INSTRUCTORS);
-  const [progressMap, setProgressMap] =
-    useState<Record<string, StudentProgressRecord>>(INITIAL_PROGRESS_MAP);
+  const [students, setStudents] = useState<StudentUser[]>(
+    isSupabaseConfigured ? [] : INITIAL_STUDENTS
+  );
+  const [instructors, setInstructors] = useState<InstructorUser[]>(
+    isSupabaseConfigured ? [] : INITIAL_INSTRUCTORS
+  );
+  const [progressMap, setProgressMap] = useState<
+    Record<string, StudentProgressRecord>
+  >(isSupabaseConfigured ? {} : INITIAL_PROGRESS_MAP);
 
   const getStudentProgress = useCallback(
     (lrn: string): StudentProgressRecord =>
@@ -140,19 +164,50 @@ export function DataProvider({ children }: { children: ReactNode }) {
     [progressMap]
   );
 
+  const hydrateFromSupabaseUser = useCallback(async (user: AppUser) => {
+    if (!isSupabaseConfigured || !isSupabaseUuid(user.id)) return;
+
+    if (user.role === "student") {
+      setStudents((prev) =>
+        prev.some((s) => s.id === user.id)
+          ? prev.map((s) => (s.id === user.id ? user : s))
+          : [...prev, user]
+      );
+      const dbProgress = await fetchProgressMapFromDb([user]);
+      setProgressMap((prev) => ({ ...prev, ...dbProgress }));
+    } else {
+      setInstructors((prev) =>
+        prev.some((i) => i.id === user.id)
+          ? prev.map((i) => (i.id === user.id ? user : i))
+          : [...prev, user]
+      );
+      const dbStudents = await fetchAllStudentsFromDb();
+      setStudents(dbStudents);
+      const dbProgress = await fetchProgressMapFromDb(dbStudents);
+      setProgressMap(dbProgress);
+    }
+  }, []);
+
   const authenticateStudent = useCallback(
     async (
       lrn: string,
       password: string
     ): Promise<ServiceResult<StudentUser>> => {
       const normalizedLrn = lrn.trim();
+      if (isSupabaseConfigured) {
+        const remote = await signInStudentWithSupabase(normalizedLrn, password);
+        if (remote.ok && remote.data) {
+          await hydrateFromSupabaseUser(remote.data);
+        }
+        return remote;
+      }
       const found = students.find((s) => s.lrn === normalizedLrn);
       if (!found || found.password !== password) {
         return { ok: false, error: "Invalid Student LRN or password." };
       }
       return { ok: true, data: found };
     },
-    [students]
+    [students, hydrateFromSupabaseUser]
   );
 
   const authenticateInstructor = useCallback(
@@ -161,6 +216,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
       password: string
     ): Promise<ServiceResult<InstructorUser>> => {
       const normalizedId = instructorId.trim().toLowerCase();
+      if (isSupabaseConfigured) {
+        const remote = await signInInstructorWithSupabase(
+          instructorId.trim(),
+          password
+        );
+        if (remote.ok && remote.data) {
+          await hydrateFromSupabaseUser(remote.data);
+        }
+        return remote;
+      }
       const found = instructors.find(
         (i) => i.instructorId.toLowerCase() === normalizedId
       );
@@ -169,7 +234,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       }
       return { ok: true, data: found };
     },
-    [instructors]
+    [instructors, hydrateFromSupabaseUser]
   );
 
   const registerStudent = useCallback(
@@ -180,6 +245,22 @@ export function DataProvider({ children }: { children: ReactNode }) {
       if (!/^\d{12}$/.test(lrn)) {
         return { ok: false, error: "Student LRN must be exactly 12 digits." };
       }
+
+      if (isSupabaseConfigured) {
+        const remote = await signUpStudentWithSupabase(payload);
+        if (remote.ok && remote.data) {
+          setStudents((prev) => [
+            ...prev.filter((s) => s.id !== remote.data!.id && s.lrn !== lrn),
+            remote.data!,
+          ]);
+          setProgressMap((prev) => ({
+            ...prev,
+            [lrn]: createEmptyProgress(lrn),
+          }));
+        }
+        return remote;
+      }
+
       if (students.some((s) => s.lrn === lrn)) {
         return {
           ok: false,
@@ -218,6 +299,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
       if (!idTrimmed) {
         return { ok: false, error: "Instructor ID is required." };
       }
+
+      if (isSupabaseConfigured) {
+        const remote = await signUpInstructorWithSupabase(payload);
+        if (remote.ok && remote.data) {
+          await hydrateFromSupabaseUser(remote.data);
+        }
+        return remote;
+      }
+
       if (
         instructors.some(
           (i) => i.instructorId.toLowerCase() === idTrimmed.toLowerCase()
@@ -246,7 +336,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       setInstructors((prev) => [...prev, newInstructor]);
       return { ok: true, data: newInstructor };
     },
-    [instructors]
+    [instructors, hydrateFromSupabaseUser]
   );
 
   const completeIntroduction = useCallback(
@@ -275,25 +365,40 @@ export function DataProvider({ children }: { children: ReactNode }) {
         achievementDates,
       };
       setProgressMap((prev) => ({ ...prev, [lrn]: updated }));
+
+      const student = students.find((s) => s.lrn === lrn);
+      if (isSupabaseConfigured && student && isSupabaseUuid(student.id)) {
+        void recordLessonCompletedInDb(student.id, "introduction");
+        void insertAchievementsInDb(student.id, newlyUnlockedIds);
+      }
+
       return { ok: true, data: { newlyUnlocked: newlyUnlockedIds } };
     },
-    [progressMap]
+    [progressMap, students]
   );
 
-  const markLessonOpened = useCallback((lrn: string, lessonSlug: LessonSlug) => {
-    setProgressMap((prev) => {
-      const current = prev[lrn] ?? createEmptyProgress(lrn);
-      const existing = current.openedLessons ?? [];
-      if (existing.includes(lessonSlug)) return prev;
-      return {
-        ...prev,
-        [lrn]: {
-          ...current,
-          openedLessons: [...existing, lessonSlug],
-        },
-      };
-    });
-  }, []);
+  const markLessonOpened = useCallback(
+    (lrn: string, lessonSlug: LessonSlug) => {
+      setProgressMap((prev) => {
+        const current = prev[lrn] ?? createEmptyProgress(lrn);
+        const existing = current.openedLessons ?? [];
+        if (existing.includes(lessonSlug)) return prev;
+        return {
+          ...prev,
+          [lrn]: {
+            ...current,
+            openedLessons: [...existing, lessonSlug],
+          },
+        };
+      });
+
+      const student = students.find((s) => s.lrn === lrn);
+      if (isSupabaseConfigured && student && isSupabaseUuid(student.id)) {
+        void recordLessonOpenedInDb(student.id, lessonSlug);
+      }
+    },
+    [students]
+  );
 
   const saveReflection = useCallback(
     async (
@@ -319,9 +424,15 @@ export function DataProvider({ children }: { children: ReactNode }) {
           },
         };
       });
+
+      const student = students.find((s) => s.lrn === lrn);
+      if (isSupabaseConfigured && student && isSupabaseUuid(student.id)) {
+        void insertReflectionInDb(student.id, entry);
+      }
+
       return { ok: true, data: entry };
     },
-    [progressMap]
+    [progressMap, students]
   );
 
   const submitQuizAttempt = useCallback(
@@ -369,12 +480,20 @@ export function DataProvider({ children }: { children: ReactNode }) {
       };
 
       setProgressMap((prev) => ({ ...prev, [lrn]: updated }));
+
+      const student = students.find((s) => s.lrn === lrn);
+      if (isSupabaseConfigured && student && isSupabaseUuid(student.id)) {
+        void insertQuizAttemptInDb(student.id, attempt);
+        void recordLessonCompletedInDb(student.id, attempt.lessonSlug);
+        void insertAchievementsInDb(student.id, newlyUnlockedIds);
+      }
+
       return {
         ok: true,
         data: { attempt, newlyUnlocked: newlyUnlockedIds },
       };
     },
-    [progressMap]
+    [progressMap, students]
   );
 
   const resetStudentPassword = useCallback(
@@ -407,6 +526,9 @@ export function DataProvider({ children }: { children: ReactNode }) {
           prev.map((i) => (i.id === userId ? { ...i, preferences } : i))
         );
       }
+      if (isSupabaseConfigured && isSupabaseUuid(userId)) {
+        void updatePreferencesInDb(userId, preferences);
+      }
       return { ok: true, data: preferences };
     },
     []
@@ -428,6 +550,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
           ok: false,
           error: "First name and last name are required.",
         };
+      }
+
+      if (isSupabaseConfigured && isSupabaseUuid(userId)) {
+        const res = await updateProfileInDb(userId, payload);
+        if (!res.ok) return res;
       }
 
       if (role === "student") {
@@ -467,6 +594,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       instructors,
       progressMap,
       getStudentProgress,
+      hydrateFromSupabaseUser,
       authenticateStudent,
       authenticateInstructor,
       registerStudent,
@@ -484,6 +612,7 @@ export function DataProvider({ children }: { children: ReactNode }) {
       instructors,
       progressMap,
       getStudentProgress,
+      hydrateFromSupabaseUser,
       authenticateStudent,
       authenticateInstructor,
       registerStudent,

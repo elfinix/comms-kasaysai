@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, BookOpen, Check } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Loader2 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 import type { Gender } from "../../../services/types";
@@ -273,11 +273,22 @@ function Register() {
             <button
               type="submit"
               disabled={submitting}
-              className={registerStyles.submitStudent}
+              aria-busy={submitting}
+              className={`${registerStyles.submitStudent} disabled:opacity-80 disabled:cursor-wait`}
             >
-              <span>{submitting ? t.common.loading : t.auth.createAccount}</span>
+              <span>
+                {submitting
+                  ? language === "fil"
+                    ? "Gumagawa ng account..."
+                    : "Creating account..."
+                  : t.auth.createAccount}
+              </span>
               <span className="w-7 h-7 rounded-full bg-white/18 inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
-                <ArrowRight size={15} />
+                {submitting ? (
+                  <Loader2 size={15} className="animate-spin" />
+                ) : (
+                  <ArrowRight size={15} />
+                )}
               </span>
             </button>
           </div>

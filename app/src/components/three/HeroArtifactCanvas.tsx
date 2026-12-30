@@ -9,7 +9,15 @@ const SCENE_CONFIG = {
   modelScale: 1.0,
 };
 
-function HeroArtifactCanvas() {
+interface HeroArtifactCanvasProps {
+  holdReveal?: boolean;
+  onReadyChange?: (ready: boolean) => void;
+}
+
+function HeroArtifactCanvas({
+  holdReveal = false,
+  onReadyChange,
+}: HeroArtifactCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const hotspotRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const pulseRef = useRef(0);
@@ -333,6 +341,7 @@ function HeroArtifactCanvas() {
     renderer.render(scene, camera);
     projectHotspots();
     setIsReady(true);
+    onReadyChange?.(true);
 
     rafId = window.requestAnimationFrame(animateFrame);
 
@@ -364,12 +373,13 @@ function HeroArtifactCanvas() {
   }, [selectFacet]);
 
   const currentFacet = CIVILIZATION_FACETS[activeIndex];
+  const showContent = isReady && !holdReveal;
 
   return (
     <div className="w-full flex flex-col items-center gap-3">
       <div className="relative w-full h-[320px] sm:h-[380px] overflow-visible">
-        {/* Skeleton placeholder matching the 3D Astrolabe while WebGL initializes */}
-        {!isReady && (
+        {/* Skeleton placeholder matching the 3D Astrolabe while WebGL / auth initializes */}
+        {!showContent && (
           <div
             aria-hidden="true"
             className="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -395,7 +405,7 @@ function HeroArtifactCanvas() {
           }}
           aria-label="Interactive 3D Astrolabe — drag to spin, click a hotspot to switch civilizations"
           className={`absolute -inset-12 sm:-inset-20 select-none touch-none transition-opacity duration-300 ${
-            isReady ? "opacity-100" : "opacity-0"
+            showContent ? "opacity-100" : "opacity-0 pointer-events-none"
           } ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
         >
           {/* Floating 3D-tracked Civilization Callout Hotspots */}
@@ -432,8 +442,8 @@ function HeroArtifactCanvas() {
         </div>
       </div>
 
-      {/* Inverted Compact Civilization Card (with skeleton until 3D model is ready) */}
-      {!isReady ? (
+      {/* Inverted Compact Civilization Card (with skeleton until 3D model & auth are ready) */}
+      {!showContent ? (
         <div
           aria-hidden="true"
           className="relative z-10 w-full max-w-sm rounded-2xl border border-[#4C2C17]/12 bg-white/70 px-4 py-3 space-y-2"

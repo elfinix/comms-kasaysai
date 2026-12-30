@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -11,6 +12,11 @@ import {
   type RegisterInstructorPayload,
   type RegisterStudentPayload,
 } from "./DataContext";
+import {
+  fetchUserProfileById,
+  signOutFromSupabase,
+} from "../services/supabase/supabaseAuthApi";
+import { isSupabaseConfigured, supabase } from "../services/supabase/supabaseClient";
 import type {
   AppUser,
   InstructorUser,
@@ -22,6 +28,7 @@ interface AuthContextValue {
   currentUser: AppUser | null;
   studentUser: StudentUser | null;
   instructorUser: InstructorUser | null;
+  isAuthLoading: boolean;
   loginAsStudent: (
     lrn: string,
     password: string
@@ -45,6 +52,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const {
     students,
     instructors,
+    hydrateFromSupabaseUser,
     authenticateStudent,
     authenticateInstructor,
     registerStudent,
@@ -55,6 +63,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     id: string;
     role: "student" | "instructor";
   } | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(
+    isSupabaseConfigured
+  );
+
+  // Restore existing Supabase Auth session on page refresh
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) {
+      setIsAuthLoading(false);
+      return;
+    }
+    let active = true;
+
+    const restoreSession = async () => {
+      try {
+        const { data } = await supabase!.auth.getSession();
+        const userId = data.session?.user?.id;
+        if (!userId || !active) return;
+        const profile = await fetchUserProfileById(userId);
+        if (!profile || !active) return;
+        await hydrateFromSupabaseUser(profile);
+        if (active) {
+          setSession({ id: profile.id, role: profile.role });
+        }
+      } finally {
+        if (active) {
+          setIsAuthLoading(false);
+        }
+      }
+    };
+
+    void restoreSession();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((event) => {
+      if (event === "SIGNED_OUT") {
+        setSession(null);
+      }
+    });
+
+    return () => {
+      active = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [hydrateFromSupabaseUser]);
 
   const currentUser = useMemo<AppUser | null>(() => {
     if (!session) return null;
@@ -115,6 +166,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setSession(null);
+    void signOutFromSupabase();
   }, []);
 
   const value = useMemo<AuthContextValue>(
@@ -122,6 +174,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       currentUser,
       studentUser,
       instructorUser,
+      isAuthLoading,
       loginAsStudent,
       loginAsInstructor,
       registerAsStudent,
@@ -132,6 +185,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       currentUser,
       studentUser,
       instructorUser,
+      isAuthLoading,
       loginAsStudent,
       loginAsInstructor,
       registerAsStudent,

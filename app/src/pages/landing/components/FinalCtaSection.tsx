@@ -4,7 +4,7 @@ import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
 
 function FinalCtaSection() {
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthLoading } = useAuth();
   const { t, language } = useLanguage();
 
   const primaryHref =
@@ -14,12 +14,11 @@ function FinalCtaSection() {
         ? "/instructor/dashboard"
         : "/register";
 
-  const primaryLabel =
-    currentUser?.role === "student"
-      ? t.landing.goToStudentPanel
-      : currentUser?.role === "instructor"
-        ? t.landing.goToInstructorPanel
-        : t.landing.letsLearn;
+  const primaryLabel = currentUser
+    ? language === "fil"
+      ? "Magpatuloy"
+      : "Continue"
+    : t.landing.letsLearn;
 
   return (
     <section
@@ -84,46 +83,55 @@ function FinalCtaSection() {
           </p>
         </div>
 
-        <div className="flex flex-col items-stretch sm:items-center gap-4 shrink-0">
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-            <Link
-              to={primaryHref}
-              className="group inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#E3B261] pl-6 pr-2.5 text-sm font-bold text-[#2A160B] hover:bg-[#F3DEC5] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25 active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
-            >
-              <span>{primaryLabel}</span>
-              <span className="w-8 h-8 rounded-full bg-[#2A160B] text-[#FBF4EE] inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
-                <ArrowRight size={16} />
-              </span>
-            </Link>
-
-            {!currentUser && (
-              <Link
-                to="/login/student"
-                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-[#F8EDE5]/35 bg-[#F8EDE5]/[0.05] px-6 text-sm font-bold text-[#F8EDE5] hover:bg-[#F8EDE5]/14 hover:border-[#F8EDE5]/80 active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
-              >
-                <LogIn size={16} />
-                <span>{language === "fil" ? "Mag-log In" : "Log In"}</span>
-              </Link>
-            )}
-          </div>
-
-          {currentUser?.role !== "instructor" && (
-            <div className="w-full pt-3.5 border-t border-[#F8EDE5]/15 flex items-center justify-center">
-              <p className="inline-flex items-center gap-1.5 text-xs text-[#F8EDE5]/80">
-                <GraduationCap size={14} className="text-[#E3B261] shrink-0" />
-                <span>
-                  {language === "fil"
-                    ? "Isa ka bang guro?"
-                    : "Are you a faculty instructor?"}
-                </span>
+        <div className="flex flex-col items-stretch sm:items-center gap-4 shrink-0 min-h-[52px]">
+          {isAuthLoading ? (
+            <div
+              aria-hidden="true"
+              className="h-[52px] w-40 rounded-full bg-[#F8EDE5]/15 animate-pulse"
+            />
+          ) : (
+            <>
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 ks-fade-in">
                 <Link
-                  to="/login/instructor"
-                  className="font-semibold text-[#E3B261] underline decoration-[#E3B261]/50 underline-offset-4 hover:text-[#F3DEC5] hover:decoration-[#F3DEC5] transition-colors"
+                  to={primaryHref}
+                  className="group inline-flex h-[52px] items-center justify-center gap-2.5 rounded-full bg-[#E3B261] pl-6 pr-2.5 text-sm font-bold text-[#2A160B] hover:bg-[#F3DEC5] hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25 active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
                 >
-                  {language === "fil" ? "Mag-sign in dito" : "Sign in here"}
+                  <span>{primaryLabel}</span>
+                  <span className="w-8 h-8 rounded-full bg-[#2A160B] text-[#FBF4EE] inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+                    <ArrowRight size={16} />
+                  </span>
                 </Link>
-              </p>
-            </div>
+
+                {!currentUser && (
+                  <Link
+                    to="/login/student"
+                    className="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-[#F8EDE5]/35 bg-[#F8EDE5]/[0.05] px-6 text-sm font-bold text-[#F8EDE5] hover:bg-[#F8EDE5]/14 hover:border-[#F8EDE5]/80 active:scale-[0.98] transition-all duration-200 whitespace-nowrap"
+                  >
+                    <LogIn size={16} />
+                    <span>{language === "fil" ? "Mag-log In" : "Log In"}</span>
+                  </Link>
+                )}
+              </div>
+
+              {currentUser?.role !== "instructor" && (
+                <div className="w-full pt-3.5 border-t border-[#F8EDE5]/15 flex items-center justify-center ks-fade-in">
+                  <p className="inline-flex items-center gap-1.5 text-xs text-[#F8EDE5]/80">
+                    <GraduationCap size={14} className="text-[#E3B261] shrink-0" />
+                    <span>
+                      {language === "fil"
+                        ? "Isa ka bang guro?"
+                        : "Are you a faculty instructor?"}
+                    </span>
+                    <Link
+                      to="/login/instructor"
+                      className="font-semibold text-[#E3B261] underline decoration-[#E3B261]/50 underline-offset-4 hover:text-[#F3DEC5] hover:decoration-[#F3DEC5] transition-colors"
+                    >
+                      {language === "fil" ? "Mag-sign in dito" : "Sign in here"}
+                    </Link>
+                  </p>
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>

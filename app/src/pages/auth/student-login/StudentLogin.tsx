@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   ChevronDown,
+  Loader2,
 } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { useLanguage } from "../../../context/LanguageContext";
@@ -26,6 +27,7 @@ function StudentLogin() {
     password?: string;
   }>({});
   const [showDemo, setShowDemo] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -57,12 +59,17 @@ function StudentLogin() {
     }
 
     setFieldErrors({});
-    const res = await loginAsStudent(lrn, password);
-    if (!res.ok) {
-      setError(res.error ?? "Login failed.");
-      return;
+    setSubmitting(true);
+    try {
+      const res = await loginAsStudent(lrn, password);
+      if (!res.ok) {
+        setError(res.error ?? "Login failed.");
+        return;
+      }
+      navigate("/student/dashboard");
+    } finally {
+      setSubmitting(false);
     }
-    navigate("/student/dashboard");
   };
 
   return (
@@ -168,10 +175,25 @@ function StudentLogin() {
           </div>
 
           <div className="pt-1">
-            <button type="submit" className={registerStyles.submitStudent}>
-              <span>{t.auth.signIn}</span>
+            <button
+              type="submit"
+              disabled={submitting}
+              aria-busy={submitting}
+              className={`${registerStyles.submitStudent} disabled:opacity-80 disabled:cursor-wait`}
+            >
+              <span>
+                {submitting
+                  ? language === "fil"
+                    ? "Nag-sa-sign in..."
+                    : "Signing in..."
+                  : t.auth.signIn}
+              </span>
               <span className="w-7 h-7 rounded-full bg-white/18 inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
-                <ArrowRight size={15} />
+                {submitting ? (
+                  <Loader2 size={15} className="animate-spin" />
+                ) : (
+                  <ArrowRight size={15} />
+                )}
               </span>
             </button>
           </div>

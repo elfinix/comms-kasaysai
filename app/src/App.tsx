@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Loader2 } from "lucide-react";
 import {
   createBrowserRouter,
   Navigate,
@@ -46,6 +47,19 @@ import InstructorAncientEgypt from "./pages/instructor/lessons/ancient-egypt/Anc
 import InstructorIndusValley from "./pages/instructor/lessons/indus-valley/IndusValley";
 import InstructorAncientChina from "./pages/instructor/lessons/ancient-china/AncientChina";
 
+function AuthBootScreen() {
+  return (
+    <div className="min-h-screen bg-[#F8EDE5] flex flex-col items-center justify-center gap-3 text-[#4C2C17]">
+      <div className="w-11 h-11 rounded-2xl bg-[#4C2C17] text-[#E3B261] flex items-center justify-center shadow-sm">
+        <Loader2 size={20} className="animate-spin" />
+      </div>
+      <p className="text-xs font-semibold uppercase tracking-widest text-[#4C2C17]/65">
+        Restoring session...
+      </p>
+    </div>
+  );
+}
+
 function RequireRole({
   role,
   children,
@@ -53,7 +67,10 @@ function RequireRole({
   role: "student" | "instructor";
   children: ReactNode;
 }) {
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthLoading } = useAuth();
+  if (isAuthLoading) {
+    return <AuthBootScreen />;
+  }
   if (!currentUser) {
     return (
       <Navigate
@@ -78,7 +95,10 @@ function RequireRole({
 }
 
 function GuestOnly({ children }: { children: ReactNode }) {
-  const { currentUser } = useAuth();
+  const { currentUser, isAuthLoading } = useAuth();
+  if (isAuthLoading) {
+    return <AuthBootScreen />;
+  }
   if (currentUser) {
     return (
       <Navigate
