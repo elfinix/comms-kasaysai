@@ -129,16 +129,37 @@ function DashboardCharts({ progress, completionPct }: DashboardChartsProps) {
                 nameKey="name"
                 innerRadius={56}
                 outerRadius={80}
-                paddingAngle={3}
+                paddingAngle={
+                  completedCount === 0 || completedCount === LESSON_ORDER.length
+                    ? 0
+                    : 3
+                }
               >
                 {progressPieData.map((entry, index) => (
                   <Cell key={index} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip />
+              <Tooltip
+                wrapperStyle={{ zIndex: 30 }}
+                content={({ active, payload }) => {
+                  if (!active || !payload?.length) return null;
+                  const entry = payload[0]?.payload as {
+                    name: string;
+                    value: number;
+                    color: string;
+                  };
+                  return (
+                    <div className="rounded-lg bg-white border border-[#4C2C17]/15 shadow-md px-3 py-2 text-xs font-bold">
+                      <span style={{ color: entry.color }}>
+                        {entry.name}: {entry.value}
+                      </span>
+                    </div>
+                  );
+                }}
+              />
             </PieChart>
           </ResponsiveContainer>
-          <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <div className="absolute inset-0 z-0 flex flex-col items-center justify-center pointer-events-none">
             <span className="font-display text-2xl font-bold text-[#016180]">
               {completionPct}%
             </span>

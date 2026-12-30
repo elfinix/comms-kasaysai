@@ -253,7 +253,7 @@ export const MESOPOTAMIA_LESSON: LessonContent = {
       },
       paragraphs: [
         {
-          en: "Among the earliest peoples to build a civilization in Mesopotamia were the **Sumerians**, who flourished around **4000 BCE** near the Tigris and Euphrates.",
+          en: "Among the earliest peoples who developed a civilization in Mesopotamia were the **Sumerians**, around **4000 BCE** near the Tigris and Euphrates Rivers.",
           fil: "Kabilang sa mga unang nagpaunlad ng kabihasnan sa Mesopotamia ang mga **Sumerian**, na umusbong noong humigit-kumulang **4000 BCE** malapit sa Tigris at Euphrates.",
         },
       ],

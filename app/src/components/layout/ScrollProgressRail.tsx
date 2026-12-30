@@ -3,6 +3,43 @@ import { useEffect, useRef, useState } from "react";
 const PADDING_Y = 6;
 const MIN_THUMB_PX = 40;
 
+/**
+ * Measures active sticky/fixed header and mobile bottom nav so the rail thumb
+ * stays neatly inside the scrollable main body without overlapping either bar.
+ */
+function getRailBounds(viewH: number) {
+  let topInset = PADDING_Y;
+  let bottomInset = PADDING_Y;
+
+  const header = document.querySelector("header");
+  if (header) {
+    const pos = window.getComputedStyle(header).position;
+    if (pos === "sticky" || pos === "fixed") {
+      const r = header.getBoundingClientRect();
+      if (r.bottom > 0 && r.top <= 1) {
+        topInset = Math.max(topInset, Math.round(r.bottom) + PADDING_Y);
+      }
+    }
+  }
+
+  const mobileNav = document.querySelector('nav[aria-label="Mobile Navigation"]');
+  if (mobileNav) {
+    const pos = window.getComputedStyle(mobileNav).position;
+    if (pos === "sticky" || pos === "fixed") {
+      const r = mobileNav.getBoundingClientRect();
+      if (r.top < viewH && r.bottom >= viewH - 1) {
+        bottomInset = Math.max(bottomInset, Math.round(viewH - r.top) + PADDING_Y);
+      }
+    }
+  }
+
+  return {
+    topInset,
+    bottomInset,
+    trackH: Math.max(0, viewH - topInset - bottomInset),
+  };
+}
+
 function ScrollProgressRail() {
   const thumbRef = useRef<HTMLDivElement | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
@@ -31,12 +68,12 @@ function ScrollProgressRail() {
       }
 
       setIsVisible(true);
-      const trackH = Math.max(0, viewH - PADDING_Y * 2);
+      const { topInset, trackH } = getRailBounds(viewH);
       const ratio = viewH / scrollH;
       const thumbH = Math.max(MIN_THUMB_PX, Math.round(trackH * ratio));
       const maxTravel = Math.max(1, trackH - thumbH);
       const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const offsetY = PADDING_Y + progress * maxTravel;
+      const offsetY = topInset + progress * maxTravel;
 
       const el = thumbRef.current;
       if (el) {
@@ -103,7 +140,7 @@ function ScrollProgressRail() {
     const viewH = window.innerHeight;
     const scrollH = document.documentElement.scrollHeight;
     const maxScroll = Math.max(1, scrollH - viewH);
-    const trackH = Math.max(1, viewH - PADDING_Y * 2);
+    const { trackH } = getRailBounds(viewH);
     const thumbH = thumbRef.current?.offsetHeight ?? MIN_THUMB_PX;
     const maxTravel = Math.max(1, trackH - thumbH);
 
@@ -121,9 +158,10 @@ function ScrollProgressRail() {
     const viewH = window.innerHeight;
     const scrollH = document.documentElement.scrollHeight;
     const maxScroll = Math.max(0, scrollH - viewH);
+    const { topInset, trackH } = getRailBounds(viewH);
     const progress = Math.min(
       1,
-      Math.max(0, (e.clientY - PADDING_Y) / Math.max(1, viewH - PADDING_Y * 2))
+      Math.max(0, (e.clientY - topInset) / Math.max(1, trackH))
     );
     window.scrollTo({ top: progress * maxScroll, behavior: "smooth" });
   };
@@ -133,7 +171,7 @@ function ScrollProgressRail() {
       ref={railRef}
       onClick={handleRailClick}
       aria-hidden="true"
-      className={`group fixed top-0 right-0 z-40 h-screen w-3.5 bg-transparent select-none transition-opacity duration-200 ${
+      className={`group fixed top-0 right-0 z-20 h-screen w-3.5 bg-transparent select-none transition-opacity duration-200 ${
         isVisible ? "opacity-100" : "opacity-0 pointer-events-none"
       }`}
     >

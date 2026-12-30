@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
   Award,
@@ -34,9 +34,11 @@ function AppShell() {
   const { pathname } = useLocation();
   const [collapsed, setCollapsed] = useState(false);
 
-  // Reset scroll to top on every route change inside Student/Instructor panels
-  useEffect(() => {
+  // Reset scroll to top synchronously before paint on every route change inside portals
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   }, [pathname]);
 
   if (!currentUser) return null;

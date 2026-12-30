@@ -76,8 +76,8 @@ function LessonCard({
     ? "text-[#F8EDE5]/85"
     : "text-[#8C5C47] group-hover:text-[#F8EDE5]/85";
   const eraColor = isCompleted
-    ? "text-[#E3B261]"
-    : "text-[#016180] group-hover:text-[#E3B261]";
+    ? "text-[#FBF4EE]/95"
+    : "text-[#016180] group-hover:text-[#FBF4EE]/95";
   const metaColor = isCompleted
     ? "text-[#F8EDE5]/85"
     : "text-[#4C2C17]/65 group-hover:text-[#F8EDE5]/85";
@@ -142,23 +142,6 @@ function LessonCard({
           </div>
         )}
 
-        {/* Row peel reveal badge on right side for completed quiz rows */}
-        {hasScorePeel && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center pr-5 pl-10 bg-gradient-to-l from-[#F8EDE5] via-[#F8EDE5] to-[#F8EDE5]/0 translate-x-full group-hover:translate-x-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          >
-            <div className="flex flex-col items-end leading-none">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#8C5C47]">
-                {language === "fil" ? "Marka" : "Score"}
-              </span>
-              <span className="font-display text-2xl font-bold text-[#4C2C17] tabular-nums">
-                {quizPercentage}%
-              </span>
-            </div>
-          </div>
-        )}
-
         <div className="relative z-10 flex items-start sm:items-center gap-3.5 min-w-0">
           <div
             className={`w-11 h-11 rounded-xl font-display font-bold flex items-center justify-center shrink-0 transition-all duration-300 ${
@@ -195,9 +178,9 @@ function LessonCard({
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono font-semibold whitespace-nowrap transition-colors duration-300 ${
               isCompleted
-                ? "bg-white/15 text-[#E3B261]"
+                ? "bg-black/18 text-[#FBF4EE]"
                 : unlocked
-                  ? "bg-[#016180]/8 text-[#016180] group-hover:bg-white/15 group-hover:text-[#E3B261]"
+                  ? "bg-[#016180]/8 text-[#016180] group-hover:bg-black/18 group-hover:text-[#FBF4EE]"
                   : "bg-[#4C2C17]/6 text-[#4C2C17]/60"
             }`}
           >
@@ -210,6 +193,18 @@ function LessonCard({
             <Clock size={13} />
             {lesson.estimatedMinutes}m
           </span>
+          {hasScorePeel && (
+            <span
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#F8EDE5] text-[#4C2C17] border border-white/60 shadow-xs text-[11px] font-bold whitespace-nowrap overflow-hidden max-w-0 px-0 opacity-0 group-hover:max-w-[130px] group-hover:px-2.5 group-hover:py-1 group-hover:opacity-100 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            >
+              <span className="text-[10px] uppercase tracking-wider text-[#8C5C47]">
+                {language === "fil" ? "Marka" : "Score"}
+              </span>
+              <span className="font-mono font-bold tabular-nums">
+                {quizPercentage}%
+              </span>
+            </span>
+          )}
           {unlocked ? (
             <span
               className={`inline-flex items-center gap-1 rounded-xl px-3.5 py-2 text-xs font-bold transition-colors duration-300 ${

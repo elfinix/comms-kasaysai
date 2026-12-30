@@ -20,7 +20,7 @@ export const EGYPT_LESSON: LessonContent = {
   hasQuiz: true,
   accentColor: "#B8843C",
   introduction: {
-    en: "Our final destination takes us to **Ancient Egypt**, a civilization that flourished along the **Nile River** in **northeastern Africa**. Surrounded by vast deserts yet sustained by seasonal river floods, Egypt earned the enduring name **\"The Gift of the Nile.\"**",
+    en: "Our final destination takes us to **Ancient Egypt**, a civilization that developed along the **Nile River** in **northeastern Africa**. Because the river was so important to the surrounding dry region, Egypt became known as **\"The Gift of the Nile.\"**",
     fil: "Ang huling destinasyon natin ay ang **Sinaunang Ehipto**, isang kabihasnang umusbong sa tabi ng **Ilog Nile** sa **hilagang-silangang bahagi ng Africa**. Napapaligiran ng malalawak na disyerto ngunit binibiyayaan ng pana-panahong pagbaha ng ilog, nakilala ang Ehipto bilang **\"Regalo ng Nile.\"**",
   },
   objectives: [
@@ -64,11 +64,11 @@ export const EGYPT_LESSON: LessonContent = {
       ],
       bullets: [
         {
-          en: "Provided essential **water**, supported **agriculture**, and served as a vital route for **transportation**.",
+          en: "Provided **water**, supported **agriculture**, and served as an important route for **transportation**.",
           fil: "Nagbigay ng **tubig**, sumuporta sa **pagsasaka**, at nagsilbing mahalagang daanan para sa **transportasyon**.",
         },
         {
-          en: "Because much of the surrounding land was dry, the Nile was indispensable to survival—earning Egypt the title **\"The Gift of the Nile.\"**",
+          en: "Because much of the surrounding region was dry, the river became essential to the development and survival of communities—so Egypt became known as **\"The Gift of the Nile.\"**",
           fil: "Dahil tuyo ang malaking bahagi ng paligid, naging napakahalaga ng ilog kaya nakilala ito bilang **\"Regalo ng Nile.\"**",
         },
       ],
@@ -104,7 +104,7 @@ export const EGYPT_LESSON: LessonContent = {
       },
       paragraphs: [
         {
-          en: "**Agriculture** formed the backbone of ancient Egyptian life, powered by the Nile's waters.",
+          en: "**Agriculture** was an important part of ancient Egyptian life, using water provided by the Nile.",
           fil: "Naging mahalagang bahagi ng pamumuhay ng mga sinaunang Ehipsiyo ang **agrikultura** gamit ang tubig mula sa Nile.",
         },
       ],
@@ -114,7 +114,7 @@ export const EGYPT_LESSON: LessonContent = {
           fil: "Bumuo sila ng mga **daanang patubigan** at pamamaraan ng **pag-iimbak ng tubig** para sa mga sakahan.",
         },
         {
-          en: "These engineered systems delivered steady water to crops and sustained productive farming communities.",
+          en: "These helped bring water to agricultural areas and supported farming activities.",
           fil: "Nakatulong ang mga ito upang maihatid ang tubig sa mga sakahan at masuportahan ang tuloy-tuloy na pagtatanim.",
         },
       ],
@@ -137,7 +137,7 @@ export const EGYPT_LESSON: LessonContent = {
           fil: "Nabuo sa paglipas ng panahon dahil sa pagdedeposito ng **banlik at iba pang latak** ng ilog.",
         },
         {
-          en: "Its fertile soil and abundant water supported plants, animals, **settlement**, and thriving **economic activities**.",
+          en: "Its fertile land and water resources supported plants, animals, **settlement**, and **economic activities**.",
           fil: "Naging mahalaga ang matabang lupa at tubig dito para sa mga halaman, hayop, **paninirahan**, at **gawaing pangkabuhayan**.",
         },
       ],
@@ -179,7 +179,7 @@ export const EGYPT_LESSON: LessonContent = {
       ],
       bullets: [
         {
-          en: "Showcase extraordinary achievements in **architecture, planning, organization, and construction**.",
+          en: "Demonstrate the Egyptians' achievements in **architecture, planning, organization, and construction**.",
           fil: "Ipinakikita ng mga ito ang tagumpay ng mga Ehipsiyo sa **arkitektura, pagpaplano, organisasyon, at konstruksyon**.",
         },
         {
@@ -218,7 +218,7 @@ export const EGYPT_LESSON: LessonContent = {
       fil: "Umusbong ang **Sinaunang Ehipto** sa tabi ng **Ilog Nile** sa hilagang-silangang Africa, na nagbigay ng tubig, transportasyon, at matabang **banlik** mula sa pana-panahong pagbaha.",
     },
     {
-      en: "Egyptians engineered **irrigation** and water-management practices to sustain agricultural fields along the valley.",
+      en: "The people also developed **irrigation** and water-management practices to support their fields.",
       fil: "Bumuo ang mga Ehipsiyo ng mga pamamaraan ng **irigasyon** at pamamahala ng tubig upang masuportahan ang kanilang mga sakahan.",
     },
     {
@@ -438,7 +438,7 @@ export const INDUS_LESSON: LessonContent = {
         },
       ],
       keyTakeaway: {
-        en: "Cleanliness and water control were engineered directly into everyday Indus city life.",
+        en: "Drainage systems and water management supported cleanliness within organized Indus urban settlements.",
         fil: "Nakasama mismo sa disenyo ng pang-araw-araw na buhay sa Indus ang kalinisan at pamamahala ng tubig.",
       },
     },
@@ -587,7 +587,7 @@ export const CHINA_LESSON: LessonContent = {
       ],
       bullets: [
         {
-          en: "Supplied vital water resources and supported **agricultural activities** across the surrounding plains.",
+          en: "Provided **water resources** and supported **agricultural activities** in the surrounding plains.",
           fil: "Nagbigay ng mga likas na yaman at sumuporta sa mga **gawaing agrikultural** sa nakapaligid na kapatagan.",
         },
         {
@@ -656,7 +656,7 @@ export const CHINA_LESSON: LessonContent = {
       ],
       bullets: [
         {
-          en: "Over time, communities engineered methods to **manage river water** and reduce the dangers of flooding.",
+          en: "Over time, communities developed ways to **manage the river's water** and reduce the effects of flooding.",
           fil: "Sa paglipas ng panahon, bumuo ang mga pamayanan ng mga paraan upang **pamahalaan ang tubig** at mabawasan ang epekto ng baha.",
         },
         {
@@ -677,13 +677,13 @@ export const CHINA_LESSON: LessonContent = {
       },
       paragraphs: [
         {
-          en: "Another vital practice in agricultural communities was **irrigation**—the **controlled distribution of water** to fields.",
+          en: "Another important practice in agricultural communities was **irrigation**—the **controlled distribution of water** to fields.",
           fil: "Isa pang mahalagang gawain sa mga pamayanang agrikultural ang **irigasyon**—ang **kontroladong pagdaloy ng tubig** patungo sa mga sakahan.",
         },
       ],
       bullets: [
         {
-          en: "Water-management systems delivered steady water to crops and sustained **year-round farming activities**.",
+          en: "Water-management practices helped provide water for crops and supported **agricultural activities**.",
           fil: "Nakatulong ang pamamahala ng tubig upang makapagbigay ng tubig sa mga pananim at masuportahan ang **pagsasaka**.",
         },
         {
@@ -718,7 +718,7 @@ export const CHINA_LESSON: LessonContent = {
       fil: "Nagbigay ang **Huang He (Yellow River)** ng tubig at nagdeposito ng **loess**—isang pinong dilaw na banlik na nagpabunga sa mga kapatagan para sa pagsasaka.",
     },
     {
-      en: "Because river flooding also posed serious dangers, communities engineered **flood-control measures** and **irrigation** to protect and sustain their settlements.",
+      en: "Although the river supported farming, its flooding also created serious challenges for nearby settlements. Communities developed water-management practices, including **flood-control measures** and **irrigation**.",
       fil: "Dahil nagdulot din ng malulubhang hamon ang pagbaha, bumuo ang mga tao ng mga hakbang sa **pagkontrol sa baha** at **irigasyon**.",
     },
     {
