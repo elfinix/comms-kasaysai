@@ -168,9 +168,12 @@
   will-change: clip-path;
 }
 
-.group:hover .ks-ink-bloom,
-.group:focus-within .ks-ink-bloom {
-  clip-path: circle(155% at var(--ink-x, 30px) var(--ink-y, 30px));
+/* Match Tailwind v4's hover media query so touch devices never get dark ink-bloom with un-inverted text */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .ks-ink-bloom,
+  .group:focus-within .ks-ink-bloom {
+    clip-path: circle(155% at var(--ink-x, 30px) var(--ink-y, 30px));
+  }
 }
 
 @keyframes ksClayStamp {
