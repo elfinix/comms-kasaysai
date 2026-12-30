@@ -27,8 +27,7 @@ WHERE id NOT IN (
      OR instructor_id = 'INST-2026-001'
 );
 
--- 3. (Optional) Clear uploaded PDF files in the private `reports` Storage bucket
-DELETE FROM storage.objects
-WHERE bucket_id = 'reports';
-
 COMMIT;
+
+-- Note: Supabase blocks direct SQL deletes on `storage.objects`.
+-- To also clear uploaded PDFs, go to Supabase Dashboard → Storage → `reports` → Empty bucket.

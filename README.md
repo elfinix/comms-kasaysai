@@ -1,64 +1,84 @@
-# KASAYSAI
+<div align="center">
+  <img src="app/public/kasaysai-logo.png" alt="KASAYSAI Logo" width="110" />
+  <h1>KASAYSAI</h1>
+  <p>
+    <img src="https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite_8-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite 8" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+    <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" />
+    <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+    <img src="https://img.shields.io/badge/Gemini_3.5_Flash--Lite-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Google Gemini" />
+    <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge&logo=lightning&logoColor=white" alt="Groq" />
+    <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+  </p>
+</div>
 
-An interactive, bilingual (**English / Filipino**), gamified **Grade 8 _Araling Panlipunan_** learning platform featuring 360° panoramic scenes, an interactive 3D AI history companion (**KAI**), civilization-themed quizzes, a 12-achievement engine, and dedicated **Student** and **Instructor** portals.
-
-> **Current Status:** Interactive frontend prototype with pure in-memory React state seeded from `mockdata.ts` (refreshing resets runtime changes). All service calls are structured for future **Supabase** integration. Official lesson narratives, Pano.cool URLs, and SME quiz banks are structured as pluggable placeholders ready to swap in.
+An interactive, bilingual (**English / Filipino**), gamified **Grade 8 _Araling Panlipunan_** web platform featuring 360° panoramic explorations, an animated 3D AI companion (**KAI**), four bespoke chapter quizzes, a 12-achievement engine, **Supabase** persistence and authentication, PDF reporting, and dedicated **Student** and **Instructor** portals.
 
 ---
 
 ## Curriculum Progression
 
-Lessons unlock sequentially once the preceding chapter is completed:
+Chapters unlock sequentially as each lesson and quiz is completed:
 
-1. **A Civil Introduction** (`introduction`) — _Explicit completion button unlocks Mesopotamia (no quiz)_
-2. **Marvels in Mesopotamia** (`mesopotamia`)
-3. **Revolutionary Indus Valley** (`indus-valley`)
-4. **Across Ancient China** (`ancient-china`)
-5. **Ancient Egypt and Beyond** (`ancient-egypt`)
+| Order | Chapter                                                   | Era                    | Format                                            |
+| ----- | --------------------------------------------------------- | ---------------------- | ------------------------------------------------- |
+| `00`  | **Preface: A Civil Introduction** (`Setting the Context`) | c. 8000 BCE – 3000 BCE | Interactive lesson + chip easter eggs _(no quiz)_ |
+| `01`  | **Marvels in Mesopotamia**                                | c. 4000 BCE – 539 BCE  | Lesson + Clay Tablet quiz                         |
+| `02`  | **Revolutionary Indus Valley**                            | c. 2600 BCE – 1900 BCE | Lesson + Conduit rotation puzzle quiz             |
+| `03`  | **Across Ancient China**                                  | c. 2070 BCE – 220 CE   | Lesson + Scroll stamp quiz                        |
+| `04`  | **Ancient Egypt and Beyond**                              | c. 3100 BCE – 30 BCE   | Lesson + 3D Nile Voyage + Pyramid quiz            |
 
 ---
 
 ## Key Features
 
-- **Landing Experience**
-  - Interactive 3D **Civilizations Astrolabe** (Three.js) with drag-to-orbit, raycast orbs, projected 2D hotspot callouts, and smooth card transitions.
-  - Bilingual typewriter hero title, cursor bubble trail, and playful 3D **KAI** peeks.
-  - Interactive **Chapters Timeline**, **Meet KAI** 3D showcase (hover/click moods & wave), **The Trailblazers** team cards with liquid wave inversion hover, and espresso-accented CTA & footer.
-- **Separated Authentication**
-  - **Student Registration** (`/register`, `/register/student`) & **Student Sign In** (`/login/student`) using 12-digit DepEd **Student LRN**.
-  - **Instructor Registration** (`/register/instructor`) & **Instructor Sign In** (`/login/instructor`) isolated on dedicated routes with `Instructor ID`.
-  - Custom inline bilingual validation callouts, password visibility toggles, and collapsible Quick-Fill Demo Accounts.
-- **Student Panel**
-  - Collapsible espresso sidebar (with floating edge toggle) on Desktop and bottom navigation bar on Mobile.
-  - **Dashboard** with distinct per-chapter SVG civilization scenery, live progress bar, upgraded metric cards, Recharts visualizations, and an interactive mouse-following **3D KAI** encouragement card.
-  - **Learning** chapters with localized 360° panoramic viewer slots (interactive fallback included) and optional **KAI Reflection** box (50-character minimum, Groq AI with visibly labeled **Smart-Feedback Fallback**).
-  - **Quizzes** (pluggable per-chapter modules, exit confirmation guard, **no retakes** — revisiting redirects to Results).
-  - **History**, **Awards** (12 achievements), and **Profile** (View/Layout preferences, PDF Progress Report export, RA 10173 & AI Privacy Policy).
-- **Instructor Panel**
-  - Cohort **Dashboard**, **Students** directory & detail modal, read-only **Lessons** preview across all 5 chapters, **Results**, **Demographic Reports** (Gender, Quiz Tiers, Completion Cohorts, KAI Reflection Participation) with **PDF export**, and **Profile**.
-- **Design System (60-30-10)**
-  - **60% Warm Cream** (`#F8EDE5`, `#FDF9F6`, `#FFFFFF`)
-  - **30% Terracotta & Espresso** (`#8C5C47`, `#4C2C17`, `#2A160B`–`#5B3521`)
-  - **10% Deep Teal** (`#016180`, support `#4A8CB0`)
-  - **Micro-Highlight:** Golden Ochre (`#E3B261` / `#B8823A`)
-  - Fonts: `Fraunces` (display), `Plus Jakarta Sans` (body), `JetBrains Mono` (LRN/IDs/data).
+### Landing & Authentication
+
+- **3D Civilizations Astrolabe** (Three.js) with drag-to-orbit, raycasted civilization nodes, projected 2D hotspots, and synchronized reveal with auth session checks.
+- **Role-based authentication** backed by **Supabase Auth** (`public.users`):
+  - **Student:** 12-digit DepEd **LRN** (`/login/student`, `/register`)
+  - **Instructor:** **Instructor ID** + Role Access Code gate (`/login/instructor`, `/register/instructor`)
+- Session restoration keeps signed-in users on their current route on refresh; `/` always renders the landing page with **`Continue`** CTAs when authenticated.
+
+### Student Portal
+
+- **Dashboard:** Chapter progress banner (with celebratory 100% completion state), KPI cards, Recharts visualizations, and mouse-reactive **3D KAI** companion.
+- **Learning:** SME-aligned bilingual lesson content, 360° panoramic viewer slots (with historical reconstruction disclaimer & exploration guide), and interactive **KAI Reflection Journal** (Markdown feedback, 3D reaction moods, 50-char minimum, **1 attempt per lesson**).
+- **Exclusive Quizzes:** Four custom civilization-themed quiz experiences with exit guards and no retakes.
+- **History, Awards & Profile:** Completed lesson logs & journal viewer, 12 lesson-ordered achievements, **3D KAI** profile banner, morphing **EN / FIL** toggle preference (`Pill` / `Icon`), and **PDF Progress Report** export.
+
+### Instructor Portal
+
+- **Dashboard & Students:** Cohort KPIs, searchable/sortable student directory with **Completed / Pending / Unopened** tracking, and detailed student modals.
+- **Lessons & Answer Key:** Read-only presentation preview of all 5 chapters plus a dedicated **Quiz Answer Key** modal (20 items across 4 quizzes).
+- **Results & Reports:** Chapter mastery vs. turnout chart, performance tiers, gender cohort summary, **most incorrectly answered question per quiz**, **Students Needing Follow-Up** (`4/4` quizzes completed and `< 75%` aggregate), and **PDF Cohort Report** export archived to Supabase Storage.
+
+### AI Feedback Chain
+
+KAI's Reflection Journal uses a 3-tier, Grade-8-friendly fallback pipeline returning structured JSON (`{ feedback, reaction }`):
+
+1. **Google AI** — `gemini-3.5-flash-lite`
+2. **Groq** — `qwen/qwen3.8-27b` (`src/services/api/groqService.ts`)
+3. **Smart Hardcoded Fallback** (offline-safe)
 
 ---
 
 ## Tech Stack
 
-- **Framework:** React 19, TypeScript ~5.7, Vite 8
-- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`), Lucide React
-- **3D & Motion:** Three.js 0.176, Anime.js v4, Lenis
-- **Charts & Exports:** Recharts, `jspdf`, `jspdf-autotable`
-- **Routing:** React Router v7
-- **AI (Optional):** Groq API (`VITE_GROQ_API_KEY`) with automatic offline Smart-Feedback fallback
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7
+- **3D & Motion:** Three.js, Anime.js v4, Lenis
+- **Data Viz & Rendering:** Recharts, `react-markdown`, `jspdf`, `jspdf-autotable`
+- **Backend & Storage:** Supabase (`@supabase/supabase-js` — Auth, PostgreSQL with RLS, private `reports` Storage bucket)
+- **AI Providers:** Google Generative AI (Gemini 3.5 Flash-Lite) & Groq (`qwen/qwen3.8-27b`)
+- **Deployment:** Vercel (`app/vercel.json`)
 
 ---
 
 ## Getting Started
 
-All application files live inside `app/`:
+All application source code lives inside `app/`.
 
 ```bash
 cd app
@@ -67,20 +87,23 @@ npm install
 
 ### Environment Variables
 
-Copy `app/.env.example` to `app/.env` and optionally configure your keys:
+Create `app/.env` with your configuration:
 
 ```env
-# Groq AI API (leave empty to automatically use labeled Smart Fallback Feedback)
-VITE_GROQ_API_KEY=
-VITE_GROQ_MODEL=llama-3.3-70b-versatile
-
-# Supabase (prepared for database integration)
+# Supabase (browser-safe Publishable Key only)
 VITE_SUPABASE_URL=
-VITE_SUPABASE_ANON_KEY=
+VITE_SUPABASE_PUBLISHABLE_KEY=
 
-# Instructor Registration Gate (required to create instructor accounts)
+# AI Reflection Feedback
+VITE_GOOGLE_API_KEY=
+VITE_GOOGLE_AI_MODEL=gemini-3.5-flash-lite
+VITE_GROQ_API_KEY=
+
+# Instructor Registration Gate
 VITE_INSTRUCTOR_ACCESS_CODE=
 ```
+
+> **Security note:** Never prefix `SUPABASE_SECRET_KEY` with `VITE_` or add it to Vercel frontend environment variables.
 
 ### Scripts
 
@@ -95,15 +118,32 @@ Run from inside `app/`:
 
 ---
 
+## Database Setup (`app/src/sql/`)
+
+Run the SQL scripts in order inside the **Supabase SQL Editor**:
+
+1. `20261230115000_init_kasaysai_schema.sql` — Creates all 8 tables (`users`, `achievements`, `lesson_progress`, `quiz_attempts`, `quiz_answers`, `kai_reflections`, `student_achievements`, `generated_reports`), RLS policies, and the private `reports` Storage bucket.
+2. `20261230125500_grant_public_table_privileges.sql` — Grants API role privileges while keeping RLS enforced.
+3. `reset_data.sql` _(optional)_ — Clears all gameplay/test records and extra users while preserving the 12 achievements and the 2 seeded demo accounts.
+
+---
+
 ## Demo Accounts
 
-Login pages include a collapsible **Quick-Fill Demo Accounts** helper. All pre-seeded accounts use password **`password123`**:
+Login pages include a collapsible **Quick-Fill Demo Accounts** helper (password: **`password123`**):
 
-- **Fresh Student (0% progress — test unlocking from scratch):** `109876543210`
-- **Mastery Student (100% / 12 awards):** `109876543211`
-- **Instructor:** `INST-2026-001` or `INST-2026-002`
+| Role           | Name              | Identifier         |
+| -------------- | ----------------- | ------------------ |
+| **Student**    | Mateo Dela Cruz   | LRN `109876543210` |
+| **Instructor** | Prof. Elena Reyes | ID `INST-2026-001` |
 
-_(Password reset normalization rule: `lowercase(lastName without spaces) + last 4 digits of LRN`.)_
+---
+
+## Deployment (Vercel)
+
+1. Import the repository in **Vercel** and set **Root Directory** to `app`.
+2. Add the `VITE_*` environment variables listed above (exclude `SUPABASE_SECRET_KEY`).
+3. vercel.json automatically handles the Vite build, SPA route rewrites, asset caching, and security headers.
 
 ---
 
@@ -112,18 +152,23 @@ _(Password reset normalization rule: `lowercase(lastName without spaces) + last 
 ```
 comms-kasaysai/
 ├── app/
-│   ├── public/
-│   │   └── favicon.svg              # Espresso Sun-Astrolabe "K" brand mark
+│   ├── vercel.json                  # Vercel SPA rewrites, caching, & headers
+│   ├── public/                      # Static assets & brand favicon
 │   └── src/
-│       ├── components/              # Shared brand, common, layout, lesson, quiz, & 3D components
-│       ├── context/                 # Auth, Data, Language (EN/FIL), & Preferences contexts
-│       ├── hooks/                   # Lenis, Anime entrance, & quiz exit guard hooks
+│       ├── components/              # Brand, common, layout, lesson, quiz, & 3D (KAI, Nile, Astrolabe)
+│       ├── context/                 # Auth, Data, Language (EN/FIL), & Preferences
+│       ├── hooks/                   # Lenis, Anime entrance, & quiz guards
 │       ├── pages/
 │       │   ├── landing/             # Hero, About, Chapters, Meet KAI, Team, CTA, Footer
-│       │   ├── auth/                # Student & Instructor Login + separated Registration
-│       │   ├── student/             # Dashboard, Learning (+ 5 chapters & quizzes), History, Awards, Profile
-│       │   └── instructor/          # Dashboard, Students, Lessons (read-only), Results, Reports, Profile
-│       ├── services/                # Types, lessons, quizzes, mockdata, i18n, achievements, PDF, API
+│       │   ├── auth/                # Student & Instructor Login / Registration
+│       │   ├── student/             # Dashboard, Learning (+ 4 exclusive quizzes), History, Awards, Profile
+│       │   └── instructor/          # Dashboard, Students, Lessons + Answer Key, Results, Reports, Profile
+│       ├── services/
+│       │   ├── api/                 # googleAiService.ts & groqService.ts
+│       │   ├── supabase/            # Modular client, mappers, auth, progress, & reports APIs
+│       │   ├── lessons/             # SME-aligned EN/FIL lesson content
+│       │   └── ...                  # Types, quizzes, i18n, achievements, PDF export
+│       ├── sql/                     # Schema, grants, & reset SQL scripts
 │       └── styles/                  # Theme tokens & custom animations
 └── README.md
 ```
