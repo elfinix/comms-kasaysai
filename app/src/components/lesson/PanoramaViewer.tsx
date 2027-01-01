@@ -89,7 +89,9 @@ function PanoramaViewer({ panorama }: PanoramaViewerProps) {
           <button
             type="button"
             onClick={handleToggleFullscreen}
-            className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#2A160B]/88 backdrop-blur-xs border border-[#E3B261]/35 text-[#F8EDE5] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#016180] hover:border-[#016180] shadow-md transition cursor-pointer"
+            className={`absolute right-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#2A160B]/88 backdrop-blur-xs border border-[#E3B261]/35 text-[#F8EDE5] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#016180] hover:border-[#016180] shadow-md transition cursor-pointer ${
+              isFullscreen ? "bottom-20 sm:bottom-3" : "bottom-3"
+            }`}
           >
             {isFullscreen ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
             <span>
