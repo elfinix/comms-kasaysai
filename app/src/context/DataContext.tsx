@@ -9,6 +9,7 @@ import {
 import { evaluateAchievements } from "../services/achievementEngine";
 import {
   fetchAllStudentsFromDb,
+  resetStudentPasswordInDb,
   signInInstructorWithSupabase,
   signInStudentWithSupabase,
   signUpInstructorWithSupabase,
@@ -502,7 +503,16 @@ export function DataProvider({ children }: { children: ReactNode }) {
       if (!target) {
         return { ok: false, error: "Student not found." };
       }
-      const newPassword = normalizeDefaultPassword(target.lastName, target.lrn);
+
+      let newPassword = normalizeDefaultPassword(target.lastName, target.lrn);
+      if (isSupabaseConfigured && isSupabaseUuid(target.id)) {
+        const remote = await resetStudentPasswordInDb(target.id);
+        if (!remote.ok || !remote.data) {
+          return remote;
+        }
+        newPassword = remote.data.newPassword;
+      }
+
       setStudents((prev) =>
         prev.map((s) => (s.lrn === lrn ? { ...s, password: newPassword } : s))
       );

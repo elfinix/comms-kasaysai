@@ -261,3 +261,25 @@ export async function updateProfileInDb(
   }
   return { ok: true };
 }
+
+/**
+ * Resets a student's password in Supabase Auth via the instructor-only
+ * `public.reset_student_password` SECURITY DEFINER RPC.
+ */
+export async function resetStudentPasswordInDb(
+  studentId: string
+): Promise<ServiceResult<{ newPassword: string }>> {
+  if (!supabase) return { ok: false, error: "Supabase is not configured." };
+
+  const { data, error } = await supabase.rpc("reset_student_password", {
+    target_student_id: studentId,
+  });
+
+  if (error || typeof data !== "string") {
+    return {
+      ok: false,
+      error: error?.message ?? "Failed to reset student password.",
+    };
+  }
+  return { ok: true, data: { newPassword: data } };
+}

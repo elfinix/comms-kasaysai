@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Check, CheckCircle2, Clock, Copy, KeyRound, Trophy } from "lucide-react";
+import { Check, CheckCircle2, Clock, Copy, KeyRound, Loader2, Trophy } from "lucide-react";
 import { normalizeDefaultPassword, useData } from "../../../../context/DataContext";
 import { useLanguage } from "../../../../context/LanguageContext";
 import { ACHIEVEMENTS, LESSON_ORDER } from "../../../../services/achievementEngine";
@@ -22,21 +22,33 @@ function StudentDetailModal({
   const { resetStudentPassword } = useData();
   const { t, pick, language } = useLanguage();
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetError, setResetError] = useState<string | null>(null);
   const [resetResult, setResetResult] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     setConfirmingReset(false);
+    setResetting(false);
+    setResetError(null);
     setResetResult(null);
     setCopied(false);
   }, [student?.lrn]);
 
   const handleReset = async () => {
-    if (!student) return;
-    const res = await resetStudentPassword(student.lrn);
-    if (res.ok && res.data) {
-      setResetResult(res.data.newPassword);
-      setConfirmingReset(false);
+    if (!student || resetting) return;
+    setResetError(null);
+    setResetting(true);
+    try {
+      const res = await resetStudentPassword(student.lrn);
+      if (res.ok && res.data) {
+        setResetResult(res.data.newPassword);
+        setConfirmingReset(false);
+      } else {
+        setResetError(res.error ?? "Failed to reset student password.");
+      }
+    } finally {
+      setResetting(false);
     }
   };
 
@@ -204,20 +216,37 @@ function StudentDetailModal({
                 <p className="text-xs text-[#4C2C17]/80">
                   {t.instructor.resetPasswordConfirm}
                 </p>
+                {resetError && (
+                  <p className="rounded-lg bg-[#FCEAEA] border border-[#B83B3B]/25 px-3 py-2 text-xs font-semibold text-[#B83B3B]">
+                    {resetError}
+                  </p>
+                )}
                 <div className="flex items-center justify-end gap-2">
                   <button
                     type="button"
-                    onClick={() => setConfirmingReset(false)}
-                    className="rounded-full border border-[#4C2C17]/20 bg-white px-4 py-2 text-xs font-bold text-[#4C2C17] hover:bg-[#F8EDE5] transition-colors"
+                    disabled={resetting}
+                    onClick={() => {
+                      setConfirmingReset(false);
+                      setResetError(null);
+                    }}
+                    className="rounded-full border border-[#4C2C17]/20 bg-white px-4 py-2 text-xs font-bold text-[#4C2C17] hover:bg-[#F8EDE5] transition-colors disabled:opacity-60"
                   >
                     {t.common.cancel}
                   </button>
                   <button
                     type="button"
+                    disabled={resetting}
                     onClick={handleReset}
-                    className="rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#FBF4EE] px-4 py-2 text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#016180] hover:bg-[#0E7A9C] text-[#FBF4EE] px-4 py-2 text-xs font-bold transition-colors disabled:opacity-80 disabled:cursor-wait"
                   >
-                    {t.common.confirm}
+                    {resetting && <Loader2 size={13} className="animate-spin" />}
+                    <span>
+                      {resetting
+                        ? language === "fil"
+                          ? "Nire-reset..."
+                          : "Resetting..."
+                        : t.common.confirm}
+                    </span>
                   </button>
                 </div>
               </div>
